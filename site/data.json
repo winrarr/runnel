@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T13:17:48.091264+00:00",
+  "generated_at": "2026-12-07T13:54:22.021987+00:00",
   "runs": [
     {
       "timestamp": "2026-08-20T10:02:05.031593+00:00",
@@ -20080,6 +20080,127 @@
         "parallel_grouped_timeout_seconds": 50.0,
         "parallel_grouped_timeout_source": "workload-aware default",
         "retained_recovery_messages": 2048
+      }
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "repository": "winrarr/runnel",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "event": "schedule",
+      "workflow": "Competitor benchmark history",
+      "run_id": "aggregate-2026-12-07T13:47:32.512742+00:00",
+      "status": "complete",
+      "started_at": "2026-12-07T13:42:31.345976+00:00",
+      "finished_at": "2026-12-07T13:47:32.512742+00:00",
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "repetitions": 3,
+      "repetition_runs": [
+        {
+          "run_id": "20261207134231345976",
+          "generated_at": "2026-12-07T13:44:22.122649+00:00",
+          "source_result": "native-1.json"
+        },
+        {
+          "run_id": "20261207134422229768",
+          "generated_at": "2026-12-07T13:45:58.286800+00:00",
+          "source_result": "native-2.json"
+        },
+        {
+          "run_id": "20261207134558395841",
+          "generated_at": "2026-12-07T13:47:32.512742+00:00",
+          "source_result": "native-3.json"
+        }
+      ],
+      "backends": [
+        "kafka",
+        "nats",
+        "redpanda"
+      ],
+      "resource_limits": {
+        "broker_cpu": "2",
+        "broker_memory": "2g",
+        "client_cpu": "1",
+        "client_memory": "512m",
+        "client_scope": "Runnel uses an unbounded host-side Python client; native competitor clients run in containers with the declared client limits"
+      },
+      "workload": {
+        "messages": 10000,
+        "payload_sizes_bytes": [
+          100,
+          1024
+        ],
+        "single_node": true,
+        "nodes": 1,
+        "replication_factor": 1,
+        "operations": [
+          "publish",
+          "consume"
+        ],
+        "compression": "disabled where the native client exposes the setting"
+      }
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "repository": "winrarr/runnel",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "event": "schedule",
+      "workflow": "Competitor benchmark history",
+      "run_id": "aggregate-2026-12-07T13:54:00.548806+00:00",
+      "status": "complete",
+      "started_at": "2026-12-07T13:47:32.676787+00:00",
+      "finished_at": "2026-12-07T13:54:00.548806+00:00",
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "repetitions": 3,
+      "repetition_runs": [
+        {
+          "run_id": "20261207134732676787",
+          "generated_at": "2026-12-07T13:49:43.256612+00:00",
+          "source_result": "cluster-comparison-1.json"
+        },
+        {
+          "run_id": "20261207134943366202",
+          "generated_at": "2026-12-07T13:51:53.912468+00:00",
+          "source_result": "cluster-comparison-2.json"
+        },
+        {
+          "run_id": "20261207135154021304",
+          "generated_at": "2026-12-07T13:54:00.548806+00:00",
+          "source_result": "cluster-comparison-3.json"
+        }
+      ],
+      "backends": [
+        "kafka",
+        "nats",
+        "redpanda"
+      ],
+      "resource_limits": {
+        "broker_cpu": "2",
+        "broker_memory": "2g",
+        "client_cpu": "1",
+        "client_memory": "512m",
+        "client_scope": "Runnel uses an unbounded host-side Python client; native competitor clients run in containers with the declared client limits"
+      },
+      "workload": {
+        "messages": 10000,
+        "payload_sizes_bytes": [
+          100,
+          1024
+        ],
+        "single_node": false,
+        "nodes": 3,
+        "replication_factor": 3,
+        "operations": [
+          "publish"
+        ],
+        "compression": "disabled where the native client exposes the setting"
       }
     }
   ],
@@ -691231,6 +691352,4557 @@
       "delta": -5439.0,
       "delta_percent": -0.008276334057858742,
       "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 13386.880857,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 12254.901961,
+        "median": 13386.880857,
+        "max": 13679.890561,
+        "relative_range_percent": 10.644664841809465,
+        "standard_deviation": 614.4395294139123,
+        "relative_standard_deviation_percent": 4.589863284639766
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          12254.901961,
+          13679.890561,
+          13386.880857
+        ]
+      },
+      "previous_value": 12330.456227,
+      "delta": 1056.4246299999995,
+      "delta_percent": 8.56760374921689,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 193000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 181000.0,
+        "median": 193000.0,
+        "max": 201000.0,
+        "relative_range_percent": 10.362694300518134,
+        "standard_deviation": 8219.218670625301,
+        "relative_standard_deviation_percent": 4.258662523640052
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          201000.0,
+          181000.0,
+          193000.0
+        ]
+      },
+      "previous_value": 186000.0,
+      "delta": 7000.0,
+      "delta_percent": 3.763440860215054,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 201000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 192000.0,
+        "median": 201000.0,
+        "max": 258000.0,
+        "relative_range_percent": 32.83582089552239,
+        "standard_deviation": 29223.278392404914,
+        "relative_standard_deviation_percent": 14.53894447383329
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          258000.0,
+          192000.0,
+          201000.0
+        ]
+      },
+      "previous_value": 196000.0,
+      "delta": 5000.0,
+      "delta_percent": 2.5510204081632653,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 201000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 193000.0,
+        "median": 201000.0,
+        "max": 259000.0,
+        "relative_range_percent": 32.83582089552239,
+        "standard_deviation": 29408.993333483704,
+        "relative_standard_deviation_percent": 14.631339966907317
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          259000.0,
+          193000.0,
+          201000.0
+        ]
+      },
+      "previous_value": 197000.0,
+      "delta": 4000.0,
+      "delta_percent": 2.030456852791878,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 4.07,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 3.93,
+        "median": 4.07,
+        "max": 36.13,
+        "relative_range_percent": 791.1547911547912,
+        "standard_deviation": 15.146335090267437,
+        "relative_standard_deviation_percent": 372.1458253136962
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          3.93,
+          4.07,
+          36.13
+        ]
+      },
+      "previous_value": 34.57,
+      "delta": -30.5,
+      "delta_percent": -88.22678623083598,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 305764761.6,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 305030758.4,
+        "median": 305764761.6,
+        "max": 306813337.6,
+        "relative_range_percent": 0.5829903978052281,
+        "standard_deviation": 731502.3300379934,
+        "relative_standard_deviation_percent": 0.2392369631510845
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          306813337.6,
+          305030758.4,
+          305764761.6
+        ]
+      },
+      "previous_value": 305764761.6,
+      "delta": 0.0,
+      "delta_percent": 0.0,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 26202.772777415317,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 23961.56564869946,
+        "median": 26202.772777415317,
+        "max": 30769.514795521212,
+        "relative_range_percent": 25.981789044439058,
+        "standard_deviation": 2832.868856819722,
+        "relative_standard_deviation_percent": 10.811332376478216
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          26202.772777415317,
+          30769.514795521212,
+          23961.56564869946
+        ]
+      },
+      "previous_value": 23537.33138444228,
+      "delta": 2665.4413929730363,
+      "delta_percent": 11.32431433894346,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 12626.2626,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 12515.6446,
+        "median": 12626.2626,
+        "max": 13812.1547,
+        "relative_range_percent": 10.268360013358185,
+        "standard_deviation": 586.8479695389993,
+        "relative_standard_deviation_percent": 4.647835928416374
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          12626.2626,
+          13812.1547,
+          12515.6446
+        ]
+      },
+      "previous_value": 11415.5251,
+      "delta": 1210.7374999999993,
+      "delta_percent": 10.606060513151508,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 81.22,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 6.73,
+        "median": 81.22,
+        "max": 84.42,
+        "relative_range_percent": 95.65377985717804,
+        "standard_deviation": 35.8929522639504,
+        "relative_standard_deviation_percent": 44.19225838949815
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          84.42,
+          81.22,
+          6.73
+        ]
+      },
+      "previous_value": 8.39,
+      "delta": 72.83,
+      "delta_percent": 868.0572109654349,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 342045491.2,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 337012326.4,
+        "median": 342045491.2,
+        "max": 342045491.2,
+        "relative_range_percent": 1.4714898835070545,
+        "standard_deviation": 2372656.6406062944,
+        "relative_standard_deviation_percent": 0.693666983383494
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          342045491.2,
+          337012326.4,
+          342045491.2
+        ]
+      },
+      "previous_value": 337536614.4,
+      "delta": 4508876.800000012,
+      "delta_percent": 1.3358185771978912,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 10537.574355759054,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 10459.452363993127,
+        "median": 10537.574355759054,
+        "max": 11066.9294693518,
+        "relative_range_percent": 5.764866608288006,
+        "standard_deviation": 269.845288065262,
+        "relative_standard_deviation_percent": 2.5607913069461254
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          10537.574355759054,
+          11066.9294693518,
+          10459.452363993127
+        ]
+      },
+      "previous_value": 11024.47101831937,
+      "delta": -486.89666256031524,
+      "delta_percent": -4.416508163985726,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 6313.131313,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 6112.469438,
+        "median": 6313.131313,
+        "max": 6443.298969,
+        "relative_range_percent": 5.240339771149005,
+        "standard_deviation": 136.07881104089407,
+        "relative_standard_deviation_percent": 2.1554883669325964
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          6313.131313,
+          6443.298969,
+          6112.469438
+        ]
+      },
+      "previous_value": 5959.475566,
+      "delta": 353.6557469999998,
+      "delta_percent": 5.934343434809542,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 511000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 444000.0,
+        "median": 511000.0,
+        "max": 533000.0,
+        "relative_range_percent": 17.416829745596868,
+        "standard_deviation": 37850.58343892029,
+        "relative_standard_deviation_percent": 7.407159185698687
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          444000.0,
+          511000.0,
+          533000.0
+        ]
+      },
+      "previous_value": 482000.0,
+      "delta": 29000.0,
+      "delta_percent": 6.016597510373444,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 580000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 500000.0,
+        "median": 580000.0,
+        "max": 615000.0,
+        "relative_range_percent": 19.82758620689655,
+        "standard_deviation": 48131.76359397884,
+        "relative_standard_deviation_percent": 8.29857992999635
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          500000.0,
+          580000.0,
+          615000.0
+        ]
+      },
+      "previous_value": 577000.0,
+      "delta": 3000.0,
+      "delta_percent": 0.5199306759098787,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 582000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 502000.0,
+        "median": 582000.0,
+        "max": 617000.0,
+        "relative_range_percent": 19.759450171821307,
+        "standard_deviation": 48131.76359397884,
+        "relative_standard_deviation_percent": 8.27006247319224
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          502000.0,
+          582000.0,
+          617000.0
+        ]
+      },
+      "previous_value": 581000.0,
+      "delta": 1000.0,
+      "delta_percent": 0.17211703958691912,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 74.13,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 27.19,
+        "median": 74.13,
+        "max": 82.3,
+        "relative_range_percent": 74.34237150951031,
+        "standard_deviation": 24.28356691720189,
+        "relative_standard_deviation_percent": 32.75808298556846
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          74.13,
+          82.3,
+          27.19
+        ]
+      },
+      "previous_value": 21.61,
+      "delta": 52.519999999999996,
+      "delta_percent": 243.03563165201294,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 342045491.2,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 338794905.6,
+        "median": 342045491.2,
+        "max": 343932928.0,
+        "relative_range_percent": 1.5021459227467742,
+        "standard_deviation": 2122053.476125397,
+        "relative_standard_deviation_percent": 0.6204009497919664
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          342045491.2,
+          338794905.6,
+          343932928.0
+        ]
+      },
+      "previous_value": 343513497.6,
+      "delta": -1468006.4000000358,
+      "delta_percent": -0.4273504273504377,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 9171.652988674847,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 9010.518879740208,
+        "median": 9171.652988674847,
+        "max": 9554.867392772892,
+        "relative_range_percent": 5.935118933357441,
+        "standard_deviation": 228.31089529929113,
+        "relative_standard_deviation_percent": 2.489310221191418
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          9554.867392772892,
+          9010.518879740208,
+          9171.652988674847
+        ]
+      },
+      "previous_value": 8799.23833792947,
+      "delta": 372.414650745377,
+      "delta_percent": 4.232350988153926,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 14430.0144,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 13966.4804,
+        "median": 14430.0144,
+        "max": 14641.2884,
+        "relative_range_percent": 4.6764194497269465,
+        "standard_deviation": 281.832556493311,
+        "relative_standard_deviation_percent": 1.9530996205610927
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          14641.2884,
+          13966.4804,
+          14430.0144
+        ]
+      },
+      "previous_value": 14471.78,
+      "delta": -41.76560000000063,
+      "delta_percent": -0.28860029657720493,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 6.37,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 4.63,
+        "median": 6.37,
+        "max": 10.29,
+        "relative_range_percent": 88.8540031397174,
+        "standard_deviation": 2.3671267158495946,
+        "relative_standard_deviation_percent": 37.16054498978955
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          10.29,
+          4.63,
+          6.37
+        ]
+      },
+      "previous_value": 8.52,
+      "delta": -2.1499999999999995,
+      "delta_percent": -25.234741784037553,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 338899763.2,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 337117184.0,
+        "median": 338899763.2,
+        "max": 342360064.0,
+        "relative_range_percent": 1.547029702970297,
+        "standard_deviation": 2176619.7270373497,
+        "relative_standard_deviation_percent": 0.6422606219859848
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          342360064.0,
+          338899763.2,
+          337117184.0
+        ]
+      },
+      "previous_value": 342255206.4,
+      "delta": -3355443.199999988,
+      "delta_percent": -0.9803921568627416,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 67299.2798977049,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 53756.793514780285,
+        "median": 67299.2798977049,
+        "max": 68610.63464837069,
+        "relative_range_percent": 22.071322540402043,
+        "standard_deviation": 6714.455261562627,
+        "relative_standard_deviation_percent": 9.977009073155937
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          53756.793514780285,
+          67299.2798977049,
+          68610.63464837069
+        ]
+      },
+      "previous_value": 67449.0759476593,
+      "delta": -149.79604995439877,
+      "delta_percent": -0.22208762366239237,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "cpu_percent_max",
+      "value": 177.19,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 172.55,
+        "median": 177.19,
+        "max": 178.67,
+        "relative_range_percent": 3.453919521417674,
+        "standard_deviation": 2.607135507708701,
+        "relative_standard_deviation_percent": 1.4713784681464535
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          177.19,
+          172.55,
+          178.67
+        ]
+      },
+      "previous_value": 181.05,
+      "delta": -3.8600000000000136,
+      "delta_percent": -2.1320077326705404,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "kafka",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 342360064.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 338899763.2,
+        "median": 342360064.0,
+        "max": 344142643.2,
+        "relative_range_percent": 1.5313935681470139,
+        "standard_deviation": 2176619.7270373497,
+        "relative_standard_deviation_percent": 0.6357691670011341
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          342360064.0,
+          338899763.2,
+          344142643.2
+        ]
+      },
+      "previous_value": 343513497.6,
+      "delta": -1153433.6000000238,
+      "delta_percent": -0.3357753357753427,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 11376.564278,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 11160.714286,
+        "median": 11376.564278,
+        "max": 12453.300125,
+        "relative_range_percent": 11.361829524398697,
+        "standard_deviation": 565.3641358004531,
+        "relative_standard_deviation_percent": 4.969550753506086
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          11376.564278,
+          11160.714286,
+          12453.300125
+        ]
+      },
+      "previous_value": 11198.208287,
+      "delta": 178.35599100000036,
+      "delta_percent": 1.592718999583655,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 214000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 190000.0,
+        "median": 214000.0,
+        "max": 232000.0,
+        "relative_range_percent": 19.626168224299064,
+        "standard_deviation": 17204.650534085253,
+        "relative_standard_deviation_percent": 8.039556324338903
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          214000.0,
+          232000.0,
+          190000.0
+        ]
+      },
+      "previous_value": 209000.0,
+      "delta": 5000.0,
+      "delta_percent": 2.3923444976076556,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 376000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 260000.0,
+        "median": 376000.0,
+        "max": 396000.0,
+        "relative_range_percent": 36.17021276595745,
+        "standard_deviation": 59955.53908244564,
+        "relative_standard_deviation_percent": 15.945622096395118
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          376000.0,
+          396000.0,
+          260000.0
+        ]
+      },
+      "previous_value": 318000.0,
+      "delta": 58000.0,
+      "delta_percent": 18.238993710691823,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 379000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 263000.0,
+        "median": 379000.0,
+        "max": 399000.0,
+        "relative_range_percent": 35.88390501319261,
+        "standard_deviation": 59955.53908244564,
+        "relative_standard_deviation_percent": 15.819403451832622
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          379000.0,
+          399000.0,
+          263000.0
+        ]
+      },
+      "previous_value": 375000.0,
+      "delta": 4000.0,
+      "delta_percent": 1.0666666666666667,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 1.9,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 1.61,
+        "median": 1.9,
+        "max": 1.92,
+        "relative_range_percent": 16.3157894736842,
+        "standard_deviation": 0.14165686240583844,
+        "relative_standard_deviation_percent": 7.455624337149391
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1.9,
+          1.92,
+          1.61
+        ]
+      },
+      "previous_value": 2.07,
+      "delta": -0.16999999999999993,
+      "delta_percent": -8.212560386473427,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 134427443.2,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 134322585.6,
+        "median": 134427443.2,
+        "max": 134637158.4,
+        "relative_range_percent": 0.23400936037442388,
+        "standard_deviation": 130780.40453313492,
+        "relative_standard_deviation_percent": 0.09728698353546825
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          134637158.4,
+          134322585.6,
+          134427443.2
+        ]
+      },
+      "previous_value": 134322585.6,
+      "delta": 104857.59999999404,
+      "delta_percent": 0.07806401249023756,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 273104.65370329923,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 265971.5942337359,
+        "median": 273104.65370329923,
+        "max": 281801.2737417574,
+        "relative_range_percent": 5.796195448657153,
+        "standard_deviation": 6472.9393187357355,
+        "relative_standard_deviation_percent": 2.3701314609482758
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          281801.2737417574,
+          273104.65370329923,
+          265971.5942337359
+        ]
+      },
+      "previous_value": 248515.12214518254,
+      "delta": 24589.531558116694,
+      "delta_percent": 9.894581603670577,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 15923.5669,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 15772.8707,
+        "median": 15923.5669,
+        "max": 16556.2914,
+        "relative_range_percent": 4.919881989505748,
+        "standard_deviation": 339.4108671708763,
+        "relative_standard_deviation_percent": 2.131500243019523
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          16556.2914,
+          15772.8707,
+          15923.5669
+        ]
+      },
+      "previous_value": 14084.507,
+      "delta": 1839.0599000000002,
+      "delta_percent": 13.057325329171979,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 1.9,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 0.27,
+        "median": 1.9,
+        "max": 2.04,
+        "relative_range_percent": 93.15789473684211,
+        "standard_deviation": 0.8034232314844331,
+        "relative_standard_deviation_percent": 42.2854332360228
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1.9,
+          0.27,
+          2.04
+        ]
+      },
+      "previous_value": 2.06,
+      "delta": -0.16000000000000014,
+      "delta_percent": -7.766990291262142,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 271371468.8,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 271266611.2,
+        "median": 271371468.8,
+        "max": 271371468.8,
+        "relative_range_percent": 0.038639876352404456,
+        "standard_deviation": 49430.346679308925,
+        "relative_standard_deviation_percent": 0.01821501239532994
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          271266611.2,
+          271371468.8,
+          271371468.8
+        ]
+      },
+      "previous_value": 270952038.4,
+      "delta": 419430.40000003576,
+      "delta_percent": 0.15479876160992034,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 268247.5388288312,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 126031.88606717504,
+        "median": 268247.5388288312,
+        "max": 278489.4730979169,
+        "relative_range_percent": 56.83466386919027,
+        "standard_deviation": 69580.89213381028,
+        "relative_standard_deviation_percent": 25.93906077856314
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          126031.88606717504,
+          278489.4730979169,
+          268247.5388288312
+        ]
+      },
+      "previous_value": 251401.56371772627,
+      "delta": 16845.975111104955,
+      "delta_percent": 6.70082351994422,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 7267.44186,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 7189.07261,
+        "median": 7267.44186,
+        "max": 7570.02271,
+        "relative_range_percent": 5.24187337633548,
+        "standard_deviation": 164.25586031226308,
+        "relative_standard_deviation_percent": 2.2601606380413903
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7570.02271,
+          7189.07261,
+          7267.44186
+        ]
+      },
+      "previous_value": 7132.667618,
+      "delta": 134.7742419999995,
+      "delta_percent": 1.8895348727576093,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 111000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 101000.0,
+        "median": 111000.0,
+        "max": 176000.0,
+        "relative_range_percent": 67.56756756756756,
+        "standard_deviation": 33249.8955721,
+        "relative_standard_deviation_percent": 29.954860875765764
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          176000.0,
+          111000.0,
+          101000.0
+        ]
+      },
+      "previous_value": 196000.0,
+      "delta": -85000.0,
+      "delta_percent": -43.36734693877551,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 195000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 179000.0,
+        "median": 195000.0,
+        "max": 197000.0,
+        "relative_range_percent": 9.230769230769232,
+        "standard_deviation": 8055.363982396381,
+        "relative_standard_deviation_percent": 4.1309558884084
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          195000.0,
+          197000.0,
+          179000.0
+        ]
+      },
+      "previous_value": 278000.0,
+      "delta": -83000.0,
+      "delta_percent": -29.856115107913666,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 196000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 181000.0,
+        "median": 196000.0,
+        "max": 198000.0,
+        "relative_range_percent": 8.673469387755102,
+        "standard_deviation": 7586.537784494028,
+        "relative_standard_deviation_percent": 3.8706825431091976
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          196000.0,
+          198000.0,
+          181000.0
+        ]
+      },
+      "previous_value": 280000.0,
+      "delta": -84000.0,
+      "delta_percent": -30.0,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 5.68,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 5.18,
+        "median": 5.68,
+        "max": 6.1,
+        "relative_range_percent": 16.19718309859155,
+        "standard_deviation": 0.37606146069787877,
+        "relative_standard_deviation_percent": 6.620800364399275
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          6.1,
+          5.18,
+          5.68
+        ]
+      },
+      "previous_value": 2.18,
+      "delta": 3.4999999999999996,
+      "delta_percent": 160.5504587155963,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 281857228.8,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 281437798.4,
+        "median": 281857228.8,
+        "max": 281962086.4,
+        "relative_range_percent": 0.18601190476190474,
+        "standard_deviation": 226518.3052857962,
+        "relative_standard_deviation_percent": 0.08036632810525816
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          281857228.8,
+          281437798.4,
+          281962086.4
+        ]
+      },
+      "previous_value": 281332940.8,
+      "delta": 524288.0,
+      "delta_percent": 0.18635855385762207,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 105305.28000673954,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 103514.3108534755,
+        "median": 105305.28000673954,
+        "max": 106343.3827830063,
+        "relative_range_percent": 2.686543285721032,
+        "standard_deviation": 1168.516431895834,
+        "relative_standard_deviation_percent": 1.109646574056922
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          106343.3827830063,
+          103514.3108534755,
+          105305.28000673954
+        ]
+      },
+      "previous_value": 95204.54696916326,
+      "delta": 10100.733037576283,
+      "delta_percent": 10.609506960679,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 16722.408,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 16366.6121,
+        "median": 16722.408,
+        "max": 16750.4188,
+        "relative_range_percent": 2.295164069672258,
+        "standard_deviation": 174.70066791780314,
+        "relative_standard_deviation_percent": 1.0447099958199988
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          16722.408,
+          16366.6121,
+          16750.4188
+        ]
+      },
+      "previous_value": 15037.594,
+      "delta": 1684.8140000000003,
+      "delta_percent": 11.20401308879599,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 1.91,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 0.35,
+        "median": 1.91,
+        "max": 2.06,
+        "relative_range_percent": 89.52879581151832,
+        "standard_deviation": 0.7731752712031082,
+        "relative_standard_deviation_percent": 40.48038069126221
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1.91,
+          2.06,
+          0.35
+        ]
+      },
+      "previous_value": 2.14,
+      "delta": -0.2300000000000002,
+      "delta_percent": -10.747663551401878,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 283010662.4,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 282905804.8,
+        "median": 283010662.4,
+        "max": 283220377.6,
+        "relative_range_percent": 0.11115227862171598,
+        "standard_deviation": 130780.40453313758,
+        "relative_standard_deviation_percent": 0.04621041604019001
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          283220377.6,
+          282905804.8,
+          283010662.4
+        ]
+      },
+      "previous_value": 282905804.8,
+      "delta": 104857.59999996424,
+      "delta_percent": 0.03706449221644399,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "consume",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 269483.66928964085,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 268305.1165785732,
+        "median": 269483.66928964085,
+        "max": 319774.8784855465,
+        "relative_range_percent": 19.099399248439674,
+        "standard_deviation": 23990.1162510259,
+        "relative_standard_deviation_percent": 8.902252338430698
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          319774.8784855465,
+          269483.66928964085,
+          268305.1165785732
+        ]
+      },
+      "previous_value": 263706.12589330424,
+      "delta": 5777.543396336609,
+      "delta_percent": 2.190902231324807,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "cpu_percent_max",
+      "value": 5.68,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 5.18,
+        "median": 5.68,
+        "max": 9.63,
+        "relative_range_percent": 78.34507042253523,
+        "standard_deviation": 1.9903935959168149,
+        "relative_standard_deviation_percent": 35.04214077318336
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          9.63,
+          5.18,
+          5.68
+        ]
+      },
+      "previous_value": 2.47,
+      "delta": 3.2099999999999995,
+      "delta_percent": 129.95951417004045,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "redpanda",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 283115520.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 282905804.8,
+        "median": 283115520.0,
+        "max": 283220377.6,
+        "relative_range_percent": 0.11111111111111532,
+        "standard_deviation": 130780.40453313227,
+        "relative_standard_deviation_percent": 0.04619330107128435
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          283220377.6,
+          282905804.8,
+          283115520.0
+        ]
+      },
+      "previous_value": 282905804.8,
+      "delta": 209715.19999998808,
+      "delta_percent": 0.07412898443290905,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 15711.0,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 15369.0,
+        "median": 15711.0,
+        "max": 15909.0,
+        "relative_range_percent": 3.4370822990261596,
+        "standard_deviation": 223.05156354529328,
+        "relative_standard_deviation_percent": 1.419715890428956
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          15909.0,
+          15369.0,
+          15711.0
+        ]
+      },
+      "previous_value": 14588.0,
+      "delta": 1123.0,
+      "delta_percent": 7.6981080340005485,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 61.94,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 61.01,
+        "median": 61.94,
+        "max": 63.28,
+        "relative_range_percent": 3.664836938973205,
+        "standard_deviation": 0.9317486547108925,
+        "relative_standard_deviation_percent": 1.5042761619484863
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          61.01,
+          63.28,
+          61.94
+        ]
+      },
+      "previous_value": 67.67,
+      "delta": -5.730000000000004,
+      "delta_percent": -8.467563174227877,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 105.16,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 101.21,
+        "median": 105.16,
+        "max": 108.91,
+        "relative_range_percent": 7.322175732217576,
+        "standard_deviation": 3.1438652784254124,
+        "relative_standard_deviation_percent": 2.989601824291948
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          101.21,
+          108.91,
+          105.16
+        ]
+      },
+      "previous_value": 113.38,
+      "delta": -8.219999999999999,
+      "delta_percent": -7.249955900511554,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 229.24,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 224.77,
+        "median": 229.24,
+        "max": 275.2,
+        "relative_range_percent": 21.998778572674915,
+        "standard_deviation": 22.792511928262744,
+        "relative_standard_deviation_percent": 9.942641741521001
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          224.77,
+          275.2,
+          229.24
+        ]
+      },
+      "previous_value": 265.81,
+      "delta": -36.56999999999999,
+      "delta_percent": -13.757947406041907,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 28.12,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 27.83,
+        "median": 28.12,
+        "max": 64.33,
+        "relative_range_percent": 129.800853485064,
+        "standard_deviation": 17.138320285903813,
+        "relative_standard_deviation_percent": 60.947084942758934
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          64.33,
+          28.12,
+          27.83
+        ]
+      },
+      "previous_value": 33.05,
+      "delta": -4.929999999999996,
+      "delta_percent": -14.91679273827533,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 10957619.2,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 10915676.16,
+        "median": 10957619.2,
+        "max": 13180600.32,
+        "relative_range_percent": 20.669856459330145,
+        "standard_deviation": 1057947.9996164802,
+        "relative_standard_deviation_percent": 9.654907515096713
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          13180600.32,
+          10915676.16,
+          10957619.2
+        ]
+      },
+      "previous_value": 11051991.04,
+      "delta": -94371.83999999985,
+      "delta_percent": -0.8538899430740025,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 17706.60509489855,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 17532.755570594763,
+        "median": 17706.60509489855,
+        "max": 17756.06014332692,
+        "relative_range_percent": 1.2611371380078462,
+        "standard_deviation": 95.76266444752045,
+        "relative_standard_deviation_percent": 0.540830181360461
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          17706.60509489855,
+          17532.755570594763,
+          17756.06014332692
+        ]
+      },
+      "previous_value": 16195.774522427098,
+      "delta": 1510.830572471452,
+      "delta_percent": 9.328547828196356,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 8173.0,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 8122.0,
+        "median": 8173.0,
+        "max": 8483.0,
+        "relative_range_percent": 4.416982748072923,
+        "standard_deviation": 159.52081020634546,
+        "relative_standard_deviation_percent": 1.9518024006649388
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          8483.0,
+          8173.0,
+          8122.0
+        ]
+      },
+      "previous_value": 7746.0,
+      "delta": 427.0,
+      "delta_percent": 5.512522592305706,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 36.31,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 34.99,
+        "median": 36.31,
+        "max": 36.33,
+        "relative_range_percent": 3.6904434040209204,
+        "standard_deviation": 0.6270211763214657,
+        "relative_standard_deviation_percent": 1.7268553465201477
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          36.31,
+          36.33,
+          34.99
+        ]
+      },
+      "previous_value": 35.69,
+      "delta": 0.6200000000000045,
+      "delta_percent": 1.737181283272638,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 14008975.36,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 13967032.32,
+        "median": 14008975.36,
+        "max": 16976445.44,
+        "relative_range_percent": 21.482035928143723,
+        "standard_deviation": 1408868.9404044729,
+        "relative_standard_deviation_percent": 10.05690212310055
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          16976445.44,
+          13967032.32,
+          14008975.36
+        ]
+      },
+      "previous_value": 14313062.4,
+      "delta": -304087.04000000097,
+      "delta_percent": -2.124542124542131,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 9018.40927886094,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 8940.849130323604,
+        "median": 9018.40927886094,
+        "max": 9305.736241934253,
+        "relative_range_percent": 4.046025194996872,
+        "standard_deviation": 156.95539513916736,
+        "relative_standard_deviation_percent": 1.7403889121229972
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          9305.736241934253,
+          8940.849130323604,
+          9018.40927886094
+        ]
+      },
+      "previous_value": 8524.77854756528,
+      "delta": 493.63073129565964,
+      "delta_percent": 5.790540229771049,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 15290.0,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 14836.0,
+        "median": 15290.0,
+        "max": 15428.0,
+        "relative_range_percent": 3.871811641595814,
+        "standard_deviation": 252.89962875066112,
+        "relative_standard_deviation_percent": 1.6540198087028197
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          15428.0,
+          15290.0,
+          14836.0
+        ]
+      },
+      "previous_value": 14070.0,
+      "delta": 1220.0,
+      "delta_percent": 8.67093105899076,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 64.11,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 63.43,
+        "median": 64.11,
+        "max": 65.42,
+        "relative_range_percent": 3.1040399313679643,
+        "standard_deviation": 0.8258732751861317,
+        "relative_standard_deviation_percent": 1.2882128765966803
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          63.43,
+          64.11,
+          65.42
+        ]
+      },
+      "previous_value": 70.54,
+      "delta": -6.430000000000007,
+      "delta_percent": -9.115395520272195,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 109.94,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 105.67,
+        "median": 109.94,
+        "max": 112.85,
+        "relative_range_percent": 6.530835000909581,
+        "standard_deviation": 2.9486983945839906,
+        "relative_standard_deviation_percent": 2.6820978666399773
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          105.67,
+          112.85,
+          109.94
+        ]
+      },
+      "previous_value": 117.2,
+      "delta": -7.260000000000005,
+      "delta_percent": -6.194539249146762,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 274.13,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 234.5,
+        "median": 274.13,
+        "max": 293.37,
+        "relative_range_percent": 21.47521249042425,
+        "standard_deviation": 24.509389130607797,
+        "relative_standard_deviation_percent": 8.940790548501731
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          234.5,
+          274.13,
+          293.37
+        ]
+      },
+      "previous_value": 298.31,
+      "delta": -24.180000000000007,
+      "delta_percent": -8.105661895343772,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 29.21,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 28.58,
+        "median": 29.21,
+        "max": 31.91,
+        "relative_range_percent": 11.400205409106476,
+        "standard_deviation": 1.444368374065287,
+        "relative_standard_deviation_percent": 4.944773618847268
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          28.58,
+          29.21,
+          31.91
+        ]
+      },
+      "previous_value": 73.02,
+      "delta": -43.809999999999995,
+      "delta_percent": -59.99726102437688,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 32348569.6,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 32002539.52,
+        "median": 32348569.6,
+        "max": 34896609.28,
+        "relative_range_percent": 8.946515397082663,
+        "standard_deviation": 1290472.9022453476,
+        "relative_standard_deviation_percent": 3.9892734615546885
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          34896609.28,
+          32002539.52,
+          32348569.6
+        ]
+      },
+      "previous_value": 32191283.2,
+      "delta": 157286.40000000224,
+      "delta_percent": 0.48859934853420894,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 17061.876601683674,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 16710.475964486894,
+        "median": 17061.876601683674,
+        "max": 17486.4305299088,
+        "relative_range_percent": 4.547885227029105,
+        "standard_deviation": 317.2510280856804,
+        "relative_standard_deviation_percent": 1.8594146206307334
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          17486.4305299088,
+          17061.876601683674,
+          16710.475964486894
+        ]
+      },
+      "previous_value": 15597.071493856314,
+      "delta": 1464.8051078273602,
+      "delta_percent": 9.391539356630807,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 7925.0,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 7893.0,
+        "median": 7925.0,
+        "max": 8073.0,
+        "relative_range_percent": 2.271293375394322,
+        "standard_deviation": 78.4063489492755,
+        "relative_standard_deviation_percent": 0.9893545608741388
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          8073.0,
+          7893.0,
+          7925.0
+        ]
+      },
+      "previous_value": 7429.0,
+      "delta": 496.0,
+      "delta_percent": 6.67653789204469,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 35.39,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 35.39,
+        "median": 35.39,
+        "max": 35.92,
+        "relative_range_percent": 1.4975981915795455,
+        "standard_deviation": 0.24984439601924732,
+        "relative_standard_deviation_percent": 0.7059745578390713
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          35.39,
+          35.39,
+          35.92
+        ]
+      },
+      "previous_value": 70.8,
+      "delta": -35.41,
+      "delta_percent": -50.014124293785315,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 55480156.16,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 54788096.0,
+        "median": 55480156.16,
+        "max": 66007859.2,
+        "relative_range_percent": 20.22302022302023,
+        "standard_deviation": 5133707.397924676,
+        "relative_standard_deviation_percent": 9.253231701654743
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          66007859.2,
+          55480156.16,
+          54788096.0
+        ]
+      },
+      "previous_value": 55207526.4,
+      "delta": 272629.7599999979,
+      "delta_percent": 0.4938271604938234,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 8683.992969439292,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 8632.984215451663,
+        "median": 8683.992969439292,
+        "max": 8765.063857872736,
+        "relative_range_percent": 1.520955197521321,
+        "standard_deviation": 54.384856835169415,
+        "relative_standard_deviation_percent": 0.6262655557939834
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          8765.063857872736,
+          8632.984215451663,
+          8683.992969439292
+        ]
+      },
+      "previous_value": 8036.9958995246925,
+      "delta": 646.9970699145997,
+      "delta_percent": 8.05023516252961,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "cpu_percent_max",
+      "value": 36.33,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 35.92,
+        "median": 36.33,
+        "max": 64.33,
+        "relative_range_percent": 78.19983484723369,
+        "standard_deviation": 13.29701804499373,
+        "relative_standard_deviation_percent": 36.60065522982034
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          64.33,
+          36.33,
+          35.92
+        ]
+      },
+      "previous_value": 75.89,
+      "delta": -39.56,
+      "delta_percent": -52.12808011595731,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:47:32.512742+00:00",
+      "timestamp_ms": 1796651252512.742,
+      "run_file": "2026-12-07T134732.512742+0000-04ff0e7b42f8-native.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "native-comparison",
+      "benchmark_series": "native-comparison",
+      "backend": "nats",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 55480156.16,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 54788096.0,
+        "median": 55480156.16,
+        "max": 66007859.2,
+        "relative_range_percent": 20.22302022302023,
+        "standard_deviation": 5133707.397924676,
+        "relative_standard_deviation_percent": 9.253231701654743
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          66007859.2,
+          55480156.16,
+          54788096.0
+        ]
+      },
+      "previous_value": 55364812.8,
+      "delta": 115343.3599999994,
+      "delta_percent": 0.2083333333333323,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 10438.413361,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 8703.220191,
+        "median": 10438.413361,
+        "max": 11261.261261,
+        "relative_range_percent": 24.506033450996988,
+        "standard_deviation": 1066.2263736893044,
+        "relative_standard_deviation_percent": 10.21444866010901
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          8703.220191,
+          11261.261261,
+          10438.413361
+        ]
+      },
+      "previous_value": 10504.201681,
+      "delta": -65.78831999999966,
+      "delta_percent": -0.626304806380456,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 277000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 267000.0,
+        "median": 277000.0,
+        "max": 322000.0,
+        "relative_range_percent": 19.855595667870034,
+        "standard_deviation": 23921.166824012205,
+        "relative_standard_deviation_percent": 8.635800297477331
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          322000.0,
+          267000.0,
+          277000.0
+        ]
+      },
+      "previous_value": 266000.0,
+      "delta": 11000.0,
+      "delta_percent": 4.135338345864661,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 366000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 356000.0,
+        "median": 366000.0,
+        "max": 442000.0,
+        "relative_range_percent": 23.497267759562842,
+        "standard_deviation": 38401.38886377245,
+        "relative_standard_deviation_percent": 10.492182749664604
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          442000.0,
+          356000.0,
+          366000.0
+        ]
+      },
+      "previous_value": 366000.0,
+      "delta": 0.0,
+      "delta_percent": 0.0,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 369000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 359000.0,
+        "median": 369000.0,
+        "max": 445000.0,
+        "relative_range_percent": 23.306233062330623,
+        "standard_deviation": 38401.38886377245,
+        "relative_standard_deviation_percent": 10.406880450886844
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          445000.0,
+          359000.0,
+          369000.0
+        ]
+      },
+      "previous_value": 370000.0,
+      "delta": -1000.0,
+      "delta_percent": -0.2702702702702703,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 970142515.2,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 968255078.4,
+        "median": 970142515.2,
+        "max": 990170316.8,
+        "relative_range_percent": 2.2589710332900967,
+        "standard_deviation": 9916052.803027056,
+        "relative_standard_deviation_percent": 1.0221233115407595
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          968255078.4,
+          990170316.8,
+          970142515.2
+        ]
+      },
+      "previous_value": 977797120.0,
+      "delta": -7654604.799999952,
+      "delta_percent": -0.7828418230562955,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 5834.669958976434,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 5310.28527914577,
+        "median": 5834.669958976434,
+        "max": 6811.15394570148,
+        "relative_range_percent": 25.72328301529166,
+        "standard_deviation": 621.924166779579,
+        "relative_standard_deviation_percent": 10.659114759743533
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          5310.28527914577,
+          5834.669958976434,
+          6811.15394570148
+        ]
+      },
+      "previous_value": 5361.039183835394,
+      "delta": 473.6307751410395,
+      "delta_percent": 8.834682211783324,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 4048.582996,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 3881.987578,
+        "median": 4048.582996,
+        "max": 4070.00407,
+        "relative_range_percent": 4.644007352344266,
+        "standard_deviation": 84.03907621120474,
+        "relative_standard_deviation_percent": 2.075765182391848
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4070.00407,
+          3881.987578,
+          4048.582996
+        ]
+      },
+      "previous_value": 3957.261575,
+      "delta": 91.3214210000001,
+      "delta_percent": 2.307692308664233,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 916000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 847000.0,
+        "median": 916000.0,
+        "max": 989000.0,
+        "relative_range_percent": 15.502183406113538,
+        "standard_deviation": 57978.92337354632,
+        "relative_standard_deviation_percent": 6.329576787505056
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          989000.0,
+          916000.0,
+          847000.0
+        ]
+      },
+      "previous_value": 1050000.0,
+      "delta": -134000.0,
+      "delta_percent": -12.761904761904763,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 1423000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 1325000.0,
+        "median": 1423000.0,
+        "max": 1424000.0,
+        "relative_range_percent": 6.957132817990162,
+        "standard_deviation": 46435.139950496785,
+        "relative_standard_deviation_percent": 3.2631862228037094
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1423000.0,
+          1424000.0,
+          1325000.0
+        ]
+      },
+      "previous_value": 1441000.0,
+      "delta": -18000.0,
+      "delta_percent": -1.2491325468424705,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 1432000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 1334000.0,
+        "median": 1432000.0,
+        "max": 1433000.0,
+        "relative_range_percent": 6.91340782122905,
+        "standard_deviation": 46435.139950496785,
+        "relative_standard_deviation_percent": 3.2426773708447474
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1432000.0,
+          1433000.0,
+          1334000.0
+        ]
+      },
+      "previous_value": 1449000.0,
+      "delta": -17000.0,
+      "delta_percent": -1.173222912353347,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 1054972313.6,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 1045115699.2,
+        "median": 1054972313.6,
+        "max": 1069547520.0,
+        "relative_range_percent": 2.315873173640787,
+        "standard_deviation": 10036064.72586739,
+        "relative_standard_deviation_percent": 0.9513107212852064
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1045115699.2,
+          1054972313.6,
+          1069547520.0
+        ]
+      },
+      "previous_value": 1055286886.4,
+      "delta": -314572.7999999523,
+      "delta_percent": -0.029809220985687057,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 1948.4437876889917,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 1916.887955407052,
+        "median": 1948.4437876889917,
+        "max": 1995.9231274199312,
+        "relative_range_percent": 4.056322923568721,
+        "standard_deviation": 32.483528590822914,
+        "relative_standard_deviation_percent": 1.6671524627020904
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1995.9231274199312,
+          1916.887955407052,
+          1948.4437876889917
+        ]
+      },
+      "previous_value": 1871.9349405267546,
+      "delta": 76.50884716223709,
+      "delta_percent": 4.087153111245833,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "kafka",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 1054972313.6,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 1045115699.2,
+        "median": 1054972313.6,
+        "max": 1070386380.8,
+        "relative_range_percent": 2.395388132392397,
+        "standard_deviation": 10399538.791082004,
+        "relative_standard_deviation_percent": 0.9857641434773292
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1045115699.2,
+          1054972313.6,
+          1070386380.8
+        ]
+      },
+      "previous_value": 1055286886.4,
+      "delta": -314572.7999999523,
+      "delta_percent": -0.029809220985687057,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 12437.810945,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 11520.737327,
+        "median": 12437.810945,
+        "max": 12674.271229,
+        "relative_range_percent": 9.274412572284032,
+        "standard_deviation": 497.5024231994936,
+        "relative_standard_deviation_percent": 3.999919482611927
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          12674.271229,
+          11520.737327,
+          12437.810945
+        ]
+      },
+      "previous_value": 11363.636364,
+      "delta": 1074.1745809999993,
+      "delta_percent": 9.452736312497507,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 211000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 189000.0,
+        "median": 211000.0,
+        "max": 216000.0,
+        "relative_range_percent": 12.796208530805686,
+        "standard_deviation": 11728.408057172788,
+        "relative_standard_deviation_percent": 5.558487230887577
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          189000.0,
+          216000.0,
+          211000.0
+        ]
+      },
+      "previous_value": 230000.0,
+      "delta": -19000.0,
+      "delta_percent": -8.26086956521739,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 323000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 308000.0,
+        "median": 323000.0,
+        "max": 381000.0,
+        "relative_range_percent": 22.60061919504644,
+        "standard_deviation": 31478.38764754143,
+        "relative_standard_deviation_percent": 9.745630850632022
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          323000.0,
+          381000.0,
+          308000.0
+        ]
+      },
+      "previous_value": 390000.0,
+      "delta": -67000.0,
+      "delta_percent": -17.17948717948718,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 325000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 311000.0,
+        "median": 325000.0,
+        "max": 384000.0,
+        "relative_range_percent": 22.46153846153846,
+        "standard_deviation": 31633.315770982128,
+        "relative_standard_deviation_percent": 9.733327929532964
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          325000.0,
+          384000.0,
+          311000.0
+        ]
+      },
+      "previous_value": 392000.0,
+      "delta": -67000.0,
+      "delta_percent": -17.091836734693878,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 810863820.8,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 810758963.2,
+        "median": 810863820.8,
+        "max": 811492966.4,
+        "relative_range_percent": 0.09052114315271328,
+        "standard_deviation": 324136.4595844138,
+        "relative_standard_deviation_percent": 0.039974216541640746
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          810758963.2,
+          810863820.8,
+          811492966.4
+        ]
+      },
+      "previous_value": 811492966.4,
+      "delta": -629145.6000000238,
+      "delta_percent": -0.07752939656286635,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 28438.57977732592,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 27165.719035834296,
+        "median": 28438.57977732592,
+        "max": 33646.583021261285,
+        "relative_range_percent": 22.788986075156195,
+        "standard_deviation": 2803.669624174648,
+        "relative_standard_deviation_percent": 9.858683682966525
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          27165.719035834296,
+          33646.583021261285,
+          28438.57977732592
+        ]
+      },
+      "previous_value": 26710.614531108517,
+      "delta": 1727.9652462174017,
+      "delta_percent": 6.4692081277460955,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 7042.253521,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 6720.430108,
+        "median": 7042.253521,
+        "max": 7107.32054,
+        "relative_range_percent": 5.493844134498891,
+        "standard_deviation": 169.1443277498906,
+        "relative_standard_deviation_percent": 2.4018494540916797
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          6720.430108,
+          7042.253521,
+          7107.32054
+        ]
+      },
+      "previous_value": 6662.225183,
+      "delta": 380.0283380000001,
+      "delta_percent": 5.704225353560825,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 197000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 186000.0,
+        "median": 197000.0,
+        "max": 224000.0,
+        "relative_range_percent": 19.289340101522843,
+        "standard_deviation": 15965.24001977073,
+        "relative_standard_deviation_percent": 8.104182751152656
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          224000.0,
+          197000.0,
+          186000.0
+        ]
+      },
+      "previous_value": 226000.0,
+      "delta": -29000.0,
+      "delta_percent": -12.831858407079647,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 276000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 275000.0,
+        "median": 276000.0,
+        "max": 299000.0,
+        "relative_range_percent": 8.695652173913043,
+        "standard_deviation": 11085.52609887726,
+        "relative_standard_deviation_percent": 4.0164949633613265
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          299000.0,
+          276000.0,
+          275000.0
+        ]
+      },
+      "previous_value": 311000.0,
+      "delta": -35000.0,
+      "delta_percent": -11.254019292604502,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 277000.0,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 276000.0,
+        "median": 277000.0,
+        "max": 299000.0,
+        "relative_range_percent": 8.303249097472925,
+        "standard_deviation": 10614.455552060439,
+        "relative_standard_deviation_percent": 3.8319334122961872
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          299000.0,
+          277000.0,
+          276000.0
+        ]
+      },
+      "previous_value": 312000.0,
+      "delta": -35000.0,
+      "delta_percent": -11.217948717948719,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 847773696.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 846515404.8,
+        "median": 847773696.0,
+        "max": 847983411.2,
+        "relative_range_percent": 0.17316017316018442,
+        "standard_deviation": 648272.9191688962,
+        "relative_standard_deviation_percent": 0.07646768497626236
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          846515404.8,
+          847983411.2,
+          847773696.0
+        ]
+      },
+      "previous_value": 847459123.2,
+      "delta": 314572.7999999523,
+      "delta_percent": 0.03711952487007603,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 23351.44627182485,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 23315.729957215637,
+        "median": 23351.44627182485,
+        "max": 23401.5566715498,
+        "relative_range_percent": 0.3675434631974711,
+        "standard_deviation": 35.20248126238363,
+        "relative_standard_deviation_percent": 0.150750753733219
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          23401.5566715498,
+          23351.44627182485,
+          23315.729957215637
+        ]
+      },
+      "previous_value": 21338.340730624783,
+      "delta": 2013.1055412000678,
+      "delta_percent": 9.43421780828,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "redpanda",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 848088268.8,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 846934835.2,
+        "median": 848088268.8,
+        "max": 848612556.8,
+        "relative_range_percent": 0.19782393669632903,
+        "standard_deviation": 700796.1142442834,
+        "relative_standard_deviation_percent": 0.08263244994956395
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          846934835.2,
+          848088268.8,
+          848612556.8
+        ]
+      },
+      "previous_value": 847773696.0,
+      "delta": 314572.7999999523,
+      "delta_percent": 0.03710575139146005,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 4600.0,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 4593.0,
+        "median": 4600.0,
+        "max": 6129.0,
+        "relative_range_percent": 33.39130434782609,
+        "standard_deviation": 722.4330803303206,
+        "relative_standard_deviation_percent": 15.705066963702624
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          6129.0,
+          4600.0,
+          4593.0
+        ]
+      },
+      "previous_value": 5909.0,
+      "delta": -1309.0,
+      "delta_percent": -22.15264850228465,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 212.26,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 157.57,
+        "median": 212.26,
+        "max": 212.58,
+        "relative_range_percent": 25.916329030434383,
+        "standard_deviation": 25.856867989418642,
+        "relative_standard_deviation_percent": 12.18169602818178
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          157.57,
+          212.26,
+          212.58
+        ]
+      },
+      "previous_value": 163.79,
+      "delta": 48.47,
+      "delta_percent": 29.59277123145491,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 338.85,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 274.41,
+        "median": 338.85,
+        "max": 341.22,
+        "relative_range_percent": 19.716688800354138,
+        "standard_deviation": 30.951048447508203,
+        "relative_standard_deviation_percent": 9.134144443709074
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          274.41,
+          341.22,
+          338.85
+        ]
+      },
+      "previous_value": 284.65,
+      "delta": 54.200000000000045,
+      "delta_percent": 19.040927454769033,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 701.23,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 686.2,
+        "median": 701.23,
+        "max": 900.72,
+        "relative_range_percent": 30.591959841991923,
+        "standard_deviation": 97.77581580102287,
+        "relative_standard_deviation_percent": 13.943473011853866
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          701.23,
+          686.2,
+          900.72
+        ]
+      },
+      "previous_value": 758.77,
+      "delta": -57.539999999999964,
+      "delta_percent": -7.583325645452504,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 66490204.16,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 64581795.84,
+        "median": 66490204.16,
+        "max": 66511175.68,
+        "relative_range_percent": 2.901750512537449,
+        "standard_deviation": 904615.860001404,
+        "relative_standard_deviation_percent": 1.3605250148195724
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          64581795.84,
+          66511175.68,
+          66490204.16
+        ]
+      },
+      "previous_value": 66783805.44,
+      "delta": -293601.2800000012,
+      "delta_percent": -0.43962945517349844,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 2123.5854531848154,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 2122.2973869213424,
+        "median": 2123.5854531848154,
+        "max": 2703.9180042273056,
+        "relative_range_percent": 27.388613744442747,
+        "standard_deviation": 273.8754930802505,
+        "relative_standard_deviation_percent": 12.89684352798282
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2703.9180042273056,
+          2122.2973869213424,
+          2123.5854531848154
+        ]
+      },
+      "previous_value": 2593.0698134778954,
+      "delta": -469.48436029308004,
+      "delta_percent": -18.105349800181234,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 5791.0,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 4393.0,
+        "median": 5791.0,
+        "max": 5850.0,
+        "relative_range_percent": 25.15973061647384,
+        "standard_deviation": 673.3608905251989,
+        "relative_standard_deviation_percent": 11.627713530050059
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4393.0,
+          5850.0,
+          5791.0
+        ]
+      },
+      "previous_value": 4237.0,
+      "delta": 1554.0,
+      "delta_percent": 36.67689402879396,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 166.93,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 165.63,
+        "median": 166.93,
+        "max": 222.29,
+        "relative_range_percent": 33.942371053735094,
+        "standard_deviation": 26.40870058648601,
+        "relative_standard_deviation_percent": 15.820224397343802
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          222.29,
+          165.63,
+          166.93
+        ]
+      },
+      "previous_value": 231.38,
+      "delta": -64.44999999999999,
+      "delta_percent": -27.854611461664792,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 300.49,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 278.77,
+        "median": 300.49,
+        "max": 345.5,
+        "relative_range_percent": 22.207061799061538,
+        "standard_deviation": 27.7899890048357,
+        "relative_standard_deviation_percent": 9.24822423536081
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          345.5,
+          278.77,
+          300.49
+        ]
+      },
+      "previous_value": 341.21,
+      "delta": -40.71999999999997,
+      "delta_percent": -11.933999589695487,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 789.12,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 677.38,
+        "median": 789.12,
+        "max": 833.39,
+        "relative_range_percent": 19.770123682076235,
+        "standard_deviation": 65.64617328273344,
+        "relative_standard_deviation_percent": 8.318908820297729
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          833.39,
+          789.12,
+          677.38
+        ]
+      },
+      "previous_value": 756.44,
+      "delta": 32.67999999999995,
+      "delta_percent": 4.320236899159212,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 125535518.72,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 123752939.52,
+        "median": 125535518.72,
+        "max": 130170224.64,
+        "relative_range_percent": 5.111927831607087,
+        "standard_deviation": 2704720.8909306293,
+        "relative_standard_deviation_percent": 2.154546313671877
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          123752939.52,
+          125535518.72,
+          130170224.64
+        ]
+      },
+      "previous_value": 122735820.80000001,
+      "delta": 2799697.919999987,
+      "delta_percent": 2.281076463049968,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 2543.681368297082,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 2034.585926158773,
+        "median": 2543.681368297082,
+        "max": 2573.9634842096348,
+        "relative_range_percent": 21.204603877409333,
+        "standard_deviation": 247.4364847522721,
+        "relative_standard_deviation_percent": 9.727495268714547
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2034.585926158773,
+          2573.9634842096348,
+          2543.681368297082
+        ]
+      },
+      "previous_value": 1982.9824412853773,
+      "delta": 560.6989270117047,
+      "delta_percent": 28.275536653176687,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-07T13:54:00.548806+00:00",
+      "timestamp_ms": 1796651640548.806,
+      "run_file": "2026-12-07T135400.548806+0000-04ff0e7b42f8-cluster-comparison.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/47833382584",
+      "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+      "benchmark_suite": "cluster-comparison",
+      "benchmark_series": "cluster-comparison",
+      "backend": "nats",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 126101749.76,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 124382085.12,
+        "median": 126101749.76,
+        "max": 130495283.2,
+        "relative_range_percent": 4.847829702311657,
+        "standard_deviation": 2574049.4108997514,
+        "relative_standard_deviation_percent": 2.0412479730049315
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          124382085.12,
+          126101749.76,
+          130495283.2
+        ]
+      },
+      "previous_value": 123228651.52000001,
+      "delta": 2873098.2399999946,
+      "delta_percent": 2.3315180394826367,
+      "improved": false
     }
   ]
 }
