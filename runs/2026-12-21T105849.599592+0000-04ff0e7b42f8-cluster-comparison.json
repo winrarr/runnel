@@ -1,0 +1,1789 @@
+{
+  "history_schema_version": 1,
+  "schema_version": 2,
+  "run_id": "aggregate-2026-12-21T10:58:49.599592+00:00",
+  "started_at": "2026-12-21T10:51:54.214366+00:00",
+  "generated_at": "2026-12-21T10:58:49.599592+00:00",
+  "finished_at": "2026-12-21T10:58:49.599592+00:00",
+  "status": "complete",
+  "command": [
+    "scripts/benchmarks/compare.py",
+    "--nodes",
+    "3",
+    "--backends",
+    "kafka,redpanda,nats",
+    "--messages",
+    "10000",
+    "--payload-sizes",
+    "100,1024",
+    "--cpus",
+    "2",
+    "--memory",
+    "2g",
+    "--client-cpus",
+    "1",
+    "--client-memory",
+    "512m",
+    "--output",
+    "benchmark-results/raw/cluster-comparison-1.json"
+  ],
+  "source": {
+    "repository": "winrarr/runnel",
+    "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+    "ref": "main",
+    "event": "schedule",
+    "workflow": "Competitor benchmark history",
+    "run_id": "50783414839",
+    "run_url": "https://github.com/winrarr/runnel/actions/runs/50783414839",
+    "profile": "scheduled",
+    "repetitions": 3,
+    "repetition_run_ids": [
+      "20261221105154214366",
+      "20261221105414048076",
+      "20261221105629901302"
+    ]
+  },
+  "environment": {
+    "host": "runnervmdxvd2",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.12.3",
+    "cpus": 4,
+    "docker_server": "28.0.4"
+  },
+  "comparison_mode": "three-node replicated durable publish; backend-specific clients; publish-only first slice",
+  "benchmark_suite": "cluster-comparison",
+  "resource_limits": {
+    "broker_cpu": "2",
+    "broker_memory": "2g",
+    "client_cpu": "1",
+    "client_memory": "512m",
+    "client_scope": "Runnel uses an unbounded host-side Python client; native competitor clients run in containers with the declared client limits"
+  },
+  "workload": {
+    "messages": 10000,
+    "payload_sizes_bytes": [
+      100,
+      1024
+    ],
+    "single_node": false,
+    "nodes": 3,
+    "replication_factor": 3,
+    "operations": [
+      "publish"
+    ],
+    "compression": "disabled where the native client exposes the setting"
+  },
+  "comparison_guardrail": {
+    "classification": "native-tool-baseline",
+    "apples_to_apples": false,
+    "ranking_eligible": false,
+    "experimental": true,
+    "mismatch_dimensions": [
+      "acknowledgement",
+      "durability",
+      "replication",
+      "delivery",
+      "batching",
+      "client",
+      "latency"
+    ],
+    "scenario_scope": "publish-only",
+    "reason": "native clients and operation-specific acknowledgement, durability, replication, delivery, batching, client, and latency boundaries are not an apples-to-apples end-to-end ranking"
+  },
+  "aggregate": {
+    "repetitions": 3,
+    "first_generated_at": "2026-12-21T10:54:13.927571+00:00",
+    "last_generated_at": "2026-12-21T10:58:49.599592+00:00"
+  },
+  "repetition_runs": [
+    {
+      "run_id": "20261221105154214366",
+      "generated_at": "2026-12-21T10:54:13.927571+00:00",
+      "source_result": "cluster-comparison-1.json"
+    },
+    {
+      "run_id": "20261221105414048076",
+      "generated_at": "2026-12-21T10:56:29.786098+00:00",
+      "source_result": "cluster-comparison-2.json"
+    },
+    {
+      "run_id": "20261221105629901302",
+      "generated_at": "2026-12-21T10:58:49.599592+00:00",
+      "source_result": "cluster-comparison-3.json"
+    }
+  ],
+  "backends": {
+    "kafka": {
+      "image": "apache/kafka:4.3.1",
+      "image_id": "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11",
+      "image_ids": [
+        "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11",
+        "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11",
+        "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11"
+      ],
+      "runtime": "container",
+      "cpu_limit": "2",
+      "memory_limit": "2g",
+      "acknowledgement": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+      "replication": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+      "measurement_boundary": "Kafka native producer performance client over the Kafka protocol; durable publish only",
+      "measurement_client": "Kafka producer performance client",
+      "client_image": "apache/kafka:4.3.1",
+      "semantic_metadata": {
+        "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+        "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+        "measurement_boundary": "Kafka native producer performance client over the Kafka protocol; durable publish only",
+        "client_identity": {
+          "name": "Kafka producer performance client",
+          "image": "apache/kafka:4.3.1"
+        },
+        "scenario_classes": [
+          "publish-only"
+        ],
+        "scenario_boundaries": {
+          "publish-only": {
+            "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+            "durability_boundary": "one-partition broker log with replication factor three and min.insync.replicas=3; filesystem flush behavior is not asserted",
+            "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+            "delivery_boundary": "not applicable to publish-only",
+            "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+            "client_boundary": "Kafka producer performance client from apache/kafka:4.3.1",
+            "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+          }
+        },
+        "comparison": {
+          "classification": "native-tool-baseline",
+          "apples_to_apples": false,
+          "ranking_eligible": false,
+          "experimental": true,
+          "mismatch_dimensions": [
+            "acknowledgement",
+            "durability",
+            "replication",
+            "delivery",
+            "batching",
+            "client",
+            "latency"
+          ]
+        }
+      },
+      "startup_seconds": 0.197215611,
+      "nodes": [
+        {
+          "image": "apache/kafka:4.3.1",
+          "image_id": "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.157913883,
+          "resource_samples": {
+            "samples": 26,
+            "cpu_percent_avg": 20.282307692307693,
+            "cpu_percent_max": 110.6,
+            "memory_bytes_avg": 314539729.52615386,
+            "memory_bytes_max": 365953024.0,
+            "memory_percent_avg": 14.647692307692306,
+            "memory_percent_max": 17.04
+          },
+          "log_tail": "afka-3/<unresolved>:9093}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:0])}) to VoterSet(voters={1=VoterNode(voterKey=ReplicaKey(id=1, directoryId=fR2-i09-8hemB5wMOMHfFg), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=runnel-compare-31292-1797850314233847001-kafka-1/<unresolved>:9093}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:1]), 2=VoterNode(voterKey=ReplicaKey(id=2, directoryId=G5nAQGVEjrW-8NMTl6v4Rg), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=runnel-compare-31292-1797850314233847001-kafka-2/<unresolved>:9093}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:1]), 3=VoterNode(voterKey=ReplicaKey(id=3, directoryId=K7bYpCmpEh3F-Qo4JrSF7Q), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=runnel-compare-31292-1797850314233847001-kafka-3/<unresolved>:9093}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:1])}) (org.apache.kafka.raft.internals.UpdateVoterHandler)\n[2026-12-21 10:52:07,375] INFO [LogLoader partition=bench-kafka-100-0, dir=/var/lib/kafka/data] Loading producer state till offset 0 (org.apache.kafka.storage.internals.log.UnifiedLog)\n[2026-12-21 10:52:07,381] INFO Created log for partition bench-kafka-100-0 in /var/lib/kafka/data/bench-kafka-100-0 with properties {min.insync.replicas=3} (kafka.log.LogManager)\n[2026-12-21 10:52:07,384] INFO [Partition bench-kafka-100-0 broker=1] No checkpointed highwatermark is found for partition bench-kafka-100-0 (kafka.cluster.Partition)\n[2026-12-21 10:52:07,391] INFO [Partition bench-kafka-100-0 broker=1] Log loaded for partition bench-kafka-100-0 with initial high watermark 0 (kafka.cluster.Partition)\n[2026-12-21 10:52:07,400] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(bench-kafka-100-0) (kafka.server.ReplicaFetcherManager)\n[2026-12-21 10:52:07,441] INFO [ReplicaFetcherThread-0-3]: Starting (kafka.server.ReplicaFetcherThread)\n[2026-12-21 10:52:07,447] INFO [ReplicaFetcherManager on broker 1] Added fetcher to broker 3 for partitions HashMap(bench-kafka-100-0 -> InitialFetchState(Some(N_pgI3VPSbW54TGK5psz7w),BrokerEndPoint[id=3, host=runnel-compare-31292-1797850314233847001-kafka-3, port=9092],0,0)) (kafka.server.ReplicaFetcherManager)\n[2026-12-21 10:52:07,455] INFO [DynamicConfigPublisher broker id=1] Updating topic bench-kafka-100 with new configuration : min.insync.replicas -> 3 (kafka.server.metadata.DynamicConfigPublisher)\n[2026-12-21 10:52:08,451] INFO [ReplicaFetcher replicaId=1, leaderId=3, fetcherId=0] Truncating partition bench-kafka-100-0 with TruncationState(offset=0, completed=true) due to local high watermark 0 (kafka.server.ReplicaFetcherThread)\n[2026-12-21 10:52:08,453] INFO [UnifiedLog partition=bench-kafka-100-0, dir=/var/lib/kafka/data] Truncating to 0 has no effect as the largest offset in the log is -1 (org.apache.kafka.storage.internals.log.UnifiedLog)\n[2026-12-21 10:52:25,383] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(bench-kafka-1024-0) (kafka.server.ReplicaFetcherManager)\n[2026-12-21 10:52:25,397] INFO [LogLoader partition=bench-kafka-1024-0, dir=/var/lib/kafka/data] Loading producer state till offset 0 (org.apache.kafka.storage.internals.log.UnifiedLog)\n[2026-12-21 10:52:25,399] INFO Created log for partition bench-kafka-1024-0 in /var/lib/kafka/data/bench-kafka-1024-0 with properties {min.insync.replicas=3} (kafka.log.LogManager)\n[2026-12-21 10:52:25,401] INFO [Partition bench-kafka-1024-0 broker=1] No checkpointed highwatermark is found for partition bench-kafka-1024-0 (kafka.cluster.Partition)\n[2026-12-21 10:52:25,401] INFO [Partition bench-kafka-1024-0 broker=1] Log loaded for partition bench-kafka-1024-0 with initial high watermark 0 (kafka.cluster.Partition)\n[2026-12-21 10:52:25,414] INFO [DynamicConfigPublisher broker id=1] Updating topic bench-kafka-1024 with new configuration : min.insync.replicas -> 3 (kafka.server.metadata.DynamicConfigPublisher)\n"
+        },
+        {
+          "image": "apache/kafka:4.3.1",
+          "image_id": "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.148250757,
+          "resource_samples": {
+            "samples": 24,
+            "cpu_percent_avg": 9.6925,
+            "cpu_percent_max": 122.73,
+            "memory_bytes_avg": 319426833.06666666,
+            "memory_bytes_max": 339738624.0,
+            "memory_percent_avg": 14.875833333333333,
+            "memory_percent_max": 15.82
+          },
+          "log_tail": "as the largest offset in the log is -1 (org.apache.kafka.storage.internals.log.UnifiedLog)\n[2026-12-21 10:52:25,402] INFO [DynamicConfigPublisher broker id=2] Updating topic bench-kafka-1024 with new configuration : min.insync.replicas -> 3 (kafka.server.metadata.DynamicConfigPublisher)\n[2026-12-21 10:52:44,304] INFO [ReplicaFetcher replicaId=2, leaderId=1, fetcherId=0] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,304] INFO [ReplicaFetcher replicaId=2, leaderId=1, fetcherId=0] Cancelled in-flight FETCH request with correlation id 699 due to node 1 being disconnected (elapsed time since creation: 474ms, elapsed time since send: 474ms, throttle time: 0ms, request timeout: 30000ms) (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,304] INFO [NodeToControllerChannelManager id=2 name=registration] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,305] INFO [ReplicaFetcher replicaId=2, leaderId=1, fetcherId=0] Client requested connection close from node 1 (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,306] INFO [NodeToControllerChannelManager id=2 name=heartbeat] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,306] INFO [RaftManager id=2] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,306] INFO [RaftManager id=2] Cancelled in-flight FETCH request with correlation id 766 due to node 1 being disconnected (elapsed time since creation: 40ms, elapsed time since send: 39ms, throttle time: 0ms, request timeout: 2000ms) (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,305] INFO [ReplicaFetcher replicaId=2, leaderId=1, fetcherId=0] Error sending fetch request (sessionId=229118604, epoch=699) to node 1: (org.apache.kafka.clients.FetchSessionHandler)\njava.io.IOException: Connection to 1 was disconnected before the response was read\n\tat org.apache.kafka.clients.NetworkClientUtils.sendAndReceive(NetworkClientUtils.java:111)\n\tat kafka.server.BrokerBlockingSender.sendRequest(BrokerBlockingSender.scala:112)\n\tat kafka.server.RemoteLeaderEndPoint.fetch(RemoteLeaderEndPoint.scala:77)\n\tat kafka.server.AbstractFetcherThread.processFetchRequest(AbstractFetcherThread.scala:325)\n\tat kafka.server.AbstractFetcherThread.$anonfun$maybeFetch$3(AbstractFetcherThread.scala:133)\n\tat java.base/java.util.Optional.ifPresent(Unknown Source)\n\tat kafka.server.AbstractFetcherThread.maybeFetch(AbstractFetcherThread.scala:132)\n\tat kafka.server.AbstractFetcherThread.doWork(AbstractFetcherThread.scala:113)\n\tat kafka.server.ReplicaFetcherThread.doWork(ReplicaFetcherThread.scala:107)\n\tat org.apache.kafka.server.util.ShutdownableThread.run(ShutdownableThread.java:136)\n[2026-12-21 10:52:44,312] WARN [ReplicaFetcher replicaId=2, leaderId=1, fetcherId=0] Error in response for fetch request (type=FetchRequest, replicaId=2, maxWait=500, minBytes=1, maxBytes=10485760, fetchData={}, isolationLevel=read_uncommitted, removed=, replaced=, metadata=(sessionId=229118604, epoch=699), rackId=) (kafka.server.ReplicaFetcherThread)\njava.io.IOException: Connection to 1 was disconnected before the response was read\n\tat org.apache.kafka.clients.NetworkClientUtils.sendAndReceive(NetworkClientUtils.java:111)\n\tat kafka.server.BrokerBlockingSender.sendRequest(BrokerBlockingSender.scala:112)\n\tat kafka.server.RemoteLeaderEndPoint.fetch(RemoteLeaderEndPoint.scala:77)\n\tat kafka.server.AbstractFetcherThread.processFetchRequest(AbstractFetcherThread.scala:325)\n\tat kafka.server.AbstractFetcherThread.$anonfun$maybeFetch$3(AbstractFetcherThread.scala:133)\n\tat java.base/java.util.Optional.ifPresent(Unknown Source)\n\tat kafka.server.AbstractFetcherThread.maybeFetch(AbstractFetcherThread.scala:132)\n\tat kafka.server.AbstractFetcherThread.doWork(AbstractFetcherThread.scala:113)\n\tat kafka.server.ReplicaFetcherThread.doWork(ReplicaFetcherThread.scala:107)\n\tat org.apache.kafka.server.util.ShutdownableThread.run(ShutdownableThread.java:136)\n"
+        },
+        {
+          "image": "apache/kafka:4.3.1",
+          "image_id": "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.197215611,
+          "resource_samples": {
+            "samples": 25,
+            "cpu_percent_avg": 15.351600000000001,
+            "cpu_percent_max": 125.37,
+            "memory_bytes_avg": 310776535.4496,
+            "memory_bytes_max": 338585190.4,
+            "memory_percent_avg": 14.4712,
+            "memory_percent_max": 15.77
+          },
+          "log_tail": "roker id=3] Updating topic bench-kafka-1024 with new configuration : min.insync.replicas -> 3 (kafka.server.metadata.DynamicConfigPublisher)\n[2026-12-21 10:52:44,304] INFO [ReplicaFetcher replicaId=3, leaderId=1, fetcherId=0] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,304] INFO [NodeToControllerChannelManager id=3 name=heartbeat] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,305] INFO [NodeToControllerChannelManager id=3 name=forwarding] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,305] INFO [NodeToControllerChannelManager id=3 name=registration] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,306] INFO [RaftManager id=3] Node 1 disconnected. (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,307] INFO [ReplicaFetcher replicaId=3, leaderId=1, fetcherId=0] Cancelled in-flight FETCH request with correlation id 699 due to node 1 being disconnected (elapsed time since creation: 474ms, elapsed time since send: 474ms, throttle time: 0ms, request timeout: 30000ms) (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,308] INFO [ReplicaFetcher replicaId=3, leaderId=1, fetcherId=0] Client requested connection close from node 1 (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,308] INFO [ReplicaFetcher replicaId=3, leaderId=1, fetcherId=0] Error sending fetch request (sessionId=399159423, epoch=699) to node 1: (org.apache.kafka.clients.FetchSessionHandler)\njava.io.IOException: Connection to 1 was disconnected before the response was read\n\tat org.apache.kafka.clients.NetworkClientUtils.sendAndReceive(NetworkClientUtils.java:111)\n\tat kafka.server.BrokerBlockingSender.sendRequest(BrokerBlockingSender.scala:112)\n\tat kafka.server.RemoteLeaderEndPoint.fetch(RemoteLeaderEndPoint.scala:77)\n\tat kafka.server.AbstractFetcherThread.processFetchRequest(AbstractFetcherThread.scala:325)\n\tat kafka.server.AbstractFetcherThread.$anonfun$maybeFetch$3(AbstractFetcherThread.scala:133)\n\tat java.base/java.util.Optional.ifPresent(Unknown Source)\n\tat kafka.server.AbstractFetcherThread.maybeFetch(AbstractFetcherThread.scala:132)\n\tat kafka.server.AbstractFetcherThread.doWork(AbstractFetcherThread.scala:113)\n\tat kafka.server.ReplicaFetcherThread.doWork(ReplicaFetcherThread.scala:107)\n\tat org.apache.kafka.server.util.ShutdownableThread.run(ShutdownableThread.java:136)\n[2026-12-21 10:52:44,309] INFO [RaftManager id=3] Cancelled in-flight FETCH request with correlation id 714 due to node 1 being disconnected (elapsed time since creation: 41ms, elapsed time since send: 40ms, throttle time: 0ms, request timeout: 2000ms) (org.apache.kafka.clients.NetworkClient)\n[2026-12-21 10:52:44,314] WARN [ReplicaFetcher replicaId=3, leaderId=1, fetcherId=0] Error in response for fetch request (type=FetchRequest, replicaId=3, maxWait=500, minBytes=1, maxBytes=10485760, fetchData={}, isolationLevel=read_uncommitted, removed=, replaced=, metadata=(sessionId=399159423, epoch=699), rackId=) (kafka.server.ReplicaFetcherThread)\njava.io.IOException: Connection to 1 was disconnected before the response was read\n\tat org.apache.kafka.clients.NetworkClientUtils.sendAndReceive(NetworkClientUtils.java:111)\n\tat kafka.server.BrokerBlockingSender.sendRequest(BrokerBlockingSender.scala:112)\n\tat kafka.server.RemoteLeaderEndPoint.fetch(RemoteLeaderEndPoint.scala:77)\n\tat kafka.server.AbstractFetcherThread.processFetchRequest(AbstractFetcherThread.scala:325)\n\tat kafka.server.AbstractFetcherThread.$anonfun$maybeFetch$3(AbstractFetcherThread.scala:133)\n\tat java.base/java.util.Optional.ifPresent(Unknown Source)\n\tat kafka.server.AbstractFetcherThread.maybeFetch(AbstractFetcherThread.scala:132)\n\tat kafka.server.AbstractFetcherThread.doWork(AbstractFetcherThread.scala:113)\n\tat kafka.server.ReplicaFetcherThread.doWork(ReplicaFetcherThread.scala:107)\n\tat org.apache.kafka.server.util.ShutdownableThread.run(ShutdownableThread.java:136)\n"
+        }
+      ],
+      "resource_samples": {
+        "nodes": [
+          {
+            "samples": 26,
+            "cpu_percent_avg": 20.282307692307693,
+            "cpu_percent_max": 110.6,
+            "memory_bytes_avg": 314539729.52615386,
+            "memory_bytes_max": 365953024.0,
+            "memory_percent_avg": 14.647692307692306,
+            "memory_percent_max": 17.04
+          },
+          {
+            "samples": 24,
+            "cpu_percent_avg": 9.6925,
+            "cpu_percent_max": 122.73,
+            "memory_bytes_avg": 319426833.06666666,
+            "memory_bytes_max": 339738624.0,
+            "memory_percent_avg": 14.875833333333333,
+            "memory_percent_max": 15.82
+          },
+          {
+            "samples": 25,
+            "cpu_percent_avg": 15.351600000000001,
+            "cpu_percent_max": 125.37,
+            "memory_bytes_avg": 310776535.4496,
+            "memory_bytes_max": 338585190.4,
+            "memory_percent_avg": 14.4712,
+            "memory_percent_max": 15.77
+          }
+        ],
+        "samples": 25.0,
+        "memory_bytes_avg": 928121223.3488774,
+        "memory_bytes_max": 1050778009.5999999
+      },
+      "scenarios": [
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "throughput_messages_per_second": 9661.835749,
+          "latency_microseconds": {
+            "avg": 289140.0,
+            "p50": 293000.0,
+            "p95": 341000.0,
+            "p99": 350000.0,
+            "p999": 354000.0,
+            "max": 680000.0
+          },
+          "resource_samples": {
+            "nodes": [
+              {
+                "samples": 6,
+                "cpu_percent_avg": 5.841666666666666,
+                "cpu_percent_max": 15.14,
+                "memory_bytes_avg": 338060902.40000004,
+                "memory_bytes_max": 339528908.8,
+                "memory_percent_avg": 15.743333333333334,
+                "memory_percent_max": 15.81,
+                "cpu_seconds": 0.3981079999999997,
+                "elapsed_seconds": 7.553512176
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 2.8760000000000003,
+                "cpu_percent_max": 4.45,
+                "memory_bytes_avg": 320067338.24,
+                "memory_bytes_max": 325687705.6,
+                "memory_percent_avg": 14.906,
+                "memory_percent_max": 15.17,
+                "cpu_seconds": 0.34222100000000033,
+                "elapsed_seconds": 7.232487617
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 11.6,
+                "cpu_percent_max": 20.14,
+                "memory_bytes_avg": 327071825.91999996,
+                "memory_bytes_max": 338585190.4,
+                "memory_percent_avg": 15.232,
+                "memory_percent_max": 15.77,
+                "cpu_seconds": 1.2645270000000002,
+                "elapsed_seconds": 7.196937067
+              }
+            ],
+            "samples": 5.0,
+            "cpu_seconds": 1.7379739999999995,
+            "memory_bytes_avg": 934176358.4000001,
+            "memory_bytes_max": 966262784.0,
+            "elapsed_seconds": 7.576698887
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+              "durability_boundary": "one-partition broker log with replication factor three and min.insync.replicas=3; filesystem flush behavior is not asserted",
+              "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 9354.53695,
+              "median": 9661.835749,
+              "max": 9727.626459,
+              "samples": [
+                9727.626459,
+                9354.53695,
+                9661.835749
+              ],
+              "standard_deviation": 162.60270296885773,
+              "relative_range_percent": 3.8614764180669727,
+              "relative_standard_deviation_percent": 1.6829379756914942
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 235000.0,
+              "median": 293000.0,
+              "max": 310000.0,
+              "samples": [
+                310000.0,
+                293000.0,
+                235000.0
+              ],
+              "standard_deviation": 32107.45846199741,
+              "relative_range_percent": 25.597269624573375,
+              "relative_standard_deviation_percent": 10.95817694948717
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 287000.0,
+              "median": 350000.0,
+              "max": 350000.0,
+              "samples": [
+                350000.0,
+                350000.0,
+                287000.0
+              ],
+              "standard_deviation": 29698.484809834998,
+              "relative_range_percent": 18.0,
+              "relative_standard_deviation_percent": 8.485281374238571
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 288000.0,
+              "median": 354000.0,
+              "max": 355000.0,
+              "samples": [
+                355000.0,
+                354000.0,
+                288000.0
+              ],
+              "standard_deviation": 31351.058816073324,
+              "relative_range_percent": 18.926553672316384,
+              "relative_standard_deviation_percent": 8.856231303975514
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 674000.0,
+              "median": 680000.0,
+              "max": 774000.0,
+              "samples": [
+                774000.0,
+                674000.0,
+                680000.0
+              ],
+              "standard_deviation": 45791.79936286506,
+              "relative_range_percent": 14.705882352941178,
+              "relative_standard_deviation_percent": 6.734088141597802
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 1.7226879999999998,
+              "median": 1.7379739999999995,
+              "max": 2.004856,
+              "samples": [
+                2.004856,
+                1.7379739999999995,
+                1.7226879999999998
+              ],
+              "standard_deviation": 0.12956270208495818,
+              "relative_range_percent": 16.235455766311837,
+              "relative_standard_deviation_percent": 7.454812447422012
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 961229619.2,
+              "median": 966262784.0,
+              "max": 1003801804.8,
+              "samples": [
+                1003801804.8,
+                966262784.0,
+                961229619.2
+              ],
+              "standard_deviation": 18993863.972017754,
+              "relative_range_percent": 4.405860010851862,
+              "relative_standard_deviation_percent": 1.9657037698781694
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 4987.889404525811,
+              "median": 5753.8260066030925,
+              "max": 5804.881673291972,
+              "samples": [
+                4987.889404525811,
+                5753.8260066030925,
+                5804.881673291972
+              ],
+              "standard_deviation": 373.68167182575434,
+              "relative_range_percent": 14.199113213165996,
+              "relative_standard_deviation_percent": 6.494490299096933
+            }
+          }
+        },
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "throughput_messages_per_second": 3863.987635,
+          "latency_microseconds": {
+            "avg": 791820.0,
+            "p50": 778000.0,
+            "p95": 1223000.0,
+            "p99": 1280000.0,
+            "p999": 1290000.0,
+            "max": 1290000.0
+          },
+          "resource_samples": {
+            "nodes": [
+              {
+                "samples": 6,
+                "cpu_percent_avg": 18.638333333333332,
+                "cpu_percent_max": 97.44,
+                "memory_bytes_avg": 350224384.0,
+                "memory_bytes_max": 364485017.6,
+                "memory_percent_avg": 16.308333333333334,
+                "memory_percent_max": 16.97,
+                "cpu_seconds": 2.674707999999999,
+                "elapsed_seconds": 9.019373365
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 8.528,
+                "cpu_percent_max": 27.13,
+                "memory_bytes_avg": 330699898.88,
+                "memory_bytes_max": 339738624.0,
+                "memory_percent_avg": 15.4,
+                "memory_percent_max": 15.82,
+                "cpu_seconds": 1.065099,
+                "elapsed_seconds": 9.022211227
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 8.358,
+                "cpu_percent_max": 24.08,
+                "memory_bytes_avg": 329462579.2,
+                "memory_bytes_max": 334390886.4,
+                "memory_percent_avg": 15.342000000000002,
+                "memory_percent_max": 15.57,
+                "cpu_seconds": 0.7958439999999989,
+                "elapsed_seconds": 9.019550905
+              }
+            ],
+            "samples": 6.0,
+            "cpu_seconds": 4.886871999999999,
+            "memory_bytes_avg": 1004925279.0857143,
+            "memory_bytes_max": 1050778009.5999999,
+            "elapsed_seconds": 9.098610746
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+              "durability_boundary": "one-partition broker log with replication factor three and min.insync.replicas=3; filesystem flush behavior is not asserted",
+              "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 3808.073115,
+              "median": 3863.987635,
+              "max": 4123.71134,
+              "samples": [
+                4123.71134,
+                3808.073115,
+                3863.987635
+              ],
+              "standard_deviation": 137.52184697830046,
+              "relative_range_percent": 8.168717263506453,
+              "relative_standard_deviation_percent": 3.559065400019078
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 766000.0,
+              "median": 778000.0,
+              "max": 812000.0,
+              "samples": [
+                766000.0,
+                812000.0,
+                778000.0
+              ],
+              "standard_deviation": 19482.18559493661,
+              "relative_range_percent": 5.912596401028278,
+              "relative_standard_deviation_percent": 2.5041369659301553
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 1072000.0,
+              "median": 1280000.0,
+              "max": 1288000.0,
+              "samples": [
+                1072000.0,
+                1288000.0,
+                1280000.0
+              ],
+              "standard_deviation": 99991.11071601426,
+              "relative_range_percent": 16.875,
+              "relative_standard_deviation_percent": 7.811805524688614
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 1085000.0,
+              "median": 1290000.0,
+              "max": 1297000.0,
+              "samples": [
+                1085000.0,
+                1297000.0,
+                1290000.0
+              ],
+              "standard_deviation": 98329.37845154248,
+              "relative_range_percent": 16.434108527131784,
+              "relative_standard_deviation_percent": 7.6224324381040685
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 1086000.0,
+              "median": 1290000.0,
+              "max": 1297000.0,
+              "samples": [
+                1086000.0,
+                1297000.0,
+                1290000.0
+              ],
+              "standard_deviation": 97858.17401843457,
+              "relative_range_percent": 16.356589147286822,
+              "relative_standard_deviation_percent": 7.585904962669346
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 4.535650999999998,
+              "median": 4.886871999999999,
+              "max": 5.167926,
+              "samples": [
+                4.535650999999998,
+                5.167926,
+                4.886871999999999
+              ],
+              "standard_deviation": 0.25865447079968873,
+              "relative_range_percent": 12.938235337451069,
+              "relative_standard_deviation_percent": 5.292843168384373
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 1038614528.0,
+              "median": 1050778009.5999999,
+              "max": 1057174323.2,
+              "samples": [
+                1038614528.0,
+                1057174323.2,
+                1050778009.5999999
+              ],
+              "standard_deviation": 7697973.111071568,
+              "relative_range_percent": 1.7662907893423858,
+              "relative_standard_deviation_percent": 0.7325974697550017
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 1935.0122273422646,
+              "median": 2046.2987366970121,
+              "max": 2204.755171859564,
+              "samples": [
+                2204.755171859564,
+                1935.0122273422646,
+                2046.2987366970121
+              ],
+              "standard_deviation": 110.68191919271854,
+              "relative_range_percent": 13.181992427591444,
+              "relative_standard_deviation_percent": 5.408883718091588
+            }
+          }
+        }
+      ],
+      "repetition_summary": {
+        "samples": {
+          "count": 3,
+          "min": 24.0,
+          "median": 25.0,
+          "max": 25.0,
+          "samples": [
+            24.0,
+            25.0,
+            25.0
+          ],
+          "standard_deviation": 0.4714045207910317,
+          "relative_range_percent": 4.0,
+          "relative_standard_deviation_percent": 1.8856180831641267
+        },
+        "memory_bytes_avg": {
+          "count": 3,
+          "min": 918656641.940057,
+          "median": 928121223.3488774,
+          "max": 944743098.0424205,
+          "samples": [
+            944743098.0424205,
+            928121223.3488774,
+            918656641.940057
+          ],
+          "standard_deviation": 10782538.412496034,
+          "relative_range_percent": 2.8106733739195686,
+          "relative_standard_deviation_percent": 1.1617597078095172
+        },
+        "memory_bytes_max": {
+          "count": 3,
+          "min": 1044276838.4,
+          "median": 1050778009.5999999,
+          "max": 1057174323.2,
+          "samples": [
+            1044276838.4,
+            1057174323.2,
+            1050778009.5999999
+          ],
+          "standard_deviation": 5265434.125897441,
+          "relative_range_percent": 1.227422412932848,
+          "relative_standard_deviation_percent": 0.5010986219536356
+        }
+      },
+      "repetitions": 3
+    },
+    "redpanda": {
+      "image": "docker.redpanda.com/redpandadata/redpanda:v26.2.1",
+      "image_id": "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77",
+      "image_ids": [
+        "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77",
+        "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77",
+        "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77"
+      ],
+      "runtime": "container",
+      "cpu_limit": "2",
+      "memory_limit": "2g",
+      "acknowledgement": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+      "replication": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+      "measurement_boundary": "Kafka native producer performance client over the Kafka protocol; durable publish only",
+      "measurement_client": "Kafka producer performance client",
+      "client_image": "apache/kafka:4.3.1",
+      "semantic_metadata": {
+        "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+        "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+        "measurement_boundary": "Kafka native producer performance client over the Kafka protocol; durable publish only",
+        "client_identity": {
+          "name": "Kafka producer performance client",
+          "image": "apache/kafka:4.3.1"
+        },
+        "scenario_classes": [
+          "publish-only"
+        ],
+        "scenario_boundaries": {
+          "publish-only": {
+            "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+            "durability_boundary": "one-partition broker log with replication factor three and min.insync.replicas=3; filesystem flush behavior is not asserted",
+            "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+            "delivery_boundary": "not applicable to publish-only",
+            "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+            "client_boundary": "Kafka producer performance client from apache/kafka:4.3.1",
+            "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+          }
+        },
+        "comparison": {
+          "classification": "native-tool-baseline",
+          "apples_to_apples": false,
+          "ranking_eligible": false,
+          "experimental": true,
+          "mismatch_dimensions": [
+            "acknowledgement",
+            "durability",
+            "replication",
+            "delivery",
+            "batching",
+            "client",
+            "latency"
+          ]
+        }
+      },
+      "startup_seconds": 0.149894781,
+      "nodes": [
+        {
+          "image": "docker.redpanda.com/redpandadata/redpanda:v26.2.1",
+          "image_id": "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.124292764,
+          "resource_samples": {
+            "samples": 25,
+            "cpu_percent_avg": 1.4648,
+            "cpu_percent_max": 9.38,
+            "memory_bytes_avg": 241998757.88799998,
+            "memory_bytes_max": 280074649.6,
+            "memory_percent_avg": 11.269200000000001,
+            "memory_percent_max": 13.04
+          },
+          "log_tail": "'skip_to_end' initial recovery policy for 'partition_properties_stm' state machine\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:353 - Setting next offset: 0 for: 'partition_properties_stm' state machine as a part of initial recovery policy.\nINFO  2026-12-21 10:53:14,292 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] consensus.cc:1750 - started raft, log offsets: {start_offset:-9223372036854775808, committed_offset:-9223372036854775808, committed_offset_term:-9223372036854775808, dirty_offset:-9223372036854775808, dirty_offset_term:-9223372036854775808}, term: 0, configuration: {current: {voters: [{id: 2, revision: 23}, {id: 1, revision: 23}, {id: 0, revision: 23}], learners: []}, old:none, revision: 23, update: none, version: 6}\nINFO  2026-12-21 10:53:14,313 [shard 0:rr  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] consensus.cc:2005 - Received vote request with larger term from node {id: 2, revision: 23}, received 1, current 0\nINFO  2026-12-21 10:53:14,344 [shard 0:rr  ] storage - segment.cc:849 - Creating new segment /var/lib/redpanda/data/kafka/bench-redpanda-1024/0_23/0-1-v1.log\nINFO  2026-12-21 10:53:14,378 [shard 0:kafk] kafka - create_topics.cc:179 - Created topic(s) {{kafka/bench-redpanda-1024}} successfully\nINFO  2026-12-21 10:53:14,531 [shard 0:main] tx - [{kafka/bench-redpanda-1024/0}] - rm_stm.cc:116 - Setting bootstrap committed offset to: 0\nINFO  2026-12-21 10:53:16,061 [shard 0:clus] cluster - leader_balancer.cc:1090 - Group 2 has leader node (2) but no leader shard, replica shards: [{node_id: 1, shard: 0}, {node_id: 0, shard: 0}] (from topic table: [{node_id: 2, shard: 0}, {node_id: 1, shard: 0}, {node_id: 0, shard: 0}])\nINFO  2026-12-21 10:53:16,061 [shard 0:clus] cluster - leader_balancer.cc:1026 - skipping partition without replicas in health report: {kafka/bench-redpanda-1024/0} (replicas in topic table: [{node_id: 2, shard: 0}, {node_id: 1, shard: 0}, {node_id: 0, shard: 0}])\nINFO  2026-12-21 10:53:16,061 [shard 0:clus] cluster - leader_balancer.cc:864 - Leadership rebalancer muting node 1 that just restarted (22s. ago)\nINFO  2026-12-21 10:53:16,061 [shard 0:clus] cluster - leader_balancer.cc:864 - Leadership rebalancer muting node 2 that just restarted (15s. ago)\nINFO  2026-12-21 10:53:16,061 [shard 0:clus] cluster - leader_balancer.cc:799 - balancer iteration finished: objective: 11, number of muted groups: 1, number in flight: 0, dispatched in this tick: 0\nINFO  2026-12-21 10:53:21,062 [shard 0:clus] cluster - partition_balancer_planner.cc:452 - node 1: no disk report\nINFO  2026-12-21 10:53:21,062 [shard 0:clus] cluster - partition_balancer_planner.cc:452 - node 2: no disk report\nINFO  2026-12-21 10:53:21,062 [shard 0:clus] cluster - partition_balancer_backend.cc:493 - last status: starting; violations: unavailable nodes: 0, full nodes: 0; nodes to rebalance count: 2; on demand rebalance requested: false; updates in progress: 0; action counts: reassignments: 0, cancellations: 0, node to auto decommission: none, failed: 0; counts rebalancing finished: false, force refresh health report: false\nINFO  2026-12-21 10:53:31,063 [shard 0:clus] cluster - partition_balancer_planner.cc:2115 - counts rebalancing objective: 1 -> 1\nINFO  2026-12-21 10:53:31,063 [shard 0:clus] cluster - partition_balancer_backend.cc:493 - last status: in_progress; violations: unavailable nodes: 0, full nodes: 0; nodes to rebalance count: 2; on demand rebalance requested: false; updates in progress: 0; action counts: reassignments: 0, cancellations: 0, node to auto decommission: none, failed: 0; counts rebalancing finished: true, force refresh health report: false\nINFO  2026-12-21 10:53:31,063 [shard 0:clus] cluster - members_manager.cc:370 - applying finish_reallocations_cmd, offset: 24, node id: 1\nINFO  2026-12-21 10:53:31,063 [shard 0:clus] cluster - members_manager.cc:370 - applying finish_reallocations_cmd, offset: 25, node id: 2\n"
+        },
+        {
+          "image": "docker.redpanda.com/redpandadata/redpanda:v26.2.1",
+          "image_id": "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.149894781,
+          "resource_samples": {
+            "samples": 23,
+            "cpu_percent_avg": 1.16,
+            "cpu_percent_max": 6.65,
+            "memory_bytes_avg": 214395040.27826086,
+            "memory_bytes_max": 280598937.6,
+            "memory_percent_avg": 9.983478260869566,
+            "memory_percent_max": 13.07
+          },
+          "log_tail": "5808} term 0 initial_state true\nINFO  2026-12-21 10:53:14,230 [shard 0:rs  ] offset_translator - ntp: {kafka/bench-redpanda-1024/0} - offset_translator.cc:120 - resetting offset translation state\nINFO  2026-12-21 10:53:14,250 [shard 0:rs  ] offset_translator - ntp: {kafka/bench-redpanda-1024/0} - offset_translator.cc:166 - started, state: {base offset/delta: -9223372036854775808/0, map size: 1, last delta: 0}, highest_known_offset: -9223372036854775808\nINFO  2026-12-21 10:53:14,250 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] consensus.cc:1608 - Current log offsets: {start_offset:-9223372036854775808, committed_offset:-9223372036854775808, committed_offset_term:-9223372036854775808, dirty_offset:-9223372036854775808, dirty_offset_term:-9223372036854775808}, read bootstrap state: data_seen 0 config_seen 0 eol false commit 0 term 0 prev_idx 0 prev_term 0 config_tracker -9223372036854775808 commit_base_tracker -9223372036854775808 configurations []\nINFO  2026-12-21 10:53:14,250 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] consensus.cc:1635 - Truncating configurations at -9223372036854775808\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:308 - Applying 'read_everything' initial recovery policy for 'log_eviction_stm' state machine\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:308 - Applying 'read_everything' initial recovery policy for 'rm_stm' state machine\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:308 - Applying 'skip_to_end' initial recovery policy for 'partition_properties_stm' state machine\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:353 - Setting next offset: 0 for: 'partition_properties_stm' state machine as a part of initial recovery policy.\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:308 - Applying 'skip_to_end' initial recovery policy for 'write_at_offset' state machine\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:353 - Setting next offset: 0 for: 'write_at_offset' state machine as a part of initial recovery policy.\nINFO  2026-12-21 10:53:14,292 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] consensus.cc:1750 - started raft, log offsets: {start_offset:-9223372036854775808, committed_offset:-9223372036854775808, committed_offset_term:-9223372036854775808, dirty_offset:-9223372036854775808, dirty_offset_term:-9223372036854775808}, term: 0, configuration: {current: {voters: [{id: 2, revision: 23}, {id: 1, revision: 23}, {id: 0, revision: 23}], learners: []}, old:none, revision: 23, update: none, version: 6}\nINFO  2026-12-21 10:53:14,313 [shard 0:rr  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] consensus.cc:2005 - Received vote request with larger term from node {id: 2, revision: 23}, received 1, current 0\nINFO  2026-12-21 10:53:14,344 [shard 0:rr  ] storage - segment.cc:849 - Creating new segment /var/lib/redpanda/data/kafka/bench-redpanda-1024/0_23/0-1-v1.log\nINFO  2026-12-21 10:53:14,531 [shard 0:main] tx - [{kafka/bench-redpanda-1024/0}] - rm_stm.cc:116 - Setting bootstrap committed offset to: 0\nINFO  2026-12-21 10:53:31,222 [shard 0:clus] cluster - members_manager.cc:370 - applying finish_reallocations_cmd, offset: 24, node id: 1\nINFO  2026-12-21 10:53:31,222 [shard 0:clus] cluster - members_manager.cc:370 - applying finish_reallocations_cmd, offset: 25, node id: 2\nINFO  2026-12-21 10:53:31,510 [shard 0:main] rpc - transport.cc:117 - Disconnected from server {host: runnel-compare-31292-1797850314233847001-redpanda-0, port: 33145}: std::__1::system_error (error system:104, recv: Connection reset by peer)\n"
+        },
+        {
+          "image": "docker.redpanda.com/redpandadata/redpanda:v26.2.1",
+          "image_id": "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.136565613,
+          "resource_samples": {
+            "samples": 23,
+            "cpu_percent_avg": 1.288695652173913,
+            "cpu_percent_max": 11.61,
+            "memory_bytes_avg": 245175304.90434784,
+            "memory_bytes_max": 279026073.6,
+            "memory_percent_avg": 11.417391304347827,
+            "memory_percent_max": 13.0
+          },
+          "log_tail": "nda-1024/0}] state_machine_manager.cc:308 - Applying 'read_everything' initial recovery policy for 'rm_stm' state machine\nINFO  2026-12-21 10:53:14,291 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] state_machine_manager.cc:308 - Applying 'read_everything' initial recovery policy for 'log_eviction_stm' state machine\nINFO  2026-12-21 10:53:14,292 [shard 0:main] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] consensus.cc:1750 - started raft, log offsets: {start_offset:-9223372036854775808, committed_offset:-9223372036854775808, committed_offset_term:-9223372036854775808, dirty_offset:-9223372036854775808, dirty_offset_term:-9223372036854775808}, term: 0, configuration: {current: {voters: [{id: 2, revision: 23}, {id: 1, revision: 23}, {id: 0, revision: 23}], learners: []}, old:none, revision: 23, update: none, version: 6}\nINFO  2026-12-21 10:53:14,292 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:59 - [pre-vote: true] sending vote request to {id: 1, revision: 23} with timeout of 4500 ms\nINFO  2026-12-21 10:53:14,292 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:59 - [pre-vote: true] sending vote request to {id: 0, revision: 23} with timeout of 4500 ms\nINFO  2026-12-21 10:53:14,303 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:99 - [pre-vote: true] vote reply from {id: 1, revision: 23} - {term: 0, target_node: {id: 2, revision: 23}, vote_granted: true, log_ok: true}\nINFO  2026-12-21 10:53:14,303 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:99 - [pre-vote: true] vote reply from {id: 0, revision: 23} - {term: 0, target_node: {id: 2, revision: 23}, vote_granted: true, log_ok: true}\nINFO  2026-12-21 10:53:14,313 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:59 - [pre-vote: false] sending vote request to {id: 1, revision: 23} with timeout of 4500 ms\nINFO  2026-12-21 10:53:14,313 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:59 - [pre-vote: false] sending vote request to {id: 0, revision: 23} with timeout of 4500 ms\nINFO  2026-12-21 10:53:14,323 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:99 - [pre-vote: false] vote reply from {id: 1, revision: 23} - {term: 1, target_node: {id: 2, revision: 23}, vote_granted: true, log_ok: true}\nINFO  2026-12-21 10:53:14,323 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:99 - [pre-vote: false] vote reply from {id: 0, revision: 23} - {term: 1, target_node: {id: 2, revision: 23}, vote_granted: true, log_ok: true}\nINFO  2026-12-21 10:53:14,323 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:428 - becoming the leader term:1\nINFO  2026-12-21 10:53:14,323 [shard 0:rs  ] storage - segment.cc:849 - Creating new segment /var/lib/redpanda/data/kafka/bench-redpanda-1024/0_23/0-1-v1.log\nINFO  2026-12-21 10:53:14,365 [shard 0:main] tx - [{kafka/bench-redpanda-1024/0}] - rm_stm.cc:116 - Setting bootstrap committed offset to: 0\nINFO  2026-12-21 10:53:14,365 [shard 0:rs  ] raft - [group_id:3, {kafka/bench-redpanda-1024/0}] vote_stm.cc:443 - became the leader term: 1\nINFO  2026-12-21 10:53:31,222 [shard 0:clus] cluster - members_manager.cc:370 - applying finish_reallocations_cmd, offset: 24, node id: 1\nINFO  2026-12-21 10:53:31,222 [shard 0:clus] cluster - members_manager.cc:370 - applying finish_reallocations_cmd, offset: 25, node id: 2\nINFO  2026-12-21 10:53:31,511 [shard 0:main] rpc - transport.cc:117 - Disconnected from server {host: runnel-compare-31292-1797850314233847001-redpanda-0, port: 33145}: std::__1::system_error (error system:104, recv: Connection reset by peer)\nINFO  2026-12-21 10:53:32,514 [shard 0:main] rpc - transport.cc:117 - Disconnected from server {host: runnel-compare-31292-1797850314233847001-redpanda-1, port: 33145}: std::__1::system_error (error system:104, recv: Connection reset by peer)\n"
+        }
+      ],
+      "resource_samples": {
+        "nodes": [
+          {
+            "samples": 25,
+            "cpu_percent_avg": 1.4648,
+            "cpu_percent_max": 9.38,
+            "memory_bytes_avg": 241998757.88799998,
+            "memory_bytes_max": 280074649.6,
+            "memory_percent_avg": 11.269200000000001,
+            "memory_percent_max": 13.04
+          },
+          {
+            "samples": 23,
+            "cpu_percent_avg": 1.16,
+            "cpu_percent_max": 6.65,
+            "memory_bytes_avg": 214395040.27826086,
+            "memory_bytes_max": 280598937.6,
+            "memory_percent_avg": 9.983478260869566,
+            "memory_percent_max": 13.07
+          },
+          {
+            "samples": 23,
+            "cpu_percent_avg": 1.288695652173913,
+            "cpu_percent_max": 11.61,
+            "memory_bytes_avg": 245175304.90434784,
+            "memory_bytes_max": 279026073.6,
+            "memory_percent_avg": 11.417391304347827,
+            "memory_percent_max": 13.0
+          }
+        ],
+        "samples": 23.0,
+        "memory_bytes_avg": 680074065.9604743,
+        "memory_bytes_max": 839804518.4
+      },
+      "scenarios": [
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "throughput_messages_per_second": 11223.344557,
+          "latency_microseconds": {
+            "avg": 206730.0,
+            "p50": 199000.0,
+            "p95": 308000.0,
+            "p99": 317000.0,
+            "p999": 320000.0,
+            "max": 784000.0
+          },
+          "resource_samples": {
+            "nodes": [
+              {
+                "samples": 5,
+                "cpu_percent_avg": 1.358,
+                "cpu_percent_max": 2.62,
+                "memory_bytes_avg": 266631905.28000003,
+                "memory_bytes_max": 267596595.2,
+                "memory_percent_avg": 12.416,
+                "memory_percent_max": 12.46,
+                "cpu_seconds": 0.080895,
+                "elapsed_seconds": 7.519771851
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 1.176,
+                "cpu_percent_max": 3.95,
+                "memory_bytes_avg": 167457587.2,
+                "memory_bytes_max": 267806310.4,
+                "memory_percent_avg": 7.798,
+                "memory_percent_max": 12.47,
+                "cpu_seconds": 0.12821,
+                "elapsed_seconds": 7.557302694
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 0.766,
+                "cpu_percent_max": 1.84,
+                "memory_bytes_avg": 266002759.68,
+                "memory_bytes_max": 267177164.8,
+                "memory_percent_avg": 12.386,
+                "memory_percent_max": 12.44,
+                "cpu_seconds": 0.07167200000000001,
+                "elapsed_seconds": 7.595552688
+              }
+            ],
+            "samples": 5.0,
+            "cpu_seconds": 0.3389939999999999,
+            "memory_bytes_avg": 700092252.1600001,
+            "memory_bytes_max": 802789785.6,
+            "elapsed_seconds": 7.361657183
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+              "durability_boundary": "one-partition broker log with replication factor three and min.insync.replicas=3; filesystem flush behavior is not asserted",
+              "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 11135.857461,
+              "median": 11223.344557,
+              "max": 12195.121951,
+              "samples": [
+                11135.857461,
+                11223.344557,
+                12195.121951
+              ],
+              "standard_deviation": 480.05168185090025,
+              "relative_range_percent": 9.438046605629125,
+              "relative_standard_deviation_percent": 4.277260485168764
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 196000.0,
+              "median": 199000.0,
+              "max": 200000.0,
+              "samples": [
+                199000.0,
+                196000.0,
+                200000.0
+              ],
+              "standard_deviation": 1699.673171197595,
+              "relative_range_percent": 2.0100502512562812,
+              "relative_standard_deviation_percent": 0.8541071212048215
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 310000.0,
+              "median": 317000.0,
+              "max": 320000.0,
+              "samples": [
+                320000.0,
+                310000.0,
+                317000.0
+              ],
+              "standard_deviation": 4189.935029992178,
+              "relative_range_percent": 3.1545741324921135,
+              "relative_standard_deviation_percent": 1.3217460662435894
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 312000.0,
+              "median": 320000.0,
+              "max": 377000.0,
+              "samples": [
+                377000.0,
+                312000.0,
+                320000.0
+              ],
+              "standard_deviation": 28940.55209486432,
+              "relative_range_percent": 20.3125,
+              "relative_standard_deviation_percent": 9.0439225296451
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 738000.0,
+              "median": 784000.0,
+              "max": 791000.0,
+              "samples": [
+                791000.0,
+                784000.0,
+                738000.0
+              ],
+              "standard_deviation": 23508.86357667394,
+              "relative_range_percent": 6.760204081632653,
+              "relative_standard_deviation_percent": 2.9985795378410636
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.280777,
+              "median": 0.3389939999999999,
+              "max": 0.38546899999999995,
+              "samples": [
+                0.280777,
+                0.38546899999999995,
+                0.3389939999999999
+              ],
+              "standard_deviation": 0.042829843668482664,
+              "relative_range_percent": 30.883142474498065,
+              "relative_standard_deviation_percent": 12.634395791218333
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 802580070.4,
+              "median": 802789785.6,
+              "max": 803418931.2,
+              "samples": [
+                802580070.4,
+                802789785.6,
+                803418931.2
+              ],
+              "standard_deviation": 356447.29903236433,
+              "relative_range_percent": 0.10449320794149271,
+              "relative_standard_deviation_percent": 0.044401075527631166
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 25942.42338553814,
+              "median": 29499.04718077607,
+              "max": 35615.452832675044,
+              "samples": [
+                35615.452832675044,
+                25942.42338553814,
+                29499.04718077607
+              ],
+              "standard_deviation": 3994.82289420545,
+              "relative_range_percent": 32.79098944402727,
+              "relative_standard_deviation_percent": 13.54220992198282
+            }
+          }
+        },
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "throughput_messages_per_second": 6724.949563,
+          "latency_microseconds": {
+            "avg": 63490.0,
+            "p50": 81000.0,
+            "p95": 168000.0,
+            "p99": 180000.0,
+            "p999": 181000.0,
+            "max": 505000.0
+          },
+          "resource_samples": {
+            "nodes": [
+              {
+                "samples": 5,
+                "cpu_percent_avg": 1.488,
+                "cpu_percent_max": 2.7,
+                "memory_bytes_avg": 270239006.71999997,
+                "memory_bytes_max": 279655219.2,
+                "memory_percent_avg": 12.584,
+                "memory_percent_max": 13.02,
+                "cpu_seconds": 0.12457400000000002,
+                "elapsed_seconds": 7.59968966
+              },
+              {
+                "samples": 4,
+                "cpu_percent_avg": 2.005,
+                "cpu_percent_max": 6.51,
+                "memory_bytes_avg": 274176409.6,
+                "memory_bytes_max": 280598937.6,
+                "memory_percent_avg": 12.7675,
+                "memory_percent_max": 13.07,
+                "cpu_seconds": 0.12207200000000001,
+                "elapsed_seconds": 7.636601313
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 2.758,
+                "cpu_percent_max": 11.61,
+                "memory_bytes_avg": 274034851.84000003,
+                "memory_bytes_max": 279026073.6,
+                "memory_percent_avg": 12.764,
+                "memory_percent_max": 13.0,
+                "cpu_seconds": 0.178215,
+                "elapsed_seconds": 7.673116214
+              }
+            ],
+            "samples": 5.0,
+            "cpu_seconds": 0.42992800000000003,
+            "memory_bytes_avg": 818450268.1600001,
+            "memory_bytes_max": 839385088.0,
+            "elapsed_seconds": 7.886698963
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all and idempotence enabled; topic min.insync.replicas=3",
+              "durability_boundary": "one-partition broker log with replication factor three and min.insync.replicas=3; filesystem flush behavior is not asserted",
+              "replication_topology": "three broker nodes, one partition, replication factor three, min.insync.replicas three",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 6341.15409,
+              "median": 6724.949563,
+              "max": 7898.894155,
+              "samples": [
+                7898.894155,
+                6724.949563,
+                6341.15409
+              ],
+              "standard_deviation": 662.6545086315547,
+              "relative_range_percent": 23.16359476613074,
+              "relative_standard_deviation_percent": 9.853672543172866
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 80000.0,
+              "median": 81000.0,
+              "max": 299000.0,
+              "samples": [
+                299000.0,
+                81000.0,
+                80000.0
+              ],
+              "standard_deviation": 103002.69683632345,
+              "relative_range_percent": 270.3703703703704,
+              "relative_standard_deviation_percent": 127.16382325472031
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 177000.0,
+              "median": 180000.0,
+              "max": 452000.0,
+              "samples": [
+                452000.0,
+                177000.0,
+                180000.0
+              ],
+              "standard_deviation": 128934.95345414378,
+              "relative_range_percent": 152.77777777777777,
+              "relative_standard_deviation_percent": 71.63052969674654
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 178000.0,
+              "median": 181000.0,
+              "max": 453000.0,
+              "samples": [
+                453000.0,
+                178000.0,
+                181000.0
+              ],
+              "standard_deviation": 128934.95345414378,
+              "relative_range_percent": 151.93370165745856,
+              "relative_standard_deviation_percent": 71.2347809138916
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 485000.0,
+              "median": 505000.0,
+              "max": 505000.0,
+              "samples": [
+                505000.0,
+                485000.0,
+                505000.0
+              ],
+              "standard_deviation": 9428.090415820634,
+              "relative_range_percent": 3.9603960396039604,
+              "relative_standard_deviation_percent": 1.8669485971922046
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.42486100000000004,
+              "median": 0.42992800000000003,
+              "max": 0.45921799999999996,
+              "samples": [
+                0.42486100000000004,
+                0.45921799999999996,
+                0.42992800000000003
+              ],
+              "standard_deviation": 0.015143689694244082,
+              "relative_range_percent": 7.991338084516457,
+              "relative_standard_deviation_percent": 3.522378094528405
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 839280230.4000001,
+              "median": 839385088.0,
+              "max": 839804518.4000001,
+              "samples": [
+                839280230.4000001,
+                839385088.0,
+                839804518.4000001
+              ],
+              "standard_deviation": 226518.3052858054,
+              "relative_range_percent": 0.06246096189881324,
+              "relative_standard_deviation_percent": 0.026986219855957866
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 21776.149889594923,
+              "median": 23259.70860237063,
+              "max": 23537.109784141165,
+              "samples": [
+                23537.109784141165,
+                21776.149889594923,
+                23259.70860237063
+              ],
+              "standard_deviation": 773.0802473870867,
+              "relative_range_percent": 7.570859655424768,
+              "relative_standard_deviation_percent": 3.3236884459863543
+            }
+          }
+        }
+      ],
+      "repetition_summary": {
+        "samples": {
+          "count": 3,
+          "min": 22.0,
+          "median": 23.0,
+          "max": 24.0,
+          "samples": [
+            23.0,
+            24.0,
+            22.0
+          ],
+          "standard_deviation": 0.816496580927726,
+          "relative_range_percent": 8.695652173913043,
+          "relative_standard_deviation_percent": 3.5499851344683737
+        },
+        "memory_bytes_avg": {
+          "count": 3,
+          "min": 671273451.52,
+          "median": 680074065.9604743,
+          "max": 701569103.0706086,
+          "samples": [
+            701569103.0706086,
+            671273451.52,
+            680074065.9604743
+          ],
+          "standard_deviation": 12724927.145706454,
+          "relative_range_percent": 4.454757660523613,
+          "relative_standard_deviation_percent": 1.8711090133594395
+        },
+        "memory_bytes_max": {
+          "count": 3,
+          "min": 839699660.8000001,
+          "median": 839804518.4,
+          "max": 840223948.8,
+          "samples": [
+            839699660.8000001,
+            839804518.4,
+            840223948.8
+          ],
+          "standard_deviation": 226518.30528575022,
+          "relative_range_percent": 0.06242976651265905,
+          "relative_standard_deviation_percent": 0.02697274190871396
+        }
+      },
+      "repetitions": 3
+    },
+    "nats": {
+      "image": "nats:2.14.5-alpine",
+      "image_id": "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660",
+      "image_ids": [
+        "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660",
+        "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660",
+        "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660"
+      ],
+      "runtime": "container",
+      "cpu_limit": "2",
+      "memory_limit": "2g",
+      "acknowledgement": "JetStream synchronous publish PubAck to a file-backed stream configured with three replicas",
+      "replication": "three NATS servers, file storage, three stream replicas",
+      "measurement_boundary": "nats bench js native synchronous publisher; durable publish only",
+      "measurement_client": "nats bench js native synchronous publisher",
+      "client_image": "natsio/nats-box:0.19.7",
+      "semantic_metadata": {
+        "acknowledgement_boundary": "JetStream synchronous publish PubAck to a file-backed stream configured with three replicas",
+        "replication_topology": "three NATS servers, file storage, three stream replicas",
+        "measurement_boundary": "nats bench js native synchronous publisher; durable publish only",
+        "client_identity": {
+          "name": "nats bench js native synchronous publisher",
+          "image": "natsio/nats-box:0.19.7"
+        },
+        "scenario_classes": [
+          "publish-only"
+        ],
+        "scenario_boundaries": {
+          "publish-only": {
+            "acknowledgement_boundary": "synchronous JetStream PubAck after publishing to the three-replica stream",
+            "durability_boundary": "file-backed stream with three replicas; synchronous PubAck; exact filesystem flush behavior is not asserted",
+            "replication_topology": "three NATS servers, file storage, three stream replicas",
+            "delivery_boundary": "not applicable to publish-only",
+            "batching_boundary": "nats bench js pub sync publishes one message at a time; no explicit client batch",
+            "client_boundary": "nats bench js native synchronous publisher from natsio/nats-box:0.19.7",
+            "latency_boundary": "native synchronous publisher stats measure publish acknowledgement latency and report min/avg/p50/p90/p99/p99.9/max"
+          }
+        },
+        "comparison": {
+          "classification": "native-tool-baseline",
+          "apples_to_apples": false,
+          "ranking_eligible": false,
+          "experimental": true,
+          "mismatch_dimensions": [
+            "acknowledgement",
+            "durability",
+            "replication",
+            "delivery",
+            "batching",
+            "client",
+            "latency"
+          ]
+        }
+      },
+      "startup_seconds": 0.13737554,
+      "nodes": [
+        {
+          "image": "nats:2.14.5-alpine",
+          "image_id": "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.13737554,
+          "resource_samples": {
+            "samples": 23,
+            "cpu_percent_avg": 11.496521739130435,
+            "cpu_percent_max": 82.88,
+            "memory_bytes_avg": 22828730.45704348,
+            "memory_bytes_max": 48045752.32,
+            "memory_percent_avg": 1.0634782608695652,
+            "memory_percent_max": 2.24
+          },
+          "log_tail": "] 2026/12/21 10:53:32.897860 [INF]   Max Memory:      11.71 GB\n[1] 2026/12/21 10:53:32.897863 [INF]   Max Storage:     60.67 GB\n[1] 2026/12/21 10:53:32.897865 [INF]   Store Directory: \"/data/jetstream\"\n[1] 2026/12/21 10:53:32.897868 [INF]   API Level:       4\n[1] 2026/12/21 10:53:32.897870 [INF] -------------------------------------------\n[1] 2026/12/21 10:53:32.898205 [INF] Starting JetStream cluster\n[1] 2026/12/21 10:53:32.898217 [INF] Creating JetStream metadata controller\n[1] 2026/12/21 10:53:32.898927 [INF] JetStream cluster bootstrapping\n[1] 2026/12/21 10:53:32.900439 [INF] Took 2.76731ms to start JetStream\n[1] 2026/12/21 10:53:32.900872 [INF] Listening for client connections on 0.0.0.0:4222\n[1] 2026/12/21 10:53:32.901170 [INF] Server is ready\n[1] 2026/12/21 10:53:32.901219 [INF] Cluster name is runnel-compare-31292-1797850314233847001-nats-cluster\n[1] 2026/12/21 10:53:32.901687 [INF] Listening for route connections on 0.0.0.0:6222\n[1] 2026/12/21 10:53:32.910901 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-2\": lookup runnel-compare-31292-1797850314233847001-nats-2 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:53:32.910947 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-2\": lookup runnel-compare-31292-1797850314233847001-nats-2 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:53:32.912918 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-3\": lookup runnel-compare-31292-1797850314233847001-nats-3 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:53:32.912944 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-3\": lookup runnel-compare-31292-1797850314233847001-nats-3 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:53:33.001558 [WRN] Waiting for routing to be established...\n[1] 2026/12/21 10:53:33.054946 [INF] 172.18.0.3:35450 - rid:8 - Route connection created\n[1] 2026/12/21 10:53:33.055041 [INF] 172.18.0.3:35452 - rid:9 - Route connection created\n[1] 2026/12/21 10:53:33.057273 [INF] 172.18.0.3:35466 - rid:10 - Route connection created\n[1] 2026/12/21 10:53:33.058154 [INF] 172.18.0.3:35472 - rid:11 - Route connection created\n[1] 2026/12/21 10:53:33.101902 [WRN] JetStream has not established contact with a meta leader\n[1] 2026/12/21 10:53:33.207789 [INF] 172.18.0.4:48726 - rid:12 - Route connection created\n[1] 2026/12/21 10:53:33.207895 [INF] 172.18.0.4:48740 - rid:13 - Route connection created\n[1] 2026/12/21 10:53:33.209838 [INF] 172.18.0.4:48756 - rid:14 - Route connection created\n[1] 2026/12/21 10:53:33.210849 [INF] 172.18.0.4:48764 - rid:15 - Route connection created\n[1] 2026/12/21 10:53:33.592630 [INF] JetStream cluster new metadata leader: runnel-compare-31292-1797850314233847001-nats-2/runnel-compare-31292-1797850314233847001-nats-cluster\n[1] 2026/12/21 10:53:33.912031 [INF] 172.18.0.3:6222 - rid:17 - Route connection created\n[1] 2026/12/21 10:53:33.912254 [INF] 172.18.0.3:6222 - rid:18 - Route connection created\n[1] 2026/12/21 10:53:33.912366 [INF] 172.18.0.3:6222 - rid:17 - Router connection closed: Duplicate Route - Remote: runnel-compare-31292-1797850314233847001-nats-2\n[1] 2026/12/21 10:53:33.912459 [INF] 172.18.0.3:6222 - rid:18 - Router connection closed: Duplicate Route - Remote: runnel-compare-31292-1797850314233847001-nats-2\n[1] 2026/12/21 10:53:33.914080 [INF] 172.18.0.4:6222 - rid:19 - Route connection created\n[1] 2026/12/21 10:53:33.914158 [INF] 172.18.0.4:6222 - rid:20 - Route connection created\n[1] 2026/12/21 10:53:33.914215 [INF] 172.18.0.4:6222 - rid:19 - Router connection closed: Duplicate Route - Remote: runnel-compare-31292-1797850314233847001-nats-3\n[1] 2026/12/21 10:53:33.914238 [INF] 172.18.0.4:6222 - rid:20 - Router connection closed: Duplicate Route - Remote: runnel-compare-31292-1797850314233847001-nats-3\n"
+        },
+        {
+          "image": "nats:2.14.5-alpine",
+          "image_id": "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.133688233,
+          "resource_samples": {
+            "samples": 21,
+            "cpu_percent_avg": 10.67142857142857,
+            "cpu_percent_max": 56.26,
+            "memory_bytes_avg": 22819110.912,
+            "memory_bytes_max": 42047897.6,
+            "memory_percent_avg": 1.062857142857143,
+            "memory_percent_max": 1.96
+          },
+          "log_tail": "/21 10:53:33.050112 [INF]   Strict:          true\n[1] 2026/12/21 10:53:33.050115 [INF]   Max Memory:      11.71 GB\n[1] 2026/12/21 10:53:33.050118 [INF]   Max Storage:     60.67 GB\n[1] 2026/12/21 10:53:33.050120 [INF]   Store Directory: \"/data/jetstream\"\n[1] 2026/12/21 10:53:33.050122 [INF]   API Level:       4\n[1] 2026/12/21 10:53:33.050125 [INF] -------------------------------------------\n[1] 2026/12/21 10:53:33.050435 [INF] Starting JetStream cluster\n[1] 2026/12/21 10:53:33.050442 [INF] Creating JetStream metadata controller\n[1] 2026/12/21 10:53:33.051132 [INF] JetStream cluster bootstrapping\n[1] 2026/12/21 10:53:33.052580 [INF] Took 2.695153ms to start JetStream\n[1] 2026/12/21 10:53:33.052918 [INF] Listening for client connections on 0.0.0.0:4222\n[1] 2026/12/21 10:53:33.053141 [INF] Server is ready\n[1] 2026/12/21 10:53:33.053179 [INF] Cluster name is runnel-compare-31292-1797850314233847001-nats-cluster\n[1] 2026/12/21 10:53:33.053231 [INF] Listening for route connections on 0.0.0.0:6222\n[1] 2026/12/21 10:53:33.054525 [INF] 172.18.0.2:6222 - rid:8 - Route connection created\n[1] 2026/12/21 10:53:33.054767 [INF] 172.18.0.2:6222 - rid:9 - Route connection created\n[1] 2026/12/21 10:53:33.057423 [INF] 172.18.0.2:6222 - rid:10 - Route connection created\n[1] 2026/12/21 10:53:33.058271 [INF] 172.18.0.2:6222 - rid:11 - Route connection created\n[1] 2026/12/21 10:53:33.060456 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-3\": lookup runnel-compare-31292-1797850314233847001-nats-3 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:53:33.060521 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-3\": lookup runnel-compare-31292-1797850314233847001-nats-3 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:53:33.153946 [WRN] Waiting for routing to be established...\n[1] 2026/12/21 10:53:33.154056 [WRN] JetStream has not established contact with a meta leader\n[1] 2026/12/21 10:53:33.207460 [INF] 172.18.0.4:55046 - rid:12 - Route connection created\n[1] 2026/12/21 10:53:33.207908 [INF] 172.18.0.4:55062 - rid:13 - Route connection created\n[1] 2026/12/21 10:53:33.209621 [INF] 172.18.0.4:55070 - rid:14 - Route connection created\n[1] 2026/12/21 10:53:33.210739 [INF] 172.18.0.4:55072 - rid:15 - Route connection created\n[1] 2026/12/21 10:53:33.593644 [INF] Self is new JetStream cluster metadata leader\n[1] 2026/12/21 10:53:33.912078 [INF] 172.18.0.2:34164 - rid:16 - Route connection created\n[1] 2026/12/21 10:53:33.912316 [INF] 172.18.0.2:34172 - rid:17 - Route connection created\n[1] 2026/12/21 10:53:33.912406 [INF] 172.18.0.2:34164 - rid:16 - Router connection closed: Client Closed\n[1] 2026/12/21 10:53:33.912537 [INF] 172.18.0.2:34172 - rid:17 - Router connection closed: Client Closed\n[1] 2026/12/21 10:53:34.062187 [INF] 172.18.0.4:6222 - rid:18 - Route connection created\n[1] 2026/12/21 10:53:34.062199 [INF] 172.18.0.4:6222 - rid:19 - Route connection created\n[1] 2026/12/21 10:53:34.062379 [INF] 172.18.0.4:6222 - rid:18 - Router connection closed: Duplicate Route - Remote: runnel-compare-31292-1797850314233847001-nats-3\n[1] 2026/12/21 10:53:34.062462 [INF] 172.18.0.4:6222 - rid:19 - Router connection closed: Duplicate Route - Remote: runnel-compare-31292-1797850314233847001-nats-3\n[1] 2026/12/21 10:54:12.666627 [INF] 172.18.0.2:6222 - rid:9 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n[1] 2026/12/21 10:54:12.666640 [INF] 172.18.0.2:6222 - rid:10 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n[1] 2026/12/21 10:54:12.666723 [INF] 172.18.0.2:6222 - rid:11 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n[1] 2026/12/21 10:54:12.666616 [INF] 172.18.0.2:6222 - rid:8 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n"
+        },
+        {
+          "image": "nats:2.14.5-alpine",
+          "image_id": "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660",
+          "cpu_limit": "2",
+          "memory_limit": "2g",
+          "startup_seconds": 0.13361001,
+          "resource_samples": {
+            "samples": 21,
+            "cpu_percent_avg": 18.665714285714287,
+            "cpu_percent_max": 97.5,
+            "memory_bytes_avg": 23688779.87352381,
+            "memory_bytes_max": 42949672.96,
+            "memory_percent_avg": 1.1028571428571428,
+            "memory_percent_max": 2.0
+          },
+          "log_tail": ":6222 - rid:8 - Route connection created\n[1] 2026/12/21 10:53:33.207707 [INF] 172.18.0.2:6222 - rid:9 - Route connection created\n[1] 2026/12/21 10:53:33.207789 [INF] 172.18.0.2:6222 - rid:10 - Route connection created\n[1] 2026/12/21 10:53:33.208318 [INF] 172.18.0.3:6222 - rid:11 - Route connection created\n[1] 2026/12/21 10:53:33.209799 [INF] 172.18.0.2:6222 - rid:12 - Route connection created\n[1] 2026/12/21 10:53:33.209847 [INF] 172.18.0.3:6222 - rid:13 - Route connection created\n[1] 2026/12/21 10:53:33.210722 [INF] 172.18.0.2:6222 - rid:14 - Route connection created\n[1] 2026/12/21 10:53:33.211048 [INF] 172.18.0.3:6222 - rid:15 - Route connection created\n[1] 2026/12/21 10:53:33.306658 [WRN] Waiting for routing to be established...\n[1] 2026/12/21 10:53:33.306878 [WRN] JetStream has not established contact with a meta leader\n[1] 2026/12/21 10:53:33.592628 [INF] JetStream cluster new metadata leader: runnel-compare-31292-1797850314233847001-nats-2/runnel-compare-31292-1797850314233847001-nats-cluster\n[1] 2026/12/21 10:53:33.914033 [INF] 172.18.0.2:47146 - rid:16 - Route connection created\n[1] 2026/12/21 10:53:33.914095 [INF] 172.18.0.2:47160 - rid:17 - Route connection created\n[1] 2026/12/21 10:53:33.914261 [INF] 172.18.0.2:47160 - rid:17 - Router connection closed: Client Closed\n[1] 2026/12/21 10:53:33.914299 [INF] 172.18.0.2:47146 - rid:16 - Router connection closed: Client Closed\n[1] 2026/12/21 10:53:34.062251 [INF] 172.18.0.3:33332 - rid:18 - Route connection created\n[1] 2026/12/21 10:53:34.062328 [INF] 172.18.0.3:33330 - rid:19 - Route connection created\n[1] 2026/12/21 10:53:34.062487 [INF] 172.18.0.3:33332 - rid:18 - Router connection closed: Client Closed\n[1] 2026/12/21 10:53:34.062549 [INF] 172.18.0.3:33330 - rid:19 - Router connection closed: Client Closed\n[1] 2026/12/21 10:53:39.824366 [INF] JetStream cluster new stream leader for '$G > bench100'\n[1] 2026/12/21 10:53:55.654100 [INF] JetStream cluster new stream leader for '$G > bench1024'\n[1] 2026/12/21 10:54:12.666413 [INF] 172.18.0.2:6222 - rid:14 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n[1] 2026/12/21 10:54:12.666459 [INF] 172.18.0.2:6222 - rid:10 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n[1] 2026/12/21 10:54:12.666531 [INF] 172.18.0.2:6222 - rid:9 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n[1] 2026/12/21 10:54:12.666603 [INF] 172.18.0.2:6222 - rid:12 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-1\n[1] 2026/12/21 10:54:13.671772 [INF] 172.18.0.3:6222 - rid:15 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-2\n[1] 2026/12/21 10:54:13.671860 [INF] 172.18.0.3:6222 - rid:8 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-2\n[1] 2026/12/21 10:54:13.672089 [INF] 172.18.0.3:6222 - rid:11 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-2\n[1] 2026/12/21 10:54:13.672150 [INF] 172.18.0.3:6222 - rid:13 - Router connection closed: Client Closed - Remote: runnel-compare-31292-1797850314233847001-nats-2\n[1] 2026/12/21 10:54:13.681164 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-1\": lookup runnel-compare-31292-1797850314233847001-nats-1 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:54:13.681197 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-1\": lookup runnel-compare-31292-1797850314233847001-nats-1 on 127.0.0.11:53: server misbehaving\n[1] 2026/12/21 10:54:13.740520 [ERR] Error trying to connect to route (attempt 1): lookup for host \"runnel-compare-31292-1797850314233847001-nats-1\": lookup runnel-compare-31292-1797850314233847001-nats-1 on 127.0.0.11:53: server misbehaving\n"
+        }
+      ],
+      "resource_samples": {
+        "nodes": [
+          {
+            "samples": 23,
+            "cpu_percent_avg": 11.496521739130435,
+            "cpu_percent_max": 82.88,
+            "memory_bytes_avg": 22828730.45704348,
+            "memory_bytes_max": 48045752.32,
+            "memory_percent_avg": 1.0634782608695652,
+            "memory_percent_max": 2.24
+          },
+          {
+            "samples": 21,
+            "cpu_percent_avg": 10.67142857142857,
+            "cpu_percent_max": 56.26,
+            "memory_bytes_avg": 22819110.912,
+            "memory_bytes_max": 42047897.6,
+            "memory_percent_avg": 1.062857142857143,
+            "memory_percent_max": 1.96
+          },
+          {
+            "samples": 21,
+            "cpu_percent_avg": 18.665714285714287,
+            "cpu_percent_max": 97.5,
+            "memory_bytes_avg": 23688779.87352381,
+            "memory_bytes_max": 42949672.96,
+            "memory_percent_avg": 1.1028571428571428,
+            "memory_percent_max": 2.0
+          }
+        ],
+        "samples": 21.0,
+        "memory_bytes_avg": 69336621.24256729,
+        "memory_bytes_max": 130233139.2
+      },
+      "scenarios": [
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "throughput_messages_per_second": 2812.0,
+          "latency_microseconds": {
+            "min": 252.35,
+            "avg": 355.28,
+            "max": 4576.09,
+            "p50": 348.87,
+            "p90": 390.26,
+            "p99": 512.74,
+            "p999": 1001.87
+          },
+          "resource_samples": {
+            "nodes": [
+              {
+                "samples": 5,
+                "cpu_percent_avg": 24.624,
+                "cpu_percent_max": 82.88,
+                "memory_bytes_avg": 11949781.8112,
+                "memory_bytes_max": 21611151.36,
+                "memory_percent_avg": 0.558,
+                "memory_percent_max": 1.01,
+                "cpu_seconds": 2.568641,
+                "elapsed_seconds": 7.791503638
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 21.778,
+                "cpu_percent_max": 54.53,
+                "memory_bytes_avg": 12592978.3296,
+                "memory_bytes_max": 20206059.52,
+                "memory_percent_avg": 0.5860000000000001,
+                "memory_percent_max": 0.94,
+                "cpu_seconds": 1.678842,
+                "elapsed_seconds": 7.830782212
+              },
+              {
+                "samples": 5,
+                "cpu_percent_avg": 39.018,
+                "cpu_percent_max": 97.49,
+                "memory_bytes_avg": 18100518.912,
+                "memory_bytes_max": 24358420.48,
+                "memory_percent_avg": 0.842,
+                "memory_percent_max": 1.13,
+                "cpu_seconds": 2.978512,
+                "elapsed_seconds": 7.866295773
+              }
+            ],
+            "samples": 5.0,
+            "cpu_seconds": 7.237498,
+            "memory_bytes_avg": 45737514.48137143,
+            "memory_bytes_max": 66175631.36,
+            "elapsed_seconds": 7.933654605
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "synchronous JetStream PubAck after publishing to the three-replica stream",
+              "durability_boundary": "file-backed stream with three replicas; synchronous PubAck; exact filesystem flush behavior is not asserted",
+              "replication_topology": "three NATS servers, file storage, three stream replicas",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "nats bench js pub sync publishes one message at a time; no explicit client batch",
+              "client_boundary": "nats bench js native synchronous publisher from natsio/nats-box:0.19.7",
+              "latency_boundary": "native synchronous publisher stats measure publish acknowledgement latency and report min/avg/p50/p90/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 2790.0,
+              "median": 2812.0,
+              "max": 2862.0,
+              "samples": [
+                2862.0,
+                2812.0,
+                2790.0
+              ],
+              "standard_deviation": 30.12566274052001,
+              "relative_range_percent": 2.5604551920341394,
+              "relative_standard_deviation_percent": 1.071325133019915
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 343.34,
+              "median": 348.87,
+              "max": 351.03,
+              "samples": [
+                343.34,
+                348.87,
+                351.03
+              ],
+              "standard_deviation": 3.2383569221992152,
+              "relative_range_percent": 2.2042594662768358,
+              "relative_standard_deviation_percent": 0.9282417296411888
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 506.5,
+              "median": 512.74,
+              "max": 513.81,
+              "samples": [
+                506.5,
+                512.74,
+                513.81
+              ],
+              "standard_deviation": 3.2235005127276564,
+              "relative_range_percent": 1.4256738307914236,
+              "relative_standard_deviation_percent": 0.6286813029464555
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 863.46,
+              "median": 1001.87,
+              "max": 1100.54,
+              "samples": [
+                863.46,
+                1100.54,
+                1001.87
+              ],
+              "standard_deviation": 97.23969434112568,
+              "relative_range_percent": 23.663748789763137,
+              "relative_standard_deviation_percent": 9.705819551551167
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 2815.23,
+              "median": 4576.09,
+              "max": 4884.69,
+              "samples": [
+                4576.09,
+                2815.23,
+                4884.69
+              ],
+              "standard_deviation": 911.5631623876768,
+              "relative_range_percent": 45.22332384196988,
+              "relative_standard_deviation_percent": 19.920131867766518
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 7.225994999999999,
+              "median": 7.237498,
+              "max": 7.290115,
+              "samples": [
+                7.225994999999999,
+                7.237498,
+                7.290115
+              ],
+              "standard_deviation": 0.02791304374103441,
+              "relative_range_percent": 0.8859415228854065,
+              "relative_standard_deviation_percent": 0.38567255895662295
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 66081259.519999996,
+              "median": 66175631.36,
+              "max": 67140321.28,
+              "samples": [
+                66175631.36,
+                67140321.28,
+                66081259.519999996
+              ],
+              "standard_deviation": 478556.21954988566,
+              "relative_range_percent": 1.6003802883853673,
+              "relative_standard_deviation_percent": 0.7231607915404793
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 1371.7204735453417,
+              "median": 1381.692955217397,
+              "max": 1383.892460484681,
+              "samples": [
+                1383.892460484681,
+                1381.692955217397,
+                1371.7204735453417
+              ],
+              "standard_deviation": 5.296177659110281,
+              "relative_range_percent": 0.8809473112949322,
+              "relative_standard_deviation_percent": 0.3833107521545534
+            }
+          }
+        },
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "throughput_messages_per_second": 2706.0,
+          "latency_microseconds": {
+            "min": 260.39,
+            "avg": 369.19,
+            "max": 6219.8,
+            "p50": 363.02,
+            "p90": 406.14,
+            "p99": 513.85,
+            "p999": 960.54
+          },
+          "resource_samples": {
+            "nodes": [
+              {
+                "samples": 6,
+                "cpu_percent_avg": 22.703333333333333,
+                "cpu_percent_max": 79.94,
+                "memory_bytes_avg": 34435235.84,
+                "memory_bytes_max": 48045752.32,
+                "memory_percent_avg": 1.6050000000000002,
+                "memory_percent_max": 2.24,
+                "cpu_seconds": 2.6252870000000006,
+                "elapsed_seconds": 8.142104983
+              },
+              {
+                "samples": 6,
+                "cpu_percent_avg": 18.761666666666667,
+                "cpu_percent_max": 56.26,
+                "memory_bytes_avg": 32283907.41333333,
+                "memory_bytes_max": 42047897.6,
+                "memory_percent_avg": 1.5033333333333332,
+                "memory_percent_max": 1.96,
+                "cpu_seconds": 1.8148730000000002,
+                "elapsed_seconds": 7.995148876
+              },
+              {
+                "samples": 6,
+                "cpu_percent_avg": 32.4,
+                "cpu_percent_max": 97.5,
+                "memory_bytes_avg": 37350277.12,
+                "memory_bytes_max": 42949672.96,
+                "memory_percent_avg": 1.7383333333333333,
+                "memory_percent_max": 2.0,
+                "cpu_seconds": 3.1464260000000004,
+                "elapsed_seconds": 7.994841173
+              }
+            ],
+            "samples": 6.0,
+            "cpu_seconds": 7.511483,
+            "memory_bytes_avg": 104069420.37333333,
+            "memory_bytes_max": 130159738.88,
+            "elapsed_seconds": 8.142104983
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "synchronous JetStream PubAck after publishing to the three-replica stream",
+              "durability_boundary": "file-backed stream with three replicas; synchronous PubAck; exact filesystem flush behavior is not asserted",
+              "replication_topology": "three NATS servers, file storage, three stream replicas",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "nats bench js pub sync publishes one message at a time; no explicit client batch",
+              "client_boundary": "nats bench js native synchronous publisher from natsio/nats-box:0.19.7",
+              "latency_boundary": "native synchronous publisher stats measure publish acknowledgement latency and report min/avg/p50/p90/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 2692.0,
+              "median": 2706.0,
+              "max": 2752.0,
+              "samples": [
+                2692.0,
+                2752.0,
+                2706.0
+              ],
+              "standard_deviation": 25.629843715654783,
+              "relative_range_percent": 2.2172949002217295,
+              "relative_standard_deviation_percent": 0.9471486960700215
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 357.17,
+              "median": 363.02,
+              "max": 365.26,
+              "samples": [
+                365.26,
+                357.17,
+                363.02
+              ],
+              "standard_deviation": 3.4105750574092544,
+              "relative_range_percent": 2.228527353864794,
+              "relative_standard_deviation_percent": 0.9395005942948749
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 502.53,
+              "median": 513.85,
+              "max": 521.94,
+              "samples": [
+                502.53,
+                521.94,
+                513.85
+              ],
+              "standard_deviation": 7.960587638833963,
+              "relative_range_percent": 3.777366935876244,
+              "relative_standard_deviation_percent": 1.549204561415581
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 812.32,
+              "median": 960.54,
+              "max": 1054.5,
+              "samples": [
+                960.54,
+                812.32,
+                1054.5
+              ],
+              "standard_deviation": 99.6933088136923,
+              "relative_range_percent": 25.212901076477813,
+              "relative_standard_deviation_percent": 10.378881547222635
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 3442.43,
+              "median": 6219.8,
+              "max": 6306.39,
+              "samples": [
+                6219.8,
+                3442.43,
+                6306.39
+              ],
+              "standard_deviation": 1330.1440534602093,
+              "relative_range_percent": 46.0458535644233,
+              "relative_standard_deviation_percent": 21.385640269143853
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 7.509857,
+              "median": 7.511483,
+              "max": 7.586586000000001,
+              "samples": [
+                7.586586000000001,
+                7.511483,
+                7.509857
+              ],
+              "standard_deviation": 0.0357933015552109,
+              "relative_range_percent": 1.0214893650162178,
+              "relative_standard_deviation_percent": 0.4765144453526806
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 126479237.12,
+              "median": 130159738.88,
+              "max": 133043322.88,
+              "samples": [
+                133043322.88,
+                130159738.88,
+                126479237.12
+              ],
+              "standard_deviation": 2686351.754808279,
+              "relative_range_percent": 5.043099975831782,
+              "relative_standard_deviation_percent": 2.0638884019926818
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 1318.115948333018,
+              "median": 1331.295031886513,
+              "max": 1331.5832778174072,
+              "samples": [
+                1318.115948333018,
+                1331.295031886513,
+                1331.5832778174072
+              ],
+              "standard_deviation": 6.281722096401588,
+              "relative_range_percent": 1.0115961647738831,
+              "relative_standard_deviation_percent": 0.4718504873784489
+            }
+          }
+        }
+      ],
+      "repetition_summary": {
+        "samples": {
+          "count": 3,
+          "min": 17.0,
+          "median": 21.0,
+          "max": 21.0,
+          "samples": [
+            21.0,
+            17.0,
+            21.0
+          ],
+          "standard_deviation": 1.8856180831641267,
+          "relative_range_percent": 19.047619047619047,
+          "relative_standard_deviation_percent": 8.979133729352984
+        },
+        "memory_bytes_avg": {
+          "count": 3,
+          "min": 68161763.87112667,
+          "median": 69336621.24256729,
+          "max": 78965732.88777709,
+          "samples": [
+            69336621.24256729,
+            78965732.88777709,
+            68161763.87112667
+          ],
+          "standard_deviation": 4839947.513855516,
+          "relative_range_percent": 15.58190869851274,
+          "relative_standard_deviation_percent": 6.980362508469283
+        },
+        "memory_bytes_max": {
+          "count": 3,
+          "min": 126972067.84,
+          "median": 130233139.2,
+          "max": 133043322.88,
+          "samples": [
+            133043322.88,
+            130233139.2,
+            126972067.84
+          ],
+          "standard_deviation": 2480856.852224781,
+          "relative_range_percent": 4.661835748792264,
+          "relative_standard_deviation_percent": 1.9049351551104907
+        }
+      },
+      "repetitions": 3
+    }
+  },
+  "source_result": "aggregate"
+}

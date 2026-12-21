@@ -1,0 +1,2373 @@
+{
+  "history_schema_version": 1,
+  "schema_version": 2,
+  "run_id": "aggregate-2026-12-21T10:51:54.034879+00:00",
+  "started_at": "2026-12-21T10:46:16.323436+00:00",
+  "generated_at": "2026-12-21T10:51:54.034879+00:00",
+  "finished_at": "2026-12-21T10:51:54.034879+00:00",
+  "status": "complete",
+  "command": [
+    "scripts/benchmarks/compare.py",
+    "--backends",
+    "kafka,redpanda,nats",
+    "--messages",
+    "10000",
+    "--payload-sizes",
+    "100,1024",
+    "--cpus",
+    "2",
+    "--memory",
+    "2g",
+    "--client-cpus",
+    "1",
+    "--client-memory",
+    "512m",
+    "--output",
+    "benchmark-results/raw/native-1.json"
+  ],
+  "source": {
+    "repository": "winrarr/runnel",
+    "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+    "ref": "main",
+    "event": "schedule",
+    "workflow": "Competitor benchmark history",
+    "run_id": "50783414839",
+    "run_url": "https://github.com/winrarr/runnel/actions/runs/50783414839",
+    "profile": "scheduled",
+    "repetitions": 3,
+    "repetition_run_ids": [
+      "20261221104616323436",
+      "20261221104827482766",
+      "20261221105009812383"
+    ]
+  },
+  "environment": {
+    "host": "runnervmdxvd2",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.12.3",
+    "cpus": 4,
+    "docker_server": "28.0.4"
+  },
+  "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+  "benchmark_suite": "native-comparison",
+  "resource_limits": {
+    "broker_cpu": "2",
+    "broker_memory": "2g",
+    "client_cpu": "1",
+    "client_memory": "512m",
+    "client_scope": "Runnel uses an unbounded host-side Python client; native competitor clients run in containers with the declared client limits"
+  },
+  "workload": {
+    "messages": 10000,
+    "payload_sizes_bytes": [
+      100,
+      1024
+    ],
+    "single_node": true,
+    "nodes": 1,
+    "replication_factor": 1,
+    "operations": [
+      "publish",
+      "consume"
+    ],
+    "compression": "disabled where the native client exposes the setting"
+  },
+  "comparison_guardrail": {
+    "classification": "native-tool-baseline",
+    "apples_to_apples": false,
+    "ranking_eligible": false,
+    "experimental": true,
+    "mismatch_dimensions": [
+      "acknowledgement",
+      "durability",
+      "replication",
+      "delivery",
+      "batching",
+      "client",
+      "latency"
+    ],
+    "scenario_scope": "publish and consume",
+    "reason": "native clients and operation-specific acknowledgement, durability, replication, delivery, batching, client, and latency boundaries are not an apples-to-apples end-to-end ranking"
+  },
+  "aggregate": {
+    "repetitions": 3,
+    "first_generated_at": "2026-12-21T10:48:27.365369+00:00",
+    "last_generated_at": "2026-12-21T10:51:54.034879+00:00"
+  },
+  "repetition_runs": [
+    {
+      "run_id": "20261221104616323436",
+      "generated_at": "2026-12-21T10:48:27.365369+00:00",
+      "source_result": "native-1.json"
+    },
+    {
+      "run_id": "20261221104827482766",
+      "generated_at": "2026-12-21T10:50:09.696963+00:00",
+      "source_result": "native-2.json"
+    },
+    {
+      "run_id": "20261221105009812383",
+      "generated_at": "2026-12-21T10:51:54.034879+00:00",
+      "source_result": "native-3.json"
+    }
+  ],
+  "backends": {
+    "kafka": {
+      "image": "apache/kafka:4.3.1",
+      "image_id": "sha256:47dccc76b32761bc57462b8753144cdbb73a16b123b1d13d3eedb92bb7952b11",
+      "runtime": "container",
+      "cpu_limit": "2",
+      "memory_limit": "2g",
+      "acknowledgement": "Kafka producer performance client with acks=all; consumer perf client measures fetch throughput without per-record application acknowledgement",
+      "replication": "single broker, one partition, replication factor one",
+      "measurement_boundary": "Kafka producer/consumer performance clients over the Kafka protocol",
+      "measurement_client": "Kafka producer/consumer performance clients",
+      "client_image": "apache/kafka:4.3.1",
+      "semantic_metadata": {
+        "acknowledgement_boundary": "Kafka producer performance client with acks=all; consumer perf client measures fetch throughput without per-record application acknowledgement",
+        "replication_topology": "single broker, one partition, replication factor one",
+        "measurement_boundary": "Kafka producer/consumer performance clients over the Kafka protocol",
+        "client_identity": {
+          "name": "Kafka producer/consumer performance clients",
+          "image": "apache/kafka:4.3.1"
+        },
+        "scenario_classes": [
+          "publish-only",
+          "consume-without-ack"
+        ],
+        "scenario_boundaries": {
+          "publish-only": {
+            "acknowledgement_boundary": "Kafka producer performance client with acks=all",
+            "durability_boundary": "one-partition broker log with replication factor one and acks=all; filesystem flush behavior is not asserted",
+            "replication_topology": "single broker, one partition, replication factor one",
+            "delivery_boundary": "not applicable to publish-only",
+            "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+            "client_boundary": "Kafka producer/consumer performance clients from apache/kafka:4.3.1",
+            "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+          },
+          "consume-without-ack": {
+            "acknowledgement_boundary": "native consumer perf fetch throughput; no per-record application acknowledgement",
+            "durability_boundary": "reads the single broker's log with replication factor one; consumer fetch is not a durability acknowledgement",
+            "replication_topology": "single broker, one partition, replication factor one",
+            "delivery_boundary": "native consumer performance client fetches records through a consumer group; no application-level delivery acknowledgement",
+            "batching_boundary": "native consumer fetch batching; application batch size and per-message processing are not measured",
+            "client_boundary": "Kafka consumer performance client from apache/kafka:4.3.1",
+            "latency_boundary": "per-record consumer latency is unavailable; output reports elapsed fetch throughput"
+          }
+        },
+        "comparison": {
+          "classification": "native-tool-baseline",
+          "apples_to_apples": false,
+          "ranking_eligible": false,
+          "experimental": true,
+          "mismatch_dimensions": [
+            "acknowledgement",
+            "durability",
+            "replication",
+            "delivery",
+            "batching",
+            "client",
+            "latency"
+          ]
+        }
+      },
+      "startup_seconds": 0.180024055,
+      "resource_samples": {
+        "samples": 23.0,
+        "cpu_percent_avg": 24.710434782608697,
+        "cpu_percent_max": 178.14,
+        "memory_bytes_avg": 312978052.67478263,
+        "memory_bytes_max": 345191219.2,
+        "memory_percent_avg": 14.573478260869566,
+        "memory_percent_max": 16.08
+      },
+      "scenarios": [
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "throughput_messages_per_second": 11273.957159,
+          "latency_microseconds": {
+            "avg": 149890.0,
+            "p50": 133000.0,
+            "p95": 191000.0,
+            "p99": 195000.0,
+            "p999": 198000.0,
+            "max": 683000.0
+          },
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 5.553333333333334,
+            "cpu_percent_max": 9.08,
+            "memory_bytes_avg": 301989888.0,
+            "memory_bytes_max": 304506470.4,
+            "memory_percent_avg": 14.063333333333333,
+            "memory_percent_max": 14.18,
+            "cpu_seconds": 0.39806399999999975,
+            "elapsed_seconds": 3.255357183
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all",
+              "durability_boundary": "one-partition broker log with replication factor one and acks=all; filesystem flush behavior is not asserted",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer/consumer performance clients from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 11210.762332,
+              "median": 11273.957159,
+              "max": 13661.202186,
+              "samples": [
+                11273.957159,
+                13661.202186,
+                11210.762332
+              ],
+              "standard_deviation": 1140.5450881616666,
+              "relative_range_percent": 21.735401504908275,
+              "relative_standard_deviation_percent": 10.116634931960599
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 126000.0,
+              "median": 133000.0,
+              "max": 194000.0,
+              "samples": [
+                194000.0,
+                133000.0,
+                126000.0
+              ],
+              "standard_deviation": 30539.591789456954,
+              "relative_range_percent": 51.127819548872175,
+              "relative_standard_deviation_percent": 22.962099089817258
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 189000.0,
+              "median": 195000.0,
+              "max": 267000.0,
+              "samples": [
+                267000.0,
+                189000.0,
+                195000.0
+              ],
+              "standard_deviation": 35440.090293338704,
+              "relative_range_percent": 40.0,
+              "relative_standard_deviation_percent": 18.174405278635234
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 189000.0,
+              "median": 198000.0,
+              "max": 267000.0,
+              "samples": [
+                267000.0,
+                189000.0,
+                198000.0
+              ],
+              "standard_deviation": 34842.50278036869,
+              "relative_range_percent": 39.39393939393939,
+              "relative_standard_deviation_percent": 17.597223626448834
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 617000.0,
+              "median": 683000.0,
+              "max": 690000.0,
+              "samples": [
+                690000.0,
+                617000.0,
+                683000.0
+              ],
+              "standard_deviation": 32887.0119584549,
+              "relative_range_percent": 10.68814055636896,
+              "relative_standard_deviation_percent": 4.8150822779582585
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.37673299999999976,
+              "median": 0.39806399999999975,
+              "max": 0.48424599999999973,
+              "samples": [
+                0.39806399999999975,
+                0.48424599999999973,
+                0.37673299999999976
+              ],
+              "standard_deviation": 0.04647746628923166,
+              "relative_range_percent": 27.008973431408023,
+              "relative_standard_deviation_percent": 11.675877820961375
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 6.14,
+              "median": 9.08,
+              "max": 13.33,
+              "samples": [
+                9.08,
+                13.33,
+                6.14
+              ],
+              "standard_deviation": 2.9515005599788653,
+              "relative_range_percent": 79.18502202643171,
+              "relative_standard_deviation_percent": 32.505512775097635
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 303248179.2,
+              "median": 304506470.4,
+              "max": 305659904.0,
+              "samples": [
+                303248179.2,
+                305659904.0,
+                304506470.4
+              ],
+              "standard_deviation": 984892.6802528917,
+              "relative_range_percent": 0.7920110192837506,
+              "relative_standard_deviation_percent": 0.32343899916449587
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 20650.661027659506,
+              "median": 25121.588488283305,
+              "max": 26543.998003891367,
+              "samples": [
+                25121.588488283305,
+                20650.661027659506,
+                26543.998003891367
+              ],
+              "standard_deviation": 2510.950725293643,
+              "relative_range_percent": 23.459252901067586,
+              "relative_standard_deviation_percent": 9.99519089513288
+            }
+          }
+        },
+        {
+          "operation": "consume",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "elapsed_milliseconds": 839.0,
+          "throughput_messages_per_second": 11918.9511,
+          "throughput_megabytes_per_second": 1.1367,
+          "latency_available": 0.0,
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 24.87,
+            "cpu_percent_max": 71.5,
+            "memory_bytes_avg": 316984524.8,
+            "memory_bytes_max": 342360064.0,
+            "memory_percent_avg": 14.76,
+            "memory_percent_max": 15.94,
+            "cpu_seconds": 0.9823170000000001,
+            "elapsed_seconds": 3.644028606
+          },
+          "metadata": {
+            "comparison_class": "consume-without-ack",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "native consumer perf fetch throughput; no per-record application acknowledgement",
+              "durability_boundary": "reads the single broker's log with replication factor one; consumer fetch is not a durability acknowledgement",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "native consumer performance client fetches records through a consumer group; no application-level delivery acknowledgement",
+              "batching_boundary": "native consumer fetch batching; application batch size and per-message processing are not measured",
+              "client_boundary": "Kafka consumer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "per-record consumer latency is unavailable; output reports elapsed fetch throughput"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 11135.8575,
+              "median": 11918.9511,
+              "max": 12077.2947,
+              "samples": [
+                11135.8575,
+                11918.9511,
+                12077.2947
+              ],
+              "standard_deviation": 411.5839705827234,
+              "relative_range_percent": 7.898658129405366,
+              "relative_standard_deviation_percent": 3.4531895225471927
+            },
+            "elapsed_milliseconds": {
+              "count": 3,
+              "min": 828.0,
+              "median": 839.0,
+              "max": 898.0,
+              "samples": [
+                898.0,
+                839.0,
+                828.0
+              ],
+              "standard_deviation": 30.735430152621365,
+              "relative_range_percent": 8.34326579261025,
+              "relative_standard_deviation_percent": 3.6633409001932495
+            },
+            "throughput_megabytes_per_second": {
+              "count": 3,
+              "min": 1.062,
+              "median": 1.1367,
+              "max": 1.1518,
+              "samples": [
+                1.062,
+                1.1367,
+                1.1518
+              ],
+              "standard_deviation": 0.039260016414781156,
+              "relative_range_percent": 7.9000615817717845,
+              "relative_standard_deviation_percent": 3.4538591022064886
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.9456770000000008,
+              "median": 0.9823170000000001,
+              "max": 0.98698,
+              "samples": [
+                0.9456770000000008,
+                0.98698,
+                0.9823170000000001
+              ],
+              "standard_deviation": 0.018469707866305137,
+              "relative_range_percent": 4.204650840818106,
+              "relative_standard_deviation_percent": 1.8802186937928524
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 53.04,
+              "median": 71.5,
+              "max": 80.44,
+              "samples": [
+                71.5,
+                53.04,
+                80.44
+              ],
+              "standard_deviation": 11.40884257446341,
+              "relative_range_percent": 38.32167832167832,
+              "relative_standard_deviation_percent": 15.956423181067706
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 335544320.0,
+              "median": 342360064.0,
+              "max": 342779494.4,
+              "samples": [
+                335544320.0,
+                342779494.4,
+                342360064.0
+              ],
+              "standard_deviation": 3316256.871373627,
+              "relative_range_percent": 2.1133231240428723,
+              "relative_standard_deviation_percent": 0.9686459432878325
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 10131.917566718677,
+              "median": 10180.013172937044,
+              "max": 10574.435034372193,
+              "samples": [
+                10574.435034372193,
+                10131.917566718677,
+                10180.013172937044
+              ],
+              "standard_deviation": 198.24325721865594,
+              "relative_range_percent": 4.346924312729982,
+              "relative_standard_deviation_percent": 1.9473772170125847
+            }
+          }
+        },
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "throughput_messages_per_second": 5861.664713,
+          "latency_microseconds": {
+            "avg": 342900.0,
+            "p50": 378000.0,
+            "p95": 446000.0,
+            "p99": 473000.0,
+            "p999": 475000.0,
+            "max": 512000.0
+          },
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 12.493333333333332,
+            "cpu_percent_max": 25.52,
+            "memory_bytes_avg": 336557943.4666667,
+            "memory_bytes_max": 345191219.2,
+            "memory_percent_avg": 15.676666666666668,
+            "memory_percent_max": 16.08,
+            "cpu_seconds": 1.0223449999999996,
+            "elapsed_seconds": 4.145102278
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all",
+              "durability_boundary": "one-partition broker log with replication factor one and acks=all; filesystem flush behavior is not asserted",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer/consumer performance clients from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 5602.240896,
+              "median": 5861.664713,
+              "max": 5865.102639,
+              "samples": [
+                5602.240896,
+                5865.102639,
+                5861.664713
+              ],
+              "standard_deviation": 123.1118877259529,
+              "relative_range_percent": 4.48442133541048,
+              "relative_standard_deviation_percent": 2.1002888045253654
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 377000.0,
+              "median": 378000.0,
+              "max": 393000.0,
+              "samples": [
+                393000.0,
+                378000.0,
+                377000.0
+              ],
+              "standard_deviation": 7318.166133366716,
+              "relative_range_percent": 4.232804232804233,
+              "relative_standard_deviation_percent": 1.9360227866049513
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 423000.0,
+              "median": 473000.0,
+              "max": 478000.0,
+              "samples": [
+                478000.0,
+                423000.0,
+                473000.0
+              ],
+              "standard_deviation": 24832.7740429189,
+              "relative_range_percent": 11.627906976744185,
+              "relative_standard_deviation_percent": 5.250057937192156
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 428000.0,
+              "median": 475000.0,
+              "max": 480000.0,
+              "samples": [
+                480000.0,
+                428000.0,
+                475000.0
+              ],
+              "standard_deviation": 23423.634787681152,
+              "relative_range_percent": 10.947368421052632,
+              "relative_standard_deviation_percent": 4.931291534248664
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 502000.0,
+              "median": 512000.0,
+              "max": 580000.0,
+              "samples": [
+                580000.0,
+                512000.0,
+                502000.0
+              ],
+              "standard_deviation": 34653.84378231207,
+              "relative_range_percent": 15.234375,
+              "relative_standard_deviation_percent": 6.768328863732825
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 1.0091469999999996,
+              "median": 1.0223449999999996,
+              "max": 1.2085360000000005,
+              "samples": [
+                1.0091469999999996,
+                1.2085360000000005,
+                1.0223449999999996
+              ],
+              "standard_deviation": 0.09104165652540032,
+              "relative_range_percent": 19.50310315989231,
+              "relative_standard_deviation_percent": 8.905179418435102
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 21.85,
+              "median": 25.52,
+              "max": 88.78,
+              "samples": [
+                21.85,
+                88.78,
+                25.52
+              ],
+              "standard_deviation": 30.72263262735724,
+              "relative_range_percent": 262.2648902821317,
+              "relative_standard_deviation_percent": 120.38649148650956
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 343723212.8,
+              "median": 345191219.2,
+              "max": 345610649.6,
+              "samples": [
+                345191219.2,
+                345610649.6,
+                343723212.8
+              ],
+              "standard_deviation": 809209.6504120112,
+              "relative_range_percent": 0.5467800729040132,
+              "relative_standard_deviation_percent": 0.234423590578984
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 8274.474239906793,
+              "median": 9781.433860389598,
+              "max": 9909.359092381987,
+              "samples": [
+                9909.359092381987,
+                8274.474239906793,
+                9781.433860389598
+              ],
+              "standard_deviation": 742.3791067760776,
+              "relative_range_percent": 16.714163545037515,
+              "relative_standard_deviation_percent": 7.589675679169888
+            }
+          }
+        },
+        {
+          "operation": "consume",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "elapsed_milliseconds": 720.0,
+          "throughput_messages_per_second": 13888.8889,
+          "throughput_megabytes_per_second": 13.5634,
+          "latency_available": 0.0,
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 3.52,
+            "cpu_percent_max": 4.69,
+            "memory_bytes_avg": 337466709.3333333,
+            "memory_bytes_max": 338375475.2,
+            "memory_percent_avg": 15.715,
+            "memory_percent_max": 15.76,
+            "cpu_seconds": 0.1261000000000001,
+            "elapsed_seconds": 3.617267633
+          },
+          "metadata": {
+            "comparison_class": "consume-without-ack",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "native consumer perf fetch throughput; no per-record application acknowledgement",
+              "durability_boundary": "reads the single broker's log with replication factor one; consumer fetch is not a durability acknowledgement",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "native consumer performance client fetches records through a consumer group; no application-level delivery acknowledgement",
+              "batching_boundary": "native consumer fetch batching; application batch size and per-message processing are not measured",
+              "client_boundary": "Kafka consumer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "per-record consumer latency is unavailable; output reports elapsed fetch throughput"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 13888.8889,
+              "median": 13888.8889,
+              "max": 13986.014,
+              "samples": [
+                13888.8889,
+                13986.014,
+                13888.8889
+              ],
+              "standard_deviation": 45.7852112222807,
+              "relative_range_percent": 0.6993007194405544,
+              "relative_standard_deviation_percent": 0.3296535205366982
+            },
+            "elapsed_milliseconds": {
+              "count": 3,
+              "min": 715.0,
+              "median": 720.0,
+              "max": 720.0,
+              "samples": [
+                720.0,
+                715.0,
+                720.0
+              ],
+              "standard_deviation": 2.3570226039551585,
+              "relative_range_percent": 0.6944444444444444,
+              "relative_standard_deviation_percent": 0.32736425054932755
+            },
+            "throughput_megabytes_per_second": {
+              "count": 3,
+              "min": 13.5634,
+              "median": 13.5634,
+              "max": 13.6582,
+              "samples": [
+                13.5634,
+                13.6582,
+                13.5634
+              ],
+              "standard_deviation": 0.04468914857099032,
+              "relative_range_percent": 0.6989397938570057,
+              "relative_standard_deviation_percent": 0.3294833785849442
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.12078799999999923,
+              "median": 0.1261000000000001,
+              "max": 0.192952,
+              "samples": [
+                0.192952,
+                0.12078799999999923,
+                0.1261000000000001
+              ],
+              "standard_deviation": 0.032838070967840076,
+              "relative_range_percent": 57.2275971451235,
+              "relative_standard_deviation_percent": 26.04129339241876
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 4.41,
+              "median": 4.69,
+              "max": 5.55,
+              "samples": [
+                5.55,
+                4.69,
+                4.41
+              ],
+              "standard_deviation": 0.4850658603621664,
+              "relative_range_percent": 24.307036247334747,
+              "relative_standard_deviation_percent": 10.342555658041928
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 338270617.6,
+              "median": 338375475.2,
+              "max": 343513497.6,
+              "samples": [
+                343513497.6,
+                338375475.2,
+                338270617.6
+              ],
+              "standard_deviation": 2447176.604297284,
+              "relative_range_percent": 1.5494267121165168,
+              "relative_standard_deviation_percent": 0.7232133483819587
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 51826.36096023881,
+              "median": 79302.1411578112,
+              "max": 82789.68109414895,
+              "samples": [
+                51826.36096023881,
+                82789.68109414895,
+                79302.1411578112
+              ],
+              "standard_deviation": 13847.617628987735,
+              "relative_range_percent": 39.04474668886072,
+              "relative_standard_deviation_percent": 17.461845830153546
+            }
+          }
+        }
+      ],
+      "repetition_summary": {
+        "samples": {
+          "count": 3,
+          "min": 22.0,
+          "median": 23.0,
+          "max": 23.0,
+          "samples": [
+            22.0,
+            23.0,
+            23.0
+          ],
+          "standard_deviation": 0.4714045207910317,
+          "relative_range_percent": 4.3478260869565215,
+          "relative_standard_deviation_percent": 2.0495848730044854
+        },
+        "cpu_percent_avg": {
+          "count": 3,
+          "min": 23.390434782608697,
+          "median": 24.710434782608697,
+          "max": 25.306818181818183,
+          "samples": [
+            25.306818181818183,
+            24.710434782608697,
+            23.390434782608697
+          ],
+          "standard_deviation": 0.8007356681076588,
+          "relative_range_percent": 7.755360907523347,
+          "relative_standard_deviation_percent": 3.240475836027053
+        },
+        "cpu_percent_max": {
+          "count": 3,
+          "min": 178.0,
+          "median": 178.14,
+          "max": 191.76,
+          "samples": [
+            191.76,
+            178.14,
+            178.0
+          ],
+          "standard_deviation": 6.453780976209905,
+          "relative_range_percent": 7.724261816548777,
+          "relative_standard_deviation_percent": 3.622870201083365
+        },
+        "memory_bytes_avg": {
+          "count": 3,
+          "min": 311794550.22545457,
+          "median": 312978052.67478263,
+          "max": 313815545.7669565,
+          "samples": [
+            311794550.22545457,
+            313815545.7669565,
+            312978052.67478263
+          ],
+          "standard_deviation": 829088.904613251,
+          "relative_range_percent": 0.6457307546743438,
+          "relative_standard_deviation_percent": 0.2649032088760429
+        },
+        "memory_bytes_max": {
+          "count": 3,
+          "min": 343723212.8,
+          "median": 345191219.2,
+          "max": 345610649.6,
+          "samples": [
+            345191219.2,
+            345610649.6,
+            343723212.8
+          ],
+          "standard_deviation": 809209.6504120112,
+          "relative_range_percent": 0.5467800729040132,
+          "relative_standard_deviation_percent": 0.234423590578984
+        },
+        "memory_percent_avg": {
+          "count": 3,
+          "min": 14.52090909090909,
+          "median": 14.573478260869566,
+          "max": 14.613478260869567,
+          "samples": [
+            14.52090909090909,
+            14.613478260869567,
+            14.573478260869566
+          ],
+          "standard_deviation": 0.037907150978124825,
+          "relative_range_percent": 0.6351892685017361,
+          "relative_standard_deviation_percent": 0.2601105261185808
+        },
+        "memory_percent_max": {
+          "count": 3,
+          "min": 16.01,
+          "median": 16.08,
+          "max": 16.1,
+          "samples": [
+            16.08,
+            16.1,
+            16.01
+          ],
+          "standard_deviation": 0.038586123009300234,
+          "relative_range_percent": 0.5597014925373126,
+          "relative_standard_deviation_percent": 0.23996345155037463
+        }
+      },
+      "repetitions": 3
+    },
+    "redpanda": {
+      "image": "docker.redpanda.com/redpandadata/redpanda:v26.2.1",
+      "image_id": "sha256:d97ce2c85cdd77e11db049fb609d18b4bb9c9a6c74e0748751461cc297280b77",
+      "runtime": "container",
+      "cpu_limit": "2",
+      "memory_limit": "2g",
+      "acknowledgement": "Kafka producer performance client with acks=all; consumer perf client measures fetch throughput without per-record application acknowledgement",
+      "replication": "single broker, one partition, replication factor one",
+      "measurement_boundary": "Kafka producer/consumer performance clients over the Kafka protocol",
+      "measurement_client": "Kafka producer/consumer performance clients",
+      "client_image": "apache/kafka:4.3.1",
+      "semantic_metadata": {
+        "acknowledgement_boundary": "Kafka producer performance client with acks=all; consumer perf client measures fetch throughput without per-record application acknowledgement",
+        "replication_topology": "single broker, one partition, replication factor one",
+        "measurement_boundary": "Kafka producer/consumer performance clients over the Kafka protocol",
+        "client_identity": {
+          "name": "Kafka producer/consumer performance clients",
+          "image": "apache/kafka:4.3.1"
+        },
+        "scenario_classes": [
+          "publish-only",
+          "consume-without-ack"
+        ],
+        "scenario_boundaries": {
+          "publish-only": {
+            "acknowledgement_boundary": "Kafka producer performance client with acks=all",
+            "durability_boundary": "one-partition broker log with replication factor one and acks=all; filesystem flush behavior is not asserted",
+            "replication_topology": "single broker, one partition, replication factor one",
+            "delivery_boundary": "not applicable to publish-only",
+            "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+            "client_boundary": "Kafka producer/consumer performance clients from apache/kafka:4.3.1",
+            "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+          },
+          "consume-without-ack": {
+            "acknowledgement_boundary": "native consumer perf fetch throughput; no per-record application acknowledgement",
+            "durability_boundary": "reads the single broker's log with replication factor one; consumer fetch is not a durability acknowledgement",
+            "replication_topology": "single broker, one partition, replication factor one",
+            "delivery_boundary": "native consumer performance client fetches records through a consumer group; no application-level delivery acknowledgement",
+            "batching_boundary": "native consumer fetch batching; application batch size and per-message processing are not measured",
+            "client_boundary": "Kafka consumer performance client from apache/kafka:4.3.1",
+            "latency_boundary": "per-record consumer latency is unavailable; output reports elapsed fetch throughput"
+          }
+        },
+        "comparison": {
+          "classification": "native-tool-baseline",
+          "apples_to_apples": false,
+          "ranking_eligible": false,
+          "experimental": true,
+          "mismatch_dimensions": [
+            "acknowledgement",
+            "durability",
+            "replication",
+            "delivery",
+            "batching",
+            "client",
+            "latency"
+          ]
+        }
+      },
+      "startup_seconds": 0.233528424,
+      "resource_samples": {
+        "samples": 22.0,
+        "cpu_percent_avg": 1.1140909090909092,
+        "cpu_percent_max": 7.17,
+        "memory_bytes_avg": 221259068.5090909,
+        "memory_bytes_max": 280703795.2,
+        "memory_percent_avg": 10.302272727272728,
+        "memory_percent_max": 13.07
+      },
+      "scenarios": [
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "throughput_messages_per_second": 11312.217195,
+          "latency_microseconds": {
+            "avg": 174320.0,
+            "p50": 192000.0,
+            "p95": 302000.0,
+            "p99": 307000.0,
+            "p999": 310000.0,
+            "max": 787000.0
+          },
+          "resource_samples": {
+            "samples": 4.0,
+            "cpu_percent_avg": 1.0,
+            "cpu_percent_max": 3.25,
+            "memory_bytes_avg": 131124428.8,
+            "memory_bytes_max": 132225433.6,
+            "memory_percent_avg": 6.105,
+            "memory_percent_max": 6.16,
+            "cpu_seconds": 0.04225599999999999,
+            "elapsed_seconds": 3.235254347
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all",
+              "durability_boundary": "one-partition broker log with replication factor one and acks=all; filesystem flush behavior is not asserted",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer/consumer performance clients from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 10298.661174,
+              "median": 11312.217195,
+              "max": 12195.121951,
+              "samples": [
+                10298.661174,
+                11312.217195,
+                12195.121951
+              ],
+              "standard_deviation": 774.8390581685841,
+              "relative_range_percent": 16.76471326804293,
+              "relative_standard_deviation_percent": 6.84957727395
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 190000.0,
+              "median": 192000.0,
+              "max": 217000.0,
+              "samples": [
+                192000.0,
+                217000.0,
+                190000.0
+              ],
+              "standard_deviation": 12283.683848458853,
+              "relative_range_percent": 14.0625,
+              "relative_standard_deviation_percent": 6.397752004405653
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 298000.0,
+              "median": 307000.0,
+              "max": 377000.0,
+              "samples": [
+                307000.0,
+                377000.0,
+                298000.0
+              ],
+              "standard_deviation": 35311.313893551014,
+              "relative_range_percent": 25.732899022801302,
+              "relative_standard_deviation_percent": 11.502056642850492
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 301000.0,
+              "median": 310000.0,
+              "max": 379000.0,
+              "samples": [
+                310000.0,
+                379000.0,
+                301000.0
+              ],
+              "standard_deviation": 34842.50278036869,
+              "relative_range_percent": 25.161290322580644,
+              "relative_standard_deviation_percent": 11.239517025925384
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 713000.0,
+              "median": 787000.0,
+              "max": 790000.0,
+              "samples": [
+                787000.0,
+                790000.0,
+                713000.0
+              ],
+              "standard_deviation": 35612.1078036982,
+              "relative_range_percent": 9.783989834815756,
+              "relative_standard_deviation_percent": 4.525045464256442
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.041151999999999994,
+              "median": 0.04225599999999999,
+              "max": 0.042484999999999995,
+              "samples": [
+                0.04225599999999999,
+                0.042484999999999995,
+                0.041151999999999994
+              ],
+              "standard_deviation": 0.0005819646801042895,
+              "relative_range_percent": 3.1545815978795937,
+              "relative_standard_deviation_percent": 1.377235611757596
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 2.29,
+              "median": 3.25,
+              "max": 3.41,
+              "samples": [
+                2.29,
+                3.41,
+                3.25
+              ],
+              "standard_deviation": 0.49459298642643756,
+              "relative_range_percent": 34.46153846153847,
+              "relative_standard_deviation_percent": 15.21824573619808
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 131910860.8,
+              "median": 132225433.6,
+              "max": 132330291.2,
+              "samples": [
+                132330291.2,
+                131910860.8,
+                132225433.6
+              ],
+              "standard_deviation": 178223.6495161705,
+              "relative_range_percent": 0.3172085646312496,
+              "relative_standard_deviation_percent": 0.13478772174445758
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 235377.19195010007,
+              "median": 236652.7830367286,
+              "max": 243001.55520995337,
+              "samples": [
+                236652.7830367286,
+                235377.19195010007,
+                243001.55520995337
+              ],
+              "standard_deviation": 3334.4157550211635,
+              "relative_range_percent": 3.2217509390836097,
+              "relative_standard_deviation_percent": 1.4089907214417423
+            }
+          }
+        },
+        {
+          "operation": "consume",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "elapsed_milliseconds": 793.0,
+          "throughput_messages_per_second": 12610.3405,
+          "throughput_megabytes_per_second": 1.2026,
+          "latency_available": 0.0,
+          "resource_samples": {
+            "samples": 4.0,
+            "cpu_percent_avg": 1.3699999999999999,
+            "cpu_percent_max": 2.38,
+            "memory_bytes_avg": 268094668.8,
+            "memory_bytes_max": 269169459.2,
+            "memory_percent_avg": 12.4825,
+            "memory_percent_max": 12.53,
+            "cpu_seconds": 0.042233999999999994,
+            "elapsed_seconds": 4.181286531
+          },
+          "metadata": {
+            "comparison_class": "consume-without-ack",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "native consumer perf fetch throughput; no per-record application acknowledgement",
+              "durability_boundary": "reads the single broker's log with replication factor one; consumer fetch is not a durability acknowledgement",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "native consumer performance client fetches records through a consumer group; no application-level delivery acknowledgement",
+              "batching_boundary": "native consumer fetch batching; application batch size and per-message processing are not measured",
+              "client_boundary": "Kafka consumer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "per-record consumer latency is unavailable; output reports elapsed fetch throughput"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 12562.8141,
+              "median": 12610.3405,
+              "max": 14619.883,
+              "samples": [
+                14619.883,
+                12562.8141,
+                12610.3405
+              ],
+              "standard_deviation": 958.7058567181084,
+              "relative_range_percent": 16.312556350084286,
+              "relative_standard_deviation_percent": 7.602537431230413
+            },
+            "elapsed_milliseconds": {
+              "count": 3,
+              "min": 684.0,
+              "median": 793.0,
+              "max": 796.0,
+              "samples": [
+                684.0,
+                796.0,
+                793.0
+              ],
+              "standard_deviation": 52.10459565996928,
+              "relative_range_percent": 14.123581336696093,
+              "relative_standard_deviation_percent": 6.570566918028913
+            },
+            "throughput_megabytes_per_second": {
+              "count": 3,
+              "min": 1.1981,
+              "median": 1.2026,
+              "max": 1.3943,
+              "samples": [
+                1.3943,
+                1.1981,
+                1.2026
+              ],
+              "standard_deviation": 0.0914473619083679,
+              "relative_range_percent": 16.314651588225527,
+              "relative_standard_deviation_percent": 7.604137860333269
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.041864999999999986,
+              "median": 0.042233999999999994,
+              "max": 0.10106300000000001,
+              "samples": [
+                0.041864999999999986,
+                0.042233999999999994,
+                0.10106300000000001
+              ],
+              "standard_deviation": 0.02781963855903876,
+              "relative_range_percent": 140.16669034427247,
+              "relative_standard_deviation_percent": 65.87024330880041
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 1.0,
+              "median": 2.38,
+              "max": 6.62,
+              "samples": [
+                1.0,
+                2.38,
+                6.62
+              ],
+              "standard_deviation": 2.3913362141047605,
+              "relative_range_percent": 236.1344537815126,
+              "relative_standard_deviation_percent": 100.47631151700675
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 268854886.4,
+              "median": 269169459.2,
+              "max": 269169459.2,
+              "samples": [
+                269169459.2,
+                269169459.2,
+                268854886.4
+              ],
+              "standard_deviation": 148291.04003789867,
+              "relative_range_percent": 0.11686793922867603,
+              "relative_standard_deviation_percent": 0.05509207488792944
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 98948.18083769528,
+              "median": 236776.05720509545,
+              "max": 238863.0120625822,
+              "samples": [
+                238863.0120625822,
+                236776.05720509545,
+                98948.18083769528
+              ],
+              "standard_deviation": 65470.127947546614,
+              "relative_range_percent": 59.09162981951873,
+              "relative_standard_deviation_percent": 27.650653837366836
+            }
+          }
+        },
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "throughput_messages_per_second": 7163.323782,
+          "latency_microseconds": {
+            "avg": 183810.0,
+            "p50": 201000.0,
+            "p95": 276000.0,
+            "p99": 277000.0,
+            "p999": 278000.0,
+            "max": 499000.0
+          },
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 1.9000000000000001,
+            "cpu_percent_max": 5.32,
+            "memory_bytes_avg": 272070519.4666667,
+            "memory_bytes_max": 279340646.4,
+            "memory_percent_avg": 12.67,
+            "memory_percent_max": 13.01,
+            "cpu_seconds": 0.10841400000000001,
+            "elapsed_seconds": 3.845773365
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "Kafka producer performance client with acks=all",
+              "durability_boundary": "one-partition broker log with replication factor one and acks=all; filesystem flush behavior is not asserted",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "Kafka producer perf client uses linger.ms=0 and the default batch.size; native client batching remains possible",
+              "client_boundary": "Kafka producer/consumer performance clients from apache/kafka:4.3.1",
+              "latency_boundary": "native Kafka producer latency includes client-side batching and reports avg/p50/p95/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 6702.412869,
+              "median": 7163.323782,
+              "max": 7293.946025,
+              "samples": [
+                7293.946025,
+                6702.412869,
+                7163.323782
+              ],
+              "standard_deviation": 253.73050329831935,
+              "relative_range_percent": 8.257802858030862,
+              "relative_standard_deviation_percent": 3.542077826160718
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 5000.0,
+              "median": 201000.0,
+              "max": 299000.0,
+              "samples": [
+                299000.0,
+                5000.0,
+                201000.0
+              ],
+              "standard_deviation": 122227.47463461541,
+              "relative_range_percent": 146.26865671641792,
+              "relative_standard_deviation_percent": 60.80968887294299
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 87000.0,
+              "median": 277000.0,
+              "max": 391000.0,
+              "samples": [
+                391000.0,
+                87000.0,
+                277000.0
+              ],
+              "standard_deviation": 125393.60253041443,
+              "relative_range_percent": 109.74729241877257,
+              "relative_standard_deviation_percent": 45.26844856693661
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 88000.0,
+              "median": 278000.0,
+              "max": 392000.0,
+              "samples": [
+                392000.0,
+                88000.0,
+                278000.0
+              ],
+              "standard_deviation": 125393.60253041443,
+              "relative_range_percent": 109.35251798561151,
+              "relative_standard_deviation_percent": 45.10561242101239
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 483000.0,
+              "median": 499000.0,
+              "max": 503000.0,
+              "samples": [
+                499000.0,
+                483000.0,
+                503000.0
+              ],
+              "standard_deviation": 8640.987597877147,
+              "relative_range_percent": 4.008016032064128,
+              "relative_standard_deviation_percent": 1.7316608412579453
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.08948400000000001,
+              "median": 0.10841400000000001,
+              "max": 0.113232,
+              "samples": [
+                0.10841400000000001,
+                0.113232,
+                0.08948400000000001
+              ],
+              "standard_deviation": 0.010249799607797216,
+              "relative_range_percent": 21.90492002877856,
+              "relative_standard_deviation_percent": 9.454313656720732
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 2.35,
+              "median": 5.32,
+              "max": 7.17,
+              "samples": [
+                2.35,
+                7.17,
+                5.32
+              ],
+              "standard_deviation": 1.9853854929346983,
+              "relative_range_percent": 90.6015037593985,
+              "relative_standard_deviation_percent": 37.31927618298305
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 278921216.0,
+              "median": 279340646.4,
+              "max": 279760076.8,
+              "samples": [
+                279340646.4,
+                278921216.0,
+                279760076.8
+              ],
+              "standard_deviation": 342463.48753715336,
+              "relative_range_percent": 0.3003003003003046,
+              "relative_standard_deviation_percent": 0.12259708422338404
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 88314.25745372333,
+              "median": 92239.00972199162,
+              "max": 111751.82155469133,
+              "samples": [
+                92239.00972199162,
+                88314.25745372333,
+                111751.82155469133
+              ],
+              "standard_deviation": 10249.514443635348,
+              "relative_range_percent": 25.409600744423443,
+              "relative_standard_deviation_percent": 11.111908588922827
+            }
+          }
+        },
+        {
+          "operation": "consume",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "elapsed_milliseconds": 687.0,
+          "throughput_messages_per_second": 14556.0408,
+          "throughput_megabytes_per_second": 14.2149,
+          "latency_available": 0.0,
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 0.25666666666666665,
+            "cpu_percent_max": 0.3,
+            "memory_bytes_avg": 279725124.26666665,
+            "memory_bytes_max": 280494080.0,
+            "memory_percent_avg": 13.026666666666666,
+            "memory_percent_max": 13.06,
+            "cpu_seconds": 0.03828799999999999,
+            "elapsed_seconds": 4.063833043
+          },
+          "metadata": {
+            "comparison_class": "consume-without-ack",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "native consumer perf fetch throughput; no per-record application acknowledgement",
+              "durability_boundary": "reads the single broker's log with replication factor one; consumer fetch is not a durability acknowledgement",
+              "replication_topology": "single broker, one partition, replication factor one",
+              "delivery_boundary": "native consumer performance client fetches records through a consumer group; no application-level delivery acknowledgement",
+              "batching_boundary": "native consumer fetch batching; application batch size and per-message processing are not measured",
+              "client_boundary": "Kafka consumer performance client from apache/kafka:4.3.1",
+              "latency_boundary": "per-record consumer latency is unavailable; output reports elapsed fetch throughput"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 14204.5455,
+              "median": 14556.0408,
+              "max": 14749.2625,
+              "samples": [
+                14556.0408,
+                14204.5455,
+                14749.2625
+              ],
+              "standard_deviation": 225.4871716878272,
+              "relative_range_percent": 3.7422057789230747,
+              "relative_standard_deviation_percent": 1.5490968649100463
+            },
+            "elapsed_milliseconds": {
+              "count": 3,
+              "min": 678.0,
+              "median": 687.0,
+              "max": 704.0,
+              "samples": [
+                687.0,
+                704.0,
+                678.0
+              ],
+              "standard_deviation": 10.780641085864152,
+              "relative_range_percent": 3.7845705967976713,
+              "relative_standard_deviation_percent": 1.5692345103150147
+            },
+            "throughput_megabytes_per_second": {
+              "count": 3,
+              "min": 13.8716,
+              "median": 14.2149,
+              "max": 14.4036,
+              "samples": [
+                14.2149,
+                13.8716,
+                14.4036
+              ],
+              "standard_deviation": 0.2202237700360451,
+              "relative_range_percent": 3.742551829418427,
+              "relative_standard_deviation_percent": 1.5492460026876382
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.037455000000000016,
+              "median": 0.03828799999999999,
+              "max": 0.03964800000000002,
+              "samples": [
+                0.03964800000000002,
+                0.03828799999999999,
+                0.037455000000000016
+              ],
+              "standard_deviation": 0.0009038644195281129,
+              "relative_range_percent": 5.727643125783538,
+              "relative_standard_deviation_percent": 2.360698964500922
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 0.27,
+              "median": 0.3,
+              "max": 2.35,
+              "samples": [
+                2.35,
+                0.3,
+                0.27
+              ],
+              "standard_deviation": 0.973527377917825,
+              "relative_range_percent": 693.3333333333334,
+              "relative_standard_deviation_percent": 324.50912597260833
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 279864934.4,
+              "median": 280494080.0,
+              "max": 280703795.2,
+              "samples": [
+                280703795.2,
+                279864934.4,
+                280494080.0
+              ],
+              "standard_deviation": 356447.2990323449,
+              "relative_range_percent": 0.2990654205607519,
+              "relative_standard_deviation_percent": 0.1270783679400096
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 252219.53188054872,
+              "median": 261178.4371082324,
+              "max": 266987.05112802016,
+              "samples": [
+                252219.53188054872,
+                261178.4371082324,
+                266987.05112802016
+              ],
+              "standard_deviation": 6074.368777759111,
+              "relative_range_percent": 5.654187769471864,
+              "relative_standard_deviation_percent": 2.325754317628408
+            }
+          }
+        }
+      ],
+      "repetition_summary": {
+        "samples": {
+          "count": 3,
+          "min": 22.0,
+          "median": 22.0,
+          "max": 22.0,
+          "samples": [
+            22.0,
+            22.0,
+            22.0
+          ],
+          "standard_deviation": 0.0,
+          "relative_range_percent": 0.0,
+          "relative_standard_deviation_percent": 0.0
+        },
+        "cpu_percent_avg": {
+          "count": 3,
+          "min": 0.9559090909090909,
+          "median": 1.1140909090909092,
+          "max": 1.658181818181818,
+          "samples": [
+            1.658181818181818,
+            0.9559090909090909,
+            1.1140909090909092
+          ],
+          "standard_deviation": 0.30078478618990306,
+          "relative_range_percent": 63.03549571603424,
+          "relative_standard_deviation_percent": 26.998226422594314
+        },
+        "cpu_percent_max": {
+          "count": 3,
+          "min": 6.62,
+          "median": 7.17,
+          "max": 12.37,
+          "samples": [
+            12.37,
+            7.17,
+            6.62
+          ],
+          "standard_deviation": 2.5906884541887054,
+          "relative_range_percent": 80.1952580195258,
+          "relative_standard_deviation_percent": 36.13233548380342
+        },
+        "memory_bytes_avg": {
+          "count": 3,
+          "min": 215306016.5818182,
+          "median": 221259068.5090909,
+          "max": 227941357.38181818,
+          "samples": [
+            227941357.38181818,
+            221259068.5090909,
+            215306016.5818182
+          ],
+          "standard_deviation": 5161219.160016838,
+          "relative_range_percent": 5.7106544310887,
+          "relative_standard_deviation_percent": 2.332658812492822
+        },
+        "memory_bytes_max": {
+          "count": 3,
+          "min": 279969792.0,
+          "median": 280703795.2,
+          "max": 280808652.8,
+          "samples": [
+            280703795.2,
+            279969792.0,
+            280808652.8
+          ],
+          "standard_deviation": 373190.9335067339,
+          "relative_range_percent": 0.2988419872992198,
+          "relative_standard_deviation_percent": 0.13294830347442838
+        },
+        "memory_percent_avg": {
+          "count": 3,
+          "min": 10.02590909090909,
+          "median": 10.302272727272728,
+          "max": 10.614090909090908,
+          "samples": [
+            10.614090909090908,
+            10.302272727272728,
+            10.02590909090909
+          ],
+          "standard_deviation": 0.24026959146763033,
+          "relative_range_percent": 5.709243326715196,
+          "relative_standard_deviation_percent": 2.3321998730588427
+        },
+        "memory_percent_max": {
+          "count": 3,
+          "min": 13.04,
+          "median": 13.07,
+          "max": 13.07,
+          "samples": [
+            13.07,
+            13.04,
+            13.07
+          ],
+          "standard_deviation": 0.014142135623731487,
+          "relative_range_percent": 0.22953328232594594,
+          "relative_standard_deviation_percent": 0.10820302696045514
+        }
+      },
+      "repetitions": 3
+    },
+    "nats": {
+      "image": "nats:2.14.5-alpine",
+      "image_id": "sha256:9d6f44f99d2bf938cade3056908491a689089af9f69717a5c9c43ea56837e660",
+      "runtime": "container",
+      "cpu_limit": "2",
+      "memory_limit": "2g",
+      "acknowledgement": "JetStream synchronous publish PubAck; durable consumer explicit acknowledgement with synchronous double acknowledgement",
+      "replication": "single NATS server, file storage, one replica",
+      "measurement_boundary": "nats bench js native benchmark client",
+      "measurement_client": "nats bench js native benchmark client",
+      "client_image": "natsio/nats-box:0.19.7",
+      "semantic_metadata": {
+        "acknowledgement_boundary": "JetStream synchronous publish PubAck; durable consumer explicit acknowledgement with synchronous double acknowledgement",
+        "replication_topology": "single NATS server, file storage, one replica",
+        "measurement_boundary": "nats bench js native benchmark client",
+        "client_identity": {
+          "name": "nats bench js native benchmark client",
+          "image": "natsio/nats-box:0.19.7"
+        },
+        "scenario_classes": [
+          "publish-only",
+          "consume-with-ack"
+        ],
+        "scenario_boundaries": {
+          "publish-only": {
+            "acknowledgement_boundary": "synchronous JetStream PubAck after publishing to the file-backed stream",
+            "durability_boundary": "file-backed stream with one replica; synchronous PubAck; exact filesystem flush behavior is not asserted",
+            "replication_topology": "single NATS server, file storage, one replica",
+            "delivery_boundary": "not applicable to publish-only",
+            "batching_boundary": "nats bench js pub sync publishes one message at a time; no explicit client batch",
+            "client_boundary": "nats bench js native synchronous publisher from natsio/nats-box:0.19.7",
+            "latency_boundary": "native synchronous publisher stats measure publish acknowledgement latency and report min/avg/p50/p90/p99/p99.9/max"
+          },
+          "consume-with-ack": {
+            "acknowledgement_boundary": "explicit consumer acknowledgement with synchronous double acknowledgement",
+            "durability_boundary": "file-backed consumer on a one-replica stream; the double acknowledgement confirms the consumer acknowledgement",
+            "replication_topology": "single NATS server, file storage, one replica",
+            "delivery_boundary": "pull consumer with deliver=all and replay=instant; one explicit acknowledgement per message",
+            "batching_boundary": "nats bench js consume uses --batch=1 with explicit acknowledgement and double acknowledgement",
+            "client_boundary": "nats bench js native consumer from natsio/nats-box:0.19.7",
+            "latency_boundary": "per-message consumer latency is unavailable; output reports acknowledged consume throughput"
+          }
+        },
+        "comparison": {
+          "classification": "native-tool-baseline",
+          "apples_to_apples": false,
+          "ranking_eligible": false,
+          "experimental": true,
+          "mismatch_dimensions": [
+            "acknowledgement",
+            "durability",
+            "replication",
+            "delivery",
+            "batching",
+            "client",
+            "latency"
+          ]
+        }
+      },
+      "startup_seconds": 0.12211028,
+      "resource_samples": {
+        "samples": 17.0,
+        "cpu_percent_avg": 19.91470588235294,
+        "cpu_percent_max": 97.26,
+        "memory_bytes_avg": 25758331.120941177,
+        "memory_bytes_max": 55301898.24,
+        "memory_percent_avg": 1.1994117647058824,
+        "memory_percent_max": 2.58
+      },
+      "scenarios": [
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "throughput_messages_per_second": 9395.0,
+          "latency_microseconds": {
+            "min": 62.52,
+            "avg": 106.24,
+            "max": 1963.05,
+            "p50": 104.24,
+            "p90": 122.31,
+            "p99": 152.49,
+            "p999": 288.5
+          },
+          "resource_samples": {
+            "samples": 1.0,
+            "cpu_percent_avg": 71.75,
+            "cpu_percent_max": 71.75,
+            "memory_bytes_avg": 10139380.394666666,
+            "memory_bytes_max": 10863247.36,
+            "memory_percent_avg": 0.47333333333333333,
+            "memory_percent_max": 0.51,
+            "cpu_seconds": 0.848953,
+            "elapsed_seconds": 1.292155976
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "synchronous JetStream PubAck after publishing to the file-backed stream",
+              "durability_boundary": "file-backed stream with one replica; synchronous PubAck; exact filesystem flush behavior is not asserted",
+              "replication_topology": "single NATS server, file storage, one replica",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "nats bench js pub sync publishes one message at a time; no explicit client batch",
+              "client_boundary": "nats bench js native synchronous publisher from natsio/nats-box:0.19.7",
+              "latency_boundary": "native synchronous publisher stats measure publish acknowledgement latency and report min/avg/p50/p90/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 9293.0,
+              "median": 9395.0,
+              "max": 9404.0,
+              "samples": [
+                9395.0,
+                9293.0,
+                9404.0
+              ],
+              "standard_deviation": 50.33885179461288,
+              "relative_range_percent": 1.1814795103778606,
+              "relative_standard_deviation_percent": 0.5358047024439901
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 104.13,
+              "median": 104.24,
+              "max": 105.2,
+              "samples": [
+                104.24,
+                105.2,
+                104.13
+              ],
+              "standard_deviation": 0.4805783552716029,
+              "relative_range_percent": 1.0264773599386103,
+              "relative_standard_deviation_percent": 0.4610306554792814
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 148.52,
+              "median": 152.49,
+              "max": 153.91,
+              "samples": [
+                148.52,
+                152.49,
+                153.91
+              ],
+              "standard_deviation": 2.2810670017925045,
+              "relative_range_percent": 3.534658010361326,
+              "relative_standard_deviation_percent": 1.4958797309938385
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 284.27,
+              "median": 288.5,
+              "max": 337.81,
+              "samples": [
+                288.5,
+                337.81,
+                284.27
+              ],
+              "standard_deviation": 24.303407625726532,
+              "relative_range_percent": 18.55805892547661,
+              "relative_standard_deviation_percent": 8.424058102504864
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 1284.53,
+              "median": 1963.05,
+              "max": 2665.19,
+              "samples": [
+                1284.53,
+                1963.05,
+                2665.19
+              ],
+              "standard_deviation": 563.6795785629358,
+              "relative_range_percent": 70.3323909222893,
+              "relative_standard_deviation_percent": 28.714478926310377
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.848744,
+              "median": 0.848953,
+              "max": 0.858221,
+              "samples": [
+                0.848953,
+                0.858221,
+                0.848744
+              ],
+              "standard_deviation": 0.004419062670848752,
+              "relative_range_percent": 1.116316215385299,
+              "relative_standard_deviation_percent": 0.5205308975701544
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 53.32,
+              "median": 71.75,
+              "max": 72.97,
+              "samples": [
+                53.32,
+                71.75,
+                72.97
+              ],
+              "standard_deviation": 8.98935048945263,
+              "relative_range_percent": 27.38675958188153,
+              "relative_standard_deviation_percent": 12.528711483557672
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 9896460.288,
+              "median": 10863247.36,
+              "max": 11890851.84,
+              "samples": [
+                10863247.36,
+                9896460.288,
+                11890851.84
+              ],
+              "standard_deviation": 814333.1199748232,
+              "relative_range_percent": 18.359073359073353,
+              "relative_standard_deviation_percent": 7.4962218293335745
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 11652.010379610845,
+              "median": 11779.215103780774,
+              "max": 11782.115690950392,
+              "samples": [
+                11779.215103780774,
+                11652.010379610845,
+                11782.115690950392
+              ],
+              "standard_deviation": 60.66011621763847,
+              "relative_range_percent": 1.10453294377642,
+              "relative_standard_deviation_percent": 0.5149758764331283
+            }
+          }
+        },
+        {
+          "operation": "consume_ack",
+          "messages": 10000.0,
+          "message_size_bytes": 100.0,
+          "throughput_messages_per_second": 5190.0,
+          "latency_available": 0.0,
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 32.82666666666667,
+            "cpu_percent_max": 97.07,
+            "memory_bytes_avg": 13930332.16,
+            "memory_bytes_max": 14082375.68,
+            "memory_percent_avg": 0.65,
+            "memory_percent_max": 0.66,
+            "cpu_seconds": 1.6288,
+            "elapsed_seconds": 2.167789278
+          },
+          "metadata": {
+            "comparison_class": "consume-with-ack",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "explicit consumer acknowledgement with synchronous double acknowledgement",
+              "durability_boundary": "file-backed consumer on a one-replica stream; the double acknowledgement confirms the consumer acknowledgement",
+              "replication_topology": "single NATS server, file storage, one replica",
+              "delivery_boundary": "pull consumer with deliver=all and replay=instant; one explicit acknowledgement per message",
+              "batching_boundary": "nats bench js consume uses --batch=1 with explicit acknowledgement and double acknowledgement",
+              "client_boundary": "nats bench js native consumer from natsio/nats-box:0.19.7",
+              "latency_boundary": "per-message consumer latency is unavailable; output reports acknowledged consume throughput"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 5168.0,
+              "median": 5190.0,
+              "max": 5223.0,
+              "samples": [
+                5168.0,
+                5223.0,
+                5190.0
+              ],
+              "standard_deviation": 22.60285134421958,
+              "relative_range_percent": 1.0597302504816954,
+              "relative_standard_deviation_percent": 0.43550773302927903
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 1.62825,
+              "median": 1.6288,
+              "max": 1.6399709999999998,
+              "samples": [
+                1.6399709999999998,
+                1.6288,
+                1.62825
+              ],
+              "standard_deviation": 0.005400366057551541,
+              "relative_range_percent": 0.7196095284872219,
+              "relative_standard_deviation_percent": 0.33155489056676946
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 96.74,
+              "median": 97.07,
+              "max": 98.18,
+              "samples": [
+                96.74,
+                97.07,
+                98.18
+              ],
+              "standard_deviation": 0.6159545437773855,
+              "relative_range_percent": 1.4834655403317318,
+              "relative_standard_deviation_percent": 0.6345467639614562
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 13757317.12,
+              "median": 14082375.68,
+              "max": 16955473.92,
+              "samples": [
+                13757317.12,
+                14082375.68,
+                16955473.92
+              ],
+              "standard_deviation": 1437148.5456937382,
+              "relative_range_percent": 22.71034996276994,
+              "relative_standard_deviation_percent": 10.205299008851169
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 6097.66880024098,
+              "median": 6139.489194499018,
+              "max": 6141.563027790573,
+              "samples": [
+                6097.66880024098,
+                6139.489194499018,
+                6141.563027790573
+              ],
+              "standard_deviation": 20.220862088981008,
+              "relative_range_percent": 0.7149491783277686,
+              "relative_standard_deviation_percent": 0.3293574017053226
+            }
+          }
+        },
+        {
+          "operation": "publish",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "throughput_messages_per_second": 9021.0,
+          "latency_microseconds": {
+            "min": 64.53,
+            "avg": 110.64,
+            "max": 2866.47,
+            "p50": 107.91,
+            "p90": 127.33,
+            "p99": 153.95,
+            "p999": 298.38
+          },
+          "resource_samples": {
+            "samples": 2.0,
+            "cpu_percent_avg": 35.225,
+            "cpu_percent_max": 70.86,
+            "memory_bytes_avg": 32002539.52,
+            "memory_bytes_max": 32505856.0,
+            "memory_percent_avg": 1.49,
+            "memory_percent_max": 1.51,
+            "cpu_seconds": 0.8889610000000001,
+            "elapsed_seconds": 1.386554068
+          },
+          "metadata": {
+            "comparison_class": "publish-only",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "synchronous JetStream PubAck after publishing to the file-backed stream",
+              "durability_boundary": "file-backed stream with one replica; synchronous PubAck; exact filesystem flush behavior is not asserted",
+              "replication_topology": "single NATS server, file storage, one replica",
+              "delivery_boundary": "not applicable to publish-only",
+              "batching_boundary": "nats bench js pub sync publishes one message at a time; no explicit client batch",
+              "client_boundary": "nats bench js native synchronous publisher from natsio/nats-box:0.19.7",
+              "latency_boundary": "native synchronous publisher stats measure publish acknowledgement latency and report min/avg/p50/p90/p99/p99.9/max"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 8982.0,
+              "median": 9021.0,
+              "max": 9046.0,
+              "samples": [
+                9021.0,
+                8982.0,
+                9046.0
+              ],
+              "standard_deviation": 26.335442953471574,
+              "relative_range_percent": 0.709455714444075,
+              "relative_standard_deviation_percent": 0.291934851496193
+            },
+            "latency_p50": {
+              "count": 3,
+              "min": 107.63,
+              "median": 107.91,
+              "max": 108.63,
+              "samples": [
+                107.91,
+                108.63,
+                107.63
+              ],
+              "standard_deviation": 0.42121517330483493,
+              "relative_range_percent": 0.9266981744045965,
+              "relative_standard_deviation_percent": 0.39033933213310623
+            },
+            "latency_p99": {
+              "count": 3,
+              "min": 151.08,
+              "median": 153.95,
+              "max": 160.76,
+              "samples": [
+                160.76,
+                153.95,
+                151.08
+              ],
+              "standard_deviation": 4.0594936739560055,
+              "relative_range_percent": 6.287755764858708,
+              "relative_standard_deviation_percent": 2.6368909866554113
+            },
+            "latency_p999": {
+              "count": 3,
+              "min": 292.86,
+              "median": 298.38,
+              "max": 334.79,
+              "samples": [
+                334.79,
+                292.86,
+                298.38
+              ],
+              "standard_deviation": 18.60192164505832,
+              "relative_range_percent": 14.052550439037473,
+              "relative_standard_deviation_percent": 6.234305799670996
+            },
+            "latency_max": {
+              "count": 3,
+              "min": 2848.91,
+              "median": 2866.47,
+              "max": 7373.73,
+              "samples": [
+                2848.91,
+                2866.47,
+                7373.73
+              ],
+              "standard_deviation": 2128.893742288599,
+              "relative_range_percent": 157.85338761612715,
+              "relative_standard_deviation_percent": 74.26883038331464
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 0.8840180000000002,
+              "median": 0.8889610000000001,
+              "max": 0.8902730000000001,
+              "samples": [
+                0.8840180000000002,
+                0.8902730000000001,
+                0.8889610000000001
+              ],
+              "standard_deviation": 0.0026931934369607865,
+              "relative_range_percent": 0.7036304179823298,
+              "relative_standard_deviation_percent": 0.3029596840537196
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 70.29,
+              "median": 70.86,
+              "max": 71.87,
+              "samples": [
+                71.87,
+                70.29,
+                70.86
+              ],
+              "standard_deviation": 0.6533163263092557,
+              "relative_range_percent": 2.2297488004515924,
+              "relative_standard_deviation_percent": 0.9219818322174086
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 32002539.52,
+              "median": 32505856.0,
+              "max": 35011952.64,
+              "samples": [
+                32002539.52,
+                32505856.0,
+                35011952.64
+              ],
+              "standard_deviation": 1316156.6596591854,
+              "relative_range_percent": 9.258064516129036,
+              "relative_standard_deviation_percent": 4.048983234464539
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 11232.509578522542,
+              "median": 11249.08741778323,
+              "max": 11311.986859996061,
+              "samples": [
+                11311.986859996061,
+                11232.509578522542,
+                11249.08741778323
+              ],
+              "standard_deviation": 34.23416561088155,
+              "relative_range_percent": 0.7065220361598078,
+              "relative_standard_deviation_percent": 0.3043283809561488
+            }
+          }
+        },
+        {
+          "operation": "consume_ack",
+          "messages": 10000.0,
+          "message_size_bytes": 1024.0,
+          "throughput_messages_per_second": 5043.0,
+          "latency_available": 0.0,
+          "resource_samples": {
+            "samples": 3.0,
+            "cpu_percent_avg": 32.42333333333334,
+            "cpu_percent_max": 66.9,
+            "memory_bytes_avg": 50303685.97333334,
+            "memory_bytes_max": 55218012.16,
+            "memory_percent_avg": 2.3433333333333333,
+            "memory_percent_max": 2.57,
+            "cpu_seconds": 1.6838340000000005,
+            "elapsed_seconds": 2.203076765
+          },
+          "metadata": {
+            "comparison_class": "consume-with-ack",
+            "semantic_boundaries": {
+              "acknowledgement_boundary": "explicit consumer acknowledgement with synchronous double acknowledgement",
+              "durability_boundary": "file-backed consumer on a one-replica stream; the double acknowledgement confirms the consumer acknowledgement",
+              "replication_topology": "single NATS server, file storage, one replica",
+              "delivery_boundary": "pull consumer with deliver=all and replay=instant; one explicit acknowledgement per message",
+              "batching_boundary": "nats bench js consume uses --batch=1 with explicit acknowledgement and double acknowledgement",
+              "client_boundary": "nats bench js native consumer from natsio/nats-box:0.19.7",
+              "latency_boundary": "per-message consumer latency is unavailable; output reports acknowledged consume throughput"
+            }
+          },
+          "repetitions": 3,
+          "repetition_summary": {
+            "throughput_messages_per_second": {
+              "count": 3,
+              "min": 5003.0,
+              "median": 5043.0,
+              "max": 5104.0,
+              "samples": [
+                5104.0,
+                5003.0,
+                5043.0
+              ],
+              "standard_deviation": 41.52910625894406,
+              "relative_range_percent": 2.002776125322229,
+              "relative_standard_deviation_percent": 0.8235000249641892
+            },
+            "cpu_seconds": {
+              "count": 3,
+              "min": 1.6736619999999998,
+              "median": 1.6838340000000005,
+              "max": 1.7078799999999994,
+              "samples": [
+                1.6736619999999998,
+                1.7078799999999994,
+                1.6838340000000005
+              ],
+              "standard_deviation": 0.01434709116472332,
+              "relative_range_percent": 2.032148062101111,
+              "relative_standard_deviation_percent": 0.8520490241154007
+            },
+            "cpu_percent_max": {
+              "count": 3,
+              "min": 64.92,
+              "median": 66.9,
+              "max": 97.26,
+              "samples": [
+                97.26,
+                66.9,
+                64.92
+              ],
+              "standard_deviation": 14.800621608567663,
+              "relative_range_percent": 48.34080717488789,
+              "relative_standard_deviation_percent": 22.123500162283502
+            },
+            "memory_bytes_max": {
+              "count": 3,
+              "min": 54735667.2,
+              "median": 55218012.16,
+              "max": 57682165.76,
+              "samples": [
+                55218012.16,
+                54735667.2,
+                57682165.76
+              ],
+              "standard_deviation": 1290416.0995117645,
+              "relative_range_percent": 5.336118496012145,
+              "relative_standard_deviation_percent": 2.3369477622132577
+            },
+            "cpu_efficiency_messages_per_cpu_second": {
+              "count": 3,
+              "min": 5855.212309998363,
+              "median": 5938.827699167493,
+              "max": 5974.922057141765,
+              "samples": [
+                5974.922057141765,
+                5855.212309998363,
+                5938.827699167493
+              ],
+              "standard_deviation": 50.13843008735073,
+              "relative_range_percent": 2.0157134237146432,
+              "relative_standard_deviation_percent": 0.8442479328770416
+            }
+          }
+        }
+      ],
+      "repetition_summary": {
+        "samples": {
+          "count": 3,
+          "min": 16.0,
+          "median": 17.0,
+          "max": 17.0,
+          "samples": [
+            16.0,
+            17.0,
+            17.0
+          ],
+          "standard_deviation": 0.4714045207910317,
+          "relative_range_percent": 5.88235294117647,
+          "relative_standard_deviation_percent": 2.77296776935901
+        },
+        "cpu_percent_avg": {
+          "count": 3,
+          "min": 19.884705882352943,
+          "median": 19.91470588235294,
+          "max": 20.069375,
+          "samples": [
+            20.069375,
+            19.884705882352943,
+            19.91470588235294
+          ],
+          "standard_deviation": 0.08091505763334159,
+          "relative_range_percent": 0.927300251070738,
+          "relative_standard_deviation_percent": 0.40630807259394686
+        },
+        "cpu_percent_max": {
+          "count": 3,
+          "min": 97.07,
+          "median": 97.26,
+          "max": 98.18,
+          "samples": [
+            97.26,
+            97.07,
+            98.18
+          ],
+          "standard_deviation": 0.48472214262973357,
+          "relative_range_percent": 1.1412708204811983,
+          "relative_standard_deviation_percent": 0.4983776913733637
+        },
+        "memory_bytes_avg": {
+          "count": 3,
+          "min": 20737753.088,
+          "median": 25758331.120941177,
+          "max": 28220757.654588237,
+          "samples": [
+            20737753.088,
+            25758331.120941177,
+            28220757.654588237
+          ],
+          "standard_deviation": 3113859.7977794018,
+          "relative_range_percent": 29.050812847516568,
+          "relative_standard_deviation_percent": 12.08874823123877
+        },
+        "memory_bytes_max": {
+          "count": 3,
+          "min": 54735667.2,
+          "median": 55301898.24,
+          "max": 57682165.76,
+          "samples": [
+            55301898.24,
+            54735667.2,
+            57682165.76
+          ],
+          "standard_deviation": 1276633.8038202242,
+          "relative_range_percent": 5.328024270003782,
+          "relative_standard_deviation_percent": 2.3084809824788834
+        },
+        "memory_percent_avg": {
+          "count": 3,
+          "min": 0.965625,
+          "median": 1.1994117647058824,
+          "max": 1.3135294117647058,
+          "samples": [
+            0.965625,
+            1.1994117647058824,
+            1.3135294117647058
+          ],
+          "standard_deviation": 0.1448050676090032,
+          "relative_range_percent": 29.006253065228048,
+          "relative_standard_deviation_percent": 12.073007108156224
+        },
+        "memory_percent_max": {
+          "count": 3,
+          "min": 2.55,
+          "median": 2.58,
+          "max": 2.69,
+          "samples": [
+            2.58,
+            2.55,
+            2.69
+          ],
+          "standard_deviation": 0.06018490028422598,
+          "relative_range_percent": 5.426356589147292,
+          "relative_standard_deviation_percent": 2.3327480730320147
+        }
+      },
+      "repetitions": 3
+    }
+  },
+  "source_result": "aggregate"
+}
