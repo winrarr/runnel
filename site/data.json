@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T10:59:11.962409+00:00",
+  "generated_at": "2026-12-22T10:14:03.518254+00:00",
   "runs": [
     {
       "timestamp": "2026-08-20T10:02:05.031593+00:00",
@@ -22341,6 +22341,152 @@
           "publish"
         ],
         "compression": "disabled where the native client exposes the setting"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "repository": "winrarr/runnel",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "event": "schedule",
+      "workflow": "Runnel benchmark history",
+      "run_id": "aggregate-2026-12-22T10:10:08.862686+00:00",
+      "status": "complete",
+      "started_at": "2026-12-22T10:06:55.034362+00:00",
+      "finished_at": "2026-12-22T10:10:08.862686+00:00",
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "repetitions": 3,
+      "repetition_runs": [
+        {
+          "run_id": "20261222100655034362",
+          "generated_at": "2026-12-22T10:07:59.609360+00:00",
+          "source_result": "runnel-1.json"
+        },
+        {
+          "run_id": "20261222100759755229",
+          "generated_at": "2026-12-22T10:09:04.242322+00:00",
+          "source_result": "runnel-2.json"
+        },
+        {
+          "run_id": "20261222100904385840",
+          "generated_at": "2026-12-22T10:10:08.862686+00:00",
+          "source_result": "runnel-3.json"
+        }
+      ],
+      "backends": [
+        "runnel"
+      ],
+      "resource_limits": {
+        "broker_cpu": "2",
+        "broker_memory": "2g",
+        "client_cpu": "2",
+        "client_memory": "2g",
+        "client_scope": "Runnel uses an unbounded host-side Python client; native competitor clients run in containers with the declared client limits"
+      },
+      "workload": {
+        "messages": 10000,
+        "payload_sizes_bytes": [
+          100,
+          1024
+        ],
+        "single_node": true,
+        "nodes": 1,
+        "replication_factor": 1,
+        "operations": [
+          "publish",
+          "consume"
+        ],
+        "compression": "disabled where the native client exposes the setting"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "repository": "winrarr/runnel",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "event": "schedule",
+      "workflow": "Runnel benchmark history",
+      "run_id": "aggregate-2026-12-22T10:13:39.857169+00:00",
+      "status": "complete",
+      "started_at": "2026-12-22T10:11:04.445799+00:00",
+      "finished_at": "2026-12-22T10:13:39.857169+00:00",
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "repetitions": 3,
+      "repetition_runs": [
+        {
+          "run_id": "20261222101104445799",
+          "generated_at": "2026-12-22T10:11:56.424992+00:00",
+          "source_result": "cluster-1.json"
+        },
+        {
+          "run_id": "20261222101156619218",
+          "generated_at": "2026-12-22T10:12:48.324102+00:00",
+          "source_result": "cluster-2.json"
+        },
+        {
+          "run_id": "20261222101248519461",
+          "generated_at": "2026-12-22T10:13:39.857169+00:00",
+          "source_result": "cluster-3.json"
+        }
+      ],
+      "backends": [
+        "runnel-cluster"
+      ],
+      "resource_limits": {
+        "processes": "host-scheduled; no cgroup limit"
+      },
+      "workload": {
+        "messages": 200,
+        "warmup": 100,
+        "concurrency": 2,
+        "scenarios": [
+          "durable_publish",
+          "consume_ack",
+          "slow_consumer",
+          "grouped_consume_ack",
+          "parallel_grouped_consume_ack",
+          "restart_recovery",
+          "cluster_retained_recovery"
+        ],
+        "nodes": 3,
+        "ack_timeout_ms": 30000,
+        "preload_readiness_timeout_seconds": 10.0,
+        "slow_consumer_delay_ms": 10,
+        "slow_consumer_timeout_seconds": 60.0,
+        "batch_size": 32,
+        "hot_ordering": {
+          "hot_key_messages": 64,
+          "cold_key_count": 4,
+          "cold_messages_per_key": 8,
+          "concurrency": 4,
+          "hot_key_processing_delay_ms": 5,
+          "timeout_seconds": 60.0,
+          "max_records": 4096
+        },
+        "peer_forwarding_concurrency": 8,
+        "peer_response_delay_ms": 0,
+        "peer_forwarding_timeout_seconds": 60.0,
+        "leader_failure_timeout_seconds": 60.0,
+        "payload_sizes_bytes": [
+          100,
+          1024
+        ],
+        "runtime": "process",
+        "protocol": "negotiated v2 Protobuf framing with opaque binary payloads",
+        "protocol_version": "runnel-protobuf-v2",
+        "application_transport_security": "plaintext on loopback",
+        "payload_encoding": "utf-8",
+        "compression": "none",
+        "durability": "committed by the current three-node Raft quorum and local durable state",
+        "parallel_grouped_timeout_seconds": 50.0,
+        "parallel_grouped_timeout_source": "workload-aware default",
+        "retained_recovery_messages": 2048
       }
     }
   ],
@@ -767907,6 +768053,4680 @@
       "delta": 3386900.480000004,
       "delta_percent": 2.6700834917748235,
       "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 2311.991441372054,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 2241.102110047703,
+        "median": 2311.991441372054,
+        "max": 2340.0889876356932,
+        "relative_range_percent": 4.281455191254797,
+        "standard_deviation": 41.650892128995245,
+        "relative_standard_deviation_percent": 1.8015158440326005
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2241.102110047703,
+          2311.991441372054,
+          2340.0889876356932
+        ]
+      },
+      "previous_value": 2083.5058445788186,
+      "delta": 228.48559679323535,
+      "delta_percent": 10.966400568913393,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 385.2555,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 379.289,
+        "median": 385.2555,
+        "max": 391.432,
+        "relative_range_percent": 3.15193423585128,
+        "standard_deviation": 4.95760609232589,
+        "relative_standard_deviation_percent": 1.2868359030113499
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          391.432,
+          385.2555,
+          379.289
+        ]
+      },
+      "previous_value": 307.4095,
+      "delta": 77.846,
+      "delta_percent": 25.323225209370566,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 648.9248100000001,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 623.36601,
+        "median": 648.9248100000001,
+        "max": 686.0758900000003,
+        "relative_range_percent": 9.663658875979843,
+        "standard_deviation": 25.7465942779512,
+        "relative_standard_deviation_percent": 3.967577426720855
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          686.0758900000003,
+          648.9248100000001,
+          623.36601
+        ]
+      },
+      "previous_value": 1251.9311200000002,
+      "delta": -603.0063100000001,
+      "delta_percent": -48.166093195286976,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 2103.6722700001587,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 1854.8449720000012,
+        "median": 2103.6722700001587,
+        "max": 3016.9005180000054,
+        "relative_range_percent": 55.23938127491296,
+        "standard_deviation": 499.5858228088428,
+        "relative_standard_deviation_percent": 23.748272482044225
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          3016.9005180000054,
+          1854.8449720000012,
+          2103.6722700001587
+        ]
+      },
+      "previous_value": 22545.023079000013,
+      "delta": -20441.350808999854,
+      "delta_percent": -90.66901700375874,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 32.15,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 31.66,
+        "median": 32.15,
+        "max": 32.58,
+        "relative_range_percent": 2.861586314152405,
+        "standard_deviation": 0.37585458180879755,
+        "relative_standard_deviation_percent": 1.1690655732777528
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          31.66,
+          32.58,
+          32.15
+        ]
+      },
+      "previous_value": 25.02,
+      "delta": 7.129999999999999,
+      "delta_percent": 28.49720223820943,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 2092957.696,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 1810890.752,
+        "median": 2092957.696,
+        "max": 2166358.016,
+        "relative_range_percent": 16.98396793587173,
+        "standard_deviation": 153226.899164912,
+        "relative_standard_deviation_percent": 7.321070055919181
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1810890.752,
+          2092957.696,
+          2166358.016
+        ]
+      },
+      "previous_value": 2174746.624,
+      "delta": -81788.92799999984,
+      "delta_percent": -3.7608486017357694,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 7396.373114479584,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 7255.367157855023,
+        "median": 7396.373114479584,
+        "max": 7470.006058174913,
+        "relative_range_percent": 2.901947981770959,
+        "standard_deviation": 89.05325980144866,
+        "relative_standard_deviation_percent": 1.2040125399719581
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7255.367157855023,
+          7396.373114479584,
+          7470.006058174913
+        ]
+      },
+      "previous_value": 10726.586810803388,
+      "delta": -3330.2136963238045,
+      "delta_percent": -31.046350111759192,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 745.1710924903856,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 741.209663190849,
+        "median": 745.1710924903856,
+        "max": 752.7367222099048,
+        "relative_range_percent": 1.546900991627566,
+        "standard_deviation": 4.781965713628803,
+        "relative_standard_deviation_percent": 0.6417272169868159
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          741.209663190849,
+          745.1710924903856,
+          752.7367222099048
+        ]
+      },
+      "previous_value": 752.7990036938854,
+      "delta": -7.627911203499821,
+      "delta_percent": -1.0132732862385134,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 1317.915,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 1306.553,
+        "median": 1317.915,
+        "max": 1325.255,
+        "relative_range_percent": 1.4190596510397102,
+        "standard_deviation": 7.693687513511022,
+        "relative_standard_deviation_percent": 0.5837772173099951
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1325.255,
+          1317.915,
+          1306.553
+        ]
+      },
+      "previous_value": 1101.3845,
+      "delta": 216.53050000000007,
+      "delta_percent": 19.65984631161961,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 2366.91265,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 2315.9296800000006,
+        "median": 2366.91265,
+        "max": 2410.104160000002,
+        "relative_range_percent": 3.9787898383153886,
+        "standard_deviation": 38.49040637955819,
+        "relative_standard_deviation_percent": 1.6261861788418
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2410.104160000002,
+          2366.91265,
+          2315.9296800000006
+        ]
+      },
+      "previous_value": 7324.785020000037,
+      "delta": -4957.872370000036,
+      "delta_percent": -67.68625094747165,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 4851.980448000006,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4680.357021000014,
+        "median": 4851.980448000006,
+        "max": 4921.6391420000045,
+        "relative_range_percent": 4.972858476778221,
+        "standard_deviation": 101.39252452132133,
+        "relative_standard_deviation_percent": 2.089714202436976
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4680.357021000014,
+          4921.6391420000045,
+          4851.980448000006
+        ]
+      },
+      "previous_value": 28229.805478000057,
+      "delta": -23377.82503000005,
+      "delta_percent": -82.81256152550809,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "cpu_percent_max",
+      "value": 54.77,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 54.45,
+        "median": 54.77,
+        "max": 55.32,
+        "relative_range_percent": 1.5884608362242056,
+        "standard_deviation": 0.35928942217784265,
+        "relative_standard_deviation_percent": 0.6559967540219876
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          54.77,
+          54.45,
+          55.32
+        ]
+      },
+      "previous_value": 51.47,
+      "delta": 3.3000000000000043,
+      "delta_percent": 6.411501845735389,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 2326790.144,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 2277507.072,
+        "median": 2326790.144,
+        "max": 2408579.072,
+        "relative_range_percent": 5.633168093735917,
+        "standard_deviation": 54055.64942532874,
+        "relative_standard_deviation_percent": 2.3231854219736947
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2326790.144,
+          2408579.072,
+          2277507.072
+        ]
+      },
+      "previous_value": 2350907.392,
+      "delta": -24117.248000000138,
+      "delta_percent": -1.0258697591436277,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 1458.3586115492672,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 1449.293005885869,
+        "median": 1458.3586115492672,
+        "max": 1461.962655625925,
+        "relative_range_percent": 0.8687609233915774,
+        "standard_deviation": 5.33014867716788,
+        "relative_standard_deviation_percent": 0.365489574029084
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1449.293005885869,
+          1458.3586115492672,
+          1461.962655625925
+        ]
+      },
+      "previous_value": 1755.418890343546,
+      "delta": -297.06027879427893,
+      "delta_percent": -16.922472489523138,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 2153.1688368252617,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 2131.0107416573455,
+        "median": 2153.1688368252617,
+        "max": 2167.7517186396813,
+        "relative_range_percent": 1.7063676732619086,
+        "standard_deviation": 15.105337589005055,
+        "relative_standard_deviation_percent": 0.7015398574724455
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2131.0107416573455,
+          2167.7517186396813,
+          2153.1688368252617
+        ]
+      },
+      "previous_value": 2254.4036103231383,
+      "delta": -101.23477349787663,
+      "delta_percent": -4.490534571285839,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 400.725,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 395.7095,
+        "median": 400.725,
+        "max": 401.09,
+        "relative_range_percent": 1.3426913718884481,
+        "standard_deviation": 2.4548873135486757,
+        "relative_standard_deviation_percent": 0.612611470097617
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          400.725,
+          395.7095,
+          401.09
+        ]
+      },
+      "previous_value": 323.8995,
+      "delta": 76.82550000000003,
+      "delta_percent": 23.718931335182685,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 711.0306,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 702.8541500000005,
+        "median": 711.0306,
+        "max": 775.3001300000004,
+        "relative_range_percent": 10.188869508569667,
+        "standard_deviation": 32.39658219144564,
+        "relative_standard_deviation_percent": 4.556285227590154
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          775.3001300000004,
+          702.8541500000005,
+          711.0306
+        ]
+      },
+      "previous_value": 1063.6561700000009,
+      "delta": -352.62557000000083,
+      "delta_percent": -33.15221402795986,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 2007.593912000012,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 1925.5776470000017,
+        "median": 2007.593912000012,
+        "max": 3041.2318190000065,
+        "relative_range_percent": 55.571705280206,
+        "standard_deviation": 507.6983161520779,
+        "relative_standard_deviation_percent": 25.28889498605308
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          3041.2318190000065,
+          2007.593912000012,
+          1925.5776470000017
+        ]
+      },
+      "previous_value": 14919.203417000153,
+      "delta": -12911.609505000142,
+      "delta_percent": -86.54355828601147,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 32.14,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 31.52,
+        "median": 32.14,
+        "max": 32.62,
+        "relative_range_percent": 3.422526446795264,
+        "standard_deviation": 0.4502838610871534,
+        "relative_standard_deviation_percent": 1.4010076573962458
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          31.52,
+          32.14,
+          32.62
+        ]
+      },
+      "previous_value": 25.92,
+      "delta": 6.219999999999999,
+      "delta_percent": 23.996913580246908,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 2548039.68,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 2346713.088,
+        "median": 2548039.68,
+        "max": 2608857.088,
+        "relative_range_percent": 10.288065843621398,
+        "standard_deviation": 112027.09518394446,
+        "relative_standard_deviation_percent": 4.39659931763482
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2346713.088,
+          2608857.088,
+          2548039.68
+        ]
+      },
+      "previous_value": 2608857.088,
+      "delta": -60817.40799999982,
+      "delta_percent": -2.3311897106109254,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 6932.567608132454,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 6931.625750435135,
+        "median": 6932.567608132454,
+        "max": 6971.162392530819,
+        "relative_range_percent": 0.570303015138342,
+        "standard_deviation": 18.41976760283014,
+        "relative_standard_deviation_percent": 0.26569906914751595
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          6931.625750435135,
+          6971.162392530819,
+          6932.567608132454
+        ]
+      },
+      "previous_value": 9770.768011678021,
+      "delta": -2838.2004035455675,
+      "delta_percent": -29.047874232131505,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 612.2092849329648,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 611.6501406217986,
+        "median": 612.2092849329648,
+        "max": 617.4230589290132,
+        "relative_range_percent": 0.9429648405033093,
+        "standard_deviation": 2.59962961943841,
+        "relative_standard_deviation_percent": 0.42463087107917064
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          611.6501406217986,
+          617.4230589290132,
+          612.2092849329648
+        ]
+      },
+      "previous_value": 496.6979788075874,
+      "delta": 115.51130612537742,
+      "delta_percent": 23.255843803247,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 1615.993,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 1595.4285,
+        "median": 1615.993,
+        "max": 1619.588,
+        "relative_range_percent": 1.4950250403312377,
+        "standard_deviation": 10.64322489505255,
+        "relative_standard_deviation_percent": 0.6586182548471775
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1615.993,
+          1595.4285,
+          1619.588
+        ]
+      },
+      "previous_value": 1393.662,
+      "delta": 222.3309999999999,
+      "delta_percent": 15.953007257139815,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 2772.6120400000004,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 2676.8876100000025,
+        "median": 2772.6120400000004,
+        "max": 2819.56127,
+        "relative_range_percent": 5.145821266793519,
+        "standard_deviation": 59.369997992076314,
+        "relative_standard_deviation_percent": 2.1413020334455557
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2819.56127,
+          2772.6120400000004,
+          2676.8876100000025
+        ]
+      },
+      "previous_value": 14599.067420000078,
+      "delta": -11826.455380000078,
+      "delta_percent": -81.00829347358417,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 5066.327479000017,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4958.418226000006,
+        "median": 5066.327479000017,
+        "max": 5354.418237000004,
+        "relative_range_percent": 7.816312953345844,
+        "standard_deviation": 167.15152820786642,
+        "relative_standard_deviation_percent": 3.2992641889161596
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          5354.418237000004,
+          5066.327479000017,
+          4958.418226000006
+        ]
+      },
+      "previous_value": 145647.03745100225,
+      "delta": -140580.70997200222,
+      "delta_percent": -96.52150323984145,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "cpu_percent_max",
+      "value": 63.71,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 63.25,
+        "median": 63.71,
+        "max": 63.91,
+        "relative_range_percent": 1.0359441218019096,
+        "standard_deviation": 0.27632509034750163,
+        "relative_standard_deviation_percent": 0.4337232621998142
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          63.25,
+          63.91,
+          63.71
+        ]
+      },
+      "previous_value": 57.16,
+      "delta": 6.550000000000004,
+      "delta_percent": 11.459062281315614,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 3264217.088,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 3158310.912,
+        "median": 3264217.088,
+        "max": 3530555.392,
+        "relative_range_percent": 11.403790555734018,
+        "standard_deviation": 156602.17225079527,
+        "relative_standard_deviation_percent": 4.7975415858982
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          3158310.912,
+          3264217.088,
+          3530555.392
+        ]
+      },
+      "previous_value": 3326083.072,
+      "delta": -61865.98400000017,
+      "delta_percent": -1.8600252206809633,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 1034.5843976189246,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 1029.852965832362,
+        "median": 1034.5843976189246,
+        "max": 1036.6688429801243,
+        "relative_range_percent": 0.6588033961703655,
+        "standard_deviation": 2.851657227884401,
+        "relative_standard_deviation_percent": 0.2756331174573513
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1034.5843976189246,
+          1036.6688429801243,
+          1029.852965832362
+        ]
+      },
+      "previous_value": 1220.3368154017244,
+      "delta": -185.75241778279974,
+      "delta_percent": -15.221405716720234,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "cpu_percent_max",
+      "value": 63.71,
+      "unit": "%",
+      "repetitions": 3,
+      "range": {
+        "min": 63.25,
+        "median": 63.71,
+        "max": 63.91,
+        "relative_range_percent": 1.0359441218019096,
+        "standard_deviation": 0.27632509034750163,
+        "relative_standard_deviation_percent": 0.4337232621998142
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          63.25,
+          63.91,
+          63.71
+        ]
+      },
+      "previous_value": 57.16,
+      "delta": 6.550000000000004,
+      "delta_percent": 11.459062281315614,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:10:08.862686+00:00",
+      "timestamp_ms": 1797934208862.686,
+      "run_file": "2026-12-22T101008.862686+0000-04ff0e7b42f8-runnel.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "backend-specific clients; single-node first pass; not an apples-to-apples claim",
+      "benchmark_suite": "runnel",
+      "benchmark_series": "runnel",
+      "backend": "runnel",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 3264217.088,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 3158310.912,
+        "median": 3264217.088,
+        "max": 3530555.392,
+        "relative_range_percent": 11.403790555734018,
+        "standard_deviation": 156602.17225079527,
+        "relative_standard_deviation_percent": 4.7975415858982
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          3158310.912,
+          3264217.088,
+          3530555.392
+        ]
+      },
+      "previous_value": 3342860.288,
+      "delta": -78643.20000000019,
+      "delta_percent": -2.352572145545802,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 410.304753835396,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 400.80031486231456,
+        "median": 410.304753835396,
+        "max": 432.41008360943005,
+        "relative_range_percent": 7.703973315355865,
+        "standard_deviation": 13.242009938315187,
+        "relative_standard_deviation_percent": 3.227359618559903
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          400.80031486231456,
+          410.304753835396,
+          432.41008360943005
+        ]
+      },
+      "previous_value": 411.42593849064554,
+      "delta": -1.1211846552495217,
+      "delta_percent": -0.2725119032024797,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 2271.0575,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 2194.3905,
+        "median": 2271.0575,
+        "max": 2290.5845,
+        "relative_range_percent": 4.235647930534562,
+        "standard_deviation": 41.51628630094725,
+        "relative_standard_deviation_percent": 1.8280596726831995
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2271.0575,
+          2290.5845,
+          2194.3905
+        ]
+      },
+      "previous_value": 2025.104,
+      "delta": 245.95349999999985,
+      "delta_percent": 12.14522809692736,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 5856.730779999999,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 5124.220189999995,
+        "median": 5856.730779999999,
+        "max": 5955.101529999996,
+        "relative_range_percent": 14.186777081121047,
+        "standard_deviation": 370.67691383886006,
+        "relative_standard_deviation_percent": 6.32907551606564
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          5955.101529999996,
+          5124.220189999995,
+          5856.730779999999
+        ]
+      },
+      "previous_value": 13360.510569999971,
+      "delta": -7503.779789999972,
+      "delta_percent": -56.16387001593449,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 6620.515375000013,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 5804.150939000003,
+        "median": 6620.515375000013,
+        "max": 6640.896553000007,
+        "relative_range_percent": 12.638677906551987,
+        "standard_deviation": 389.73060600746675,
+        "relative_standard_deviation_percent": 5.886710987473026
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          6640.896553000007,
+          5804.150939000003,
+          6620.515375000013
+        ]
+      },
+      "previous_value": 21314.96438800014,
+      "delta": -14694.449013000125,
+      "delta_percent": -68.93958979013252,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 47599616.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 46944256.0,
+        "median": 47599616.0,
+        "max": 47673344.0,
+        "relative_range_percent": 1.5317098356423717,
+        "standard_deviation": 327702.754765487,
+        "relative_standard_deviation_percent": 0.6884567194102721
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          47599616.0,
+          46944256.0,
+          47673344.0
+        ]
+      },
+      "previous_value": 47587328.0,
+      "delta": 12288.0,
+      "delta_percent": 0.025822000344293335,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 100,
+      "metric": "storage_bytes_max",
+      "value": 1553605.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 1553605.0,
+        "median": 1553605.0,
+        "max": 1554665.0,
+        "relative_range_percent": 0.06822841069641254,
+        "standard_deviation": 499.6887920384936,
+        "relative_standard_deviation_percent": 0.03216318124867606
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          1554665.0,
+          1553605.0,
+          1553605.0
+        ]
+      },
+      "previous_value": 1553605.0,
+      "delta": 0.0,
+      "delta_percent": 0.0,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 465.1162790697674,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 434.78260869565213,
+        "median": 465.1162790697674,
+        "max": 487.8048780487805,
+        "relative_range_percent": 11.399787910922598,
+        "standard_deviation": 21.721124201906022,
+        "relative_standard_deviation_percent": 4.670041703409795
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          465.1162790697674,
+          487.8048780487805,
+          434.78260869565213
+        ]
+      },
+      "previous_value": 645.1612903225806,
+      "delta": -180.0450112528132,
+      "delta_percent": -27.906976744186046,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 213.15617679061182,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 207.23846231464927,
+        "median": 213.15617679061182,
+        "max": 215.5493210644729,
+        "relative_range_percent": 3.898952812419592,
+        "standard_deviation": 3.4931179528713785,
+        "relative_standard_deviation_percent": 1.6387599015264511
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          207.23846231464927,
+          213.15617679061182,
+          215.5493210644729
+        ]
+      },
+      "previous_value": 190.78119564420166,
+      "delta": 22.374981146410164,
+      "delta_percent": 11.728085187252153,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 4409.536,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4310.493,
+        "median": 4409.536,
+        "max": 4567.818,
+        "relative_range_percent": 5.835648013759267,
+        "standard_deviation": 105.97634064995613,
+        "relative_standard_deviation_percent": 2.40334449361466
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4567.818,
+          4409.536,
+          4310.493
+        ]
+      },
+      "previous_value": 3961.2145,
+      "delta": 448.3215,
+      "delta_percent": 11.317778928659381,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 9105.374489999998,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 8759.434409999998,
+        "median": 9105.374489999998,
+        "max": 10370.191469999996,
+        "relative_range_percent": 17.690179154838894,
+        "standard_deviation": 692.3370115603269,
+        "relative_standard_deviation_percent": 7.603608311999555
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          10370.191469999996,
+          8759.434409999998,
+          9105.374489999998
+        ]
+      },
+      "previous_value": 31246.67110999998,
+      "delta": -22141.296619999983,
+      "delta_percent": -70.85969747642662,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 9905.264340000014,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 9427.566555000009,
+        "median": 9905.264340000014,
+        "max": 11091.947109000008,
+        "relative_range_percent": 16.802989772608097,
+        "standard_deviation": 699.7280262572459,
+        "relative_standard_deviation_percent": 7.064203460290944
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          11091.947109000008,
+          9427.566555000009,
+          9905.264340000014
+        ]
+      },
+      "previous_value": 52774.05819200039,
+      "delta": -42868.79385200037,
+      "delta_percent": -81.23080793983458,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 52301824.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 51367936.0,
+        "median": 52301824.0,
+        "max": 52342784.0,
+        "relative_range_percent": 1.8638891064296343,
+        "standard_deviation": 450204.04525158246,
+        "relative_standard_deviation_percent": 0.8607807736334062
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          52342784.0,
+          51367936.0,
+          52301824.0
+        ]
+      },
+      "previous_value": 51929088.0,
+      "delta": 372736.0,
+      "delta_percent": 0.7177788294683703,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "storage_bytes_max",
+      "value": 3108039.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 3108039.0,
+        "median": 3108039.0,
+        "max": 3109093.0,
+        "relative_range_percent": 0.03391205837507187,
+        "standard_deviation": 496.8603649137474,
+        "relative_standard_deviation_percent": 0.015986297627338247
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          3109093.0,
+          3108039.0,
+          3108039.0
+        ]
+      },
+      "previous_value": 3107995.0,
+      "delta": 44.0,
+      "delta_percent": 0.0014157036932170098,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 229.88505747126433,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 224.71910112359546,
+        "median": 229.88505747126433,
+        "max": 232.55813953488376,
+        "relative_range_percent": 3.409981708910411,
+        "standard_deviation": 3.253766977904526,
+        "relative_standard_deviation_percent": 1.415388635388469
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          224.71910112359546,
+          229.88505747126433,
+          232.55813953488376
+        ]
+      },
+      "previous_value": 317.4603174603174,
+      "delta": -87.57525998905308,
+      "delta_percent": -27.586206896551722,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 67.70101175100001,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 66.63672314415047,
+        "median": 67.70101175100001,
+        "max": 68.36492725356113,
+        "relative_range_percent": 2.552700564899817,
+        "standard_deviation": 0.7118195368205388,
+        "relative_standard_deviation_percent": 1.0514163945415846
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          66.63672314415047,
+          67.70101175100001,
+          68.36492725356113
+        ]
+      },
+      "previous_value": 56.70521369146568,
+      "delta": 10.99579805953433,
+      "delta_percent": 19.39115884363422,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 4550.016,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4431.0845,
+        "median": 4550.016,
+        "max": 4710.993,
+        "relative_range_percent": 6.151813532084294,
+        "standard_deviation": 114.70109201916492,
+        "relative_standard_deviation_percent": 2.5208942566172277
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4710.993,
+          4550.016,
+          4431.0845
+        ]
+      },
+      "previous_value": 4162.691,
+      "delta": 387.3249999999998,
+      "delta_percent": 9.304678151705227,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 7021.589599999995,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 6677.853569999991,
+        "median": 7021.589599999995,
+        "max": 7842.557549999994,
+        "relative_range_percent": 16.587468740696607,
+        "standard_deviation": 488.61234285078666,
+        "relative_standard_deviation_percent": 6.958714061710286
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7021.589599999995,
+          6677.853569999991,
+          7842.557549999994
+        ]
+      },
+      "previous_value": 97378.74517999953,
+      "delta": -90357.15557999954,
+      "delta_percent": -92.7894022591676,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 7950.0937430000085,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 7674.776766000001,
+        "median": 7950.0937430000085,
+        "max": 8498.045973000002,
+        "relative_range_percent": 10.355465402214696,
+        "standard_deviation": 342.1863156204038,
+        "relative_standard_deviation_percent": 4.304179632116866
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7950.0937430000085,
+          7674.776766000001,
+          8498.045973000002
+        ]
+      },
+      "previous_value": 135272.6650100005,
+      "delta": -127322.57126700049,
+      "delta_percent": -94.1229118666271,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 55287808.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 54968320.0,
+        "median": 55287808.0,
+        "max": 55324672.0,
+        "relative_range_percent": 0.6445399318417543,
+        "standard_deviation": 160006.3486740448,
+        "relative_standard_deviation_percent": 0.28940620809934225
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          55324672.0,
+          54968320.0,
+          55287808.0
+        ]
+      },
+      "previous_value": 54226944.0,
+      "delta": 1060864.0,
+      "delta_percent": 1.9563411133771433,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 100,
+      "metric": "storage_bytes_max",
+      "value": 4666532.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 4666532.0,
+        "median": 4666532.0,
+        "max": 4667592.0,
+        "relative_range_percent": 0.02271494120258899,
+        "standard_deviation": 499.6887920384936,
+        "relative_standard_deviation_percent": 0.010707925972402924
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4667592.0,
+          4666532.0,
+          4666532.0
+        ]
+      },
+      "previous_value": 4602785.0,
+      "delta": 63747.0,
+      "delta_percent": 1.384965841333019,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 206.18556701030934,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 196.078431372549,
+        "median": 206.18556701030934,
+        "max": 212.76595744680853,
+        "relative_range_percent": 8.093450146015867,
+        "standard_deviation": 6.863180794613355,
+        "relative_standard_deviation_percent": 3.3286426853874764
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          196.078431372549,
+          206.18556701030934,
+          212.76595744680853
+        ]
+      },
+      "previous_value": 307.6923076923076,
+      "delta": -101.50674068199828,
+      "delta_percent": -32.98969072164945,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 213.6627169172675,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 212.8270874994568,
+        "median": 213.6627169172675,
+        "max": 220.11949867154635,
+        "relative_range_percent": 3.413048040062715,
+        "standard_deviation": 3.2586222011613617,
+        "relative_standard_deviation_percent": 1.5251243867797186
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          213.6627169172675,
+          212.8270874994568,
+          220.11949867154635
+        ]
+      },
+      "previous_value": 177.40007818855224,
+      "delta": 36.262638728715245,
+      "delta_percent": 20.441162765538905,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 4436.5065,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4305.084,
+        "median": 4436.5065,
+        "max": 4449.035,
+        "relative_range_percent": 3.2446926427359,
+        "standard_deviation": 65.10737048180928,
+        "relative_standard_deviation_percent": 1.4675369117978139
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4436.5065,
+          4449.035,
+          4305.084
+        ]
+      },
+      "previous_value": 4085.079,
+      "delta": 351.42750000000024,
+      "delta_percent": 8.602710008790533,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 8912.34196,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 8876.129259999996,
+        "median": 8912.34196,
+        "max": 9166.878869999997,
+        "relative_range_percent": 3.2623255627413195,
+        "standard_deviation": 129.37273193236382,
+        "relative_standard_deviation_percent": 1.451613195644973
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          8912.34196,
+          9166.878869999997,
+          8876.129259999996
+        ]
+      },
+      "previous_value": 29995.704939999938,
+      "delta": -21083.36297999994,
+      "delta_percent": -70.28793963059961,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 9383.556253000002,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 9329.512399000007,
+        "median": 9383.556253000002,
+        "max": 9634.580655000005,
+        "relative_range_percent": 3.25109423095818,
+        "standard_deviation": 132.91627664457408,
+        "relative_standard_deviation_percent": 1.4164808422401647
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          9329.512399000007,
+          9634.580655000005,
+          9383.556253000002
+        ]
+      },
+      "previous_value": 38603.73456400004,
+      "delta": -29220.17831100004,
+      "delta_percent": -75.69262052239203,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 57434112.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 56684544.0,
+        "median": 57434112.0,
+        "max": 57544704.0,
+        "relative_range_percent": 1.4976465554129226,
+        "standard_deviation": 382093.35722045734,
+        "relative_standard_deviation_percent": 0.6652725077745737
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          57434112.0,
+          56684544.0,
+          57544704.0
+        ]
+      },
+      "previous_value": 57077760.0,
+      "delta": 356352.0,
+      "delta_percent": 0.6243272335844995,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "storage_bytes_max",
+      "value": 6222163.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 6222152.0,
+        "median": 6222163.0,
+        "max": 6223223.0,
+        "relative_range_percent": 0.01721266382767536,
+        "standard_deviation": 502.3015915651561,
+        "relative_standard_deviation_percent": 0.008072780985730462
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          6223223.0,
+          6222152.0,
+          6222163.0
+        ]
+      },
+      "previous_value": 6158416.0,
+      "delta": 63747.0,
+      "delta_percent": 1.0351200698361396,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 227.27272727272708,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 224.71910112359535,
+        "median": 227.27272727272708,
+        "max": 227.27272727272742,
+        "relative_range_percent": 1.1235955056181124,
+        "standard_deviation": 1.2037909111109715,
+        "relative_standard_deviation_percent": 0.5296680008888279
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          227.27272727272742,
+          224.71910112359535,
+          227.27272727272708
+        ]
+      },
+      "previous_value": 312.50000000000017,
+      "delta": -85.22727272727309,
+      "delta_percent": -27.272727272727376,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 259.8296873821571,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 251.05526246764472,
+        "median": 259.8296873821571,
+        "max": 266.91341780077136,
+        "relative_range_percent": 6.103288462877794,
+        "standard_deviation": 6.486317734650625,
+        "relative_standard_deviation_percent": 2.4963728356069486
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          251.05526246764472,
+          259.8296873821571,
+          266.91341780077136
+        ]
+      },
+      "previous_value": 243.82915676602948,
+      "delta": 16.000530616127605,
+      "delta_percent": 6.562189209997225,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 7367.72,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 7158.7195,
+        "median": 7367.72,
+        "max": 7506.1735,
+        "relative_range_percent": 4.715895826660075,
+        "standard_deviation": 142.81879069432307,
+        "relative_standard_deviation_percent": 1.9384394452330307
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7506.1735,
+          7367.72,
+          7158.7195
+        ]
+      },
+      "previous_value": 6536.136,
+      "delta": 831.5839999999998,
+      "delta_percent": 12.722868679599076,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 12909.448629999999,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 12523.486999999997,
+        "median": 12909.448629999999,
+        "max": 13522.065849999997,
+        "relative_range_percent": 7.735255614863545,
+        "standard_deviation": 411.15365575145944,
+        "relative_standard_deviation_percent": 3.184904851753219
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          13522.065849999997,
+          12909.448629999999,
+          12523.486999999997
+        ]
+      },
+      "previous_value": 26097.88161999998,
+      "delta": -13188.43298999998,
+      "delta_percent": -50.53449617877449,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 13002.367105000001,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 12701.084378000001,
+        "median": 13002.367105000001,
+        "max": 13958.298154000006,
+        "relative_range_percent": 9.669114599268223,
+        "standard_deviation": 535.9479587707699,
+        "relative_standard_deviation_percent": 4.12192606502145
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          13958.298154000006,
+          13002.367105000001,
+          12701.084378000001
+        ]
+      },
+      "previous_value": 29311.71846700002,
+      "delta": -16309.35136200002,
+      "delta_percent": -55.641061715168824,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 59592704.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 59543552.0,
+        "median": 59592704.0,
+        "max": 60325888.0,
+        "relative_range_percent": 1.3128050037803285,
+        "standard_deviation": 357774.6518963516,
+        "relative_standard_deviation_percent": 0.6003665346287217
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          59543552.0,
+          59592704.0,
+          60325888.0
+        ]
+      },
+      "previous_value": 59482112.0,
+      "delta": 110592.0,
+      "delta_percent": 0.1859248037460405,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "storage_bytes_max",
+      "value": 7799825.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 7798667.0,
+        "median": 7799825.0,
+        "max": 7800533.0,
+        "relative_range_percent": 0.023923613670819535,
+        "standard_deviation": 769.1397792339179,
+        "relative_standard_deviation_percent": 0.009860987640542166
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7800533.0,
+          7799825.0,
+          7798667.0
+        ]
+      },
+      "previous_value": 7738121.0,
+      "delta": 61704.0,
+      "delta_percent": 0.7974028837233225,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 100,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 238.09523809523813,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 232.55813953488388,
+        "median": 238.09523809523813,
+        "max": 240.96385542168673,
+        "relative_range_percent": 3.5304006724571977,
+        "standard_deviation": 3.4887833823766656,
+        "relative_standard_deviation_percent": 1.4652890205981994
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          232.55813953488388,
+          238.09523809523813,
+          240.96385542168673
+        ]
+      },
+      "previous_value": 338.9830508474577,
+      "delta": -100.88781275221959,
+      "delta_percent": -29.761904761904773,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_restart_recovery",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 17.032027211320464,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 16.74663575996886,
+        "median": 17.032027211320464,
+        "max": 17.115613780287276,
+        "relative_range_percent": 2.1663775881779457,
+        "standard_deviation": 0.15796616181051618,
+        "relative_standard_deviation_percent": 0.9274654147189407
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          16.74663575996886,
+          17.115613780287276,
+          17.032027211320464
+        ]
+      },
+      "previous_value": 17.036696038101002,
+      "delta": -0.004668826780537927,
+      "delta_percent": -0.027404531783020165,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_restart_recovery",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 58712.917,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 58426.184,
+        "median": 58712.917,
+        "max": 59713.486,
+        "relative_range_percent": 2.1925362693187194,
+        "standard_deviation": 551.8152444688532,
+        "relative_standard_deviation_percent": 0.9398532259414962
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          59713.486,
+          58426.184,
+          58712.917
+        ]
+      },
+      "previous_value": 58696.827,
+      "delta": 16.090000000003783,
+      "delta_percent": 0.02741204392531096,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_restart_recovery",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 58712.917,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 58426.184,
+        "median": 58712.917,
+        "max": 59713.486,
+        "relative_range_percent": 2.1925362693187194,
+        "standard_deviation": 551.8152444688532,
+        "relative_standard_deviation_percent": 0.9398532259414962
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          59713.486,
+          58426.184,
+          58712.917
+        ]
+      },
+      "previous_value": 58696.827,
+      "delta": 16.090000000003783,
+      "delta_percent": 0.02741204392531096,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_restart_recovery",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 58712.917,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 58426.184,
+        "median": 58712.917,
+        "max": 59713.486,
+        "relative_range_percent": 2.1925362693187194,
+        "standard_deviation": 551.8152444688532,
+        "relative_standard_deviation_percent": 0.9398532259414962
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          59713.486,
+          58426.184,
+          58712.917
+        ]
+      },
+      "previous_value": 58696.827,
+      "delta": 16.090000000003783,
+      "delta_percent": 0.02741204392531096,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_restart_recovery",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 55001088.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 54677504.0,
+        "median": 55001088.0,
+        "max": 59068416.0,
+        "relative_range_percent": 7.983318439082514,
+        "standard_deviation": 1997998.2164485422,
+        "relative_standard_deviation_percent": 3.6326521694417067
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          55001088.0,
+          54677504.0,
+          59068416.0
+        ]
+      },
+      "previous_value": 54759424.0,
+      "delta": 241664.0,
+      "delta_percent": 0.4413194704166355,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_restart_recovery",
+      "message_size_bytes": 100,
+      "metric": "storage_bytes_max",
+      "value": 7817152.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 7816287.0,
+        "median": 7817152.0,
+        "max": 7817860.0,
+        "relative_range_percent": 0.02012241798547604,
+        "standard_deviation": 643.2398895867354,
+        "relative_standard_deviation_percent": 0.008228570834835186
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7817860.0,
+          7817152.0,
+          7816287.0
+        ]
+      },
+      "previous_value": 7755448.0,
+      "delta": 61704.0,
+      "delta_percent": 0.7956213490181354,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_retained_recovery",
+      "message_size_bytes": 100,
+      "metric": "throughput_messages_per_second",
+      "value": 9.76413501588127,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 9.165631568979503,
+        "median": 9.76413501588127,
+        "max": 9.803530965197622,
+        "relative_range_percent": 6.5330865988700655,
+        "standard_deviation": 0.29186641854551515,
+        "relative_standard_deviation_percent": 2.989168196371694
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          9.165631568979503,
+          9.76413501588127,
+          9.803530965197622
+        ]
+      },
+      "previous_value": 9.339049765694915,
+      "delta": 0.42508525018635446,
+      "delta_percent": 4.551697023264808,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_retained_recovery",
+      "message_size_bytes": 100,
+      "metric": "latency_p50",
+      "value": 102415.626,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 102004.064,
+        "median": 102415.626,
+        "max": 109103.229,
+        "relative_range_percent": 6.931720556001881,
+        "standard_deviation": 3253.9132144180244,
+        "relative_standard_deviation_percent": 3.17716479555378
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          109103.229,
+          102415.626,
+          102004.064
+        ]
+      },
+      "previous_value": 107077.275,
+      "delta": -4661.64899999999,
+      "delta_percent": -4.353537200120185,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_retained_recovery",
+      "message_size_bytes": 100,
+      "metric": "latency_p99",
+      "value": 102415.626,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 102004.064,
+        "median": 102415.626,
+        "max": 109103.229,
+        "relative_range_percent": 6.931720556001881,
+        "standard_deviation": 3253.9132144180244,
+        "relative_standard_deviation_percent": 3.17716479555378
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          109103.229,
+          102415.626,
+          102004.064
+        ]
+      },
+      "previous_value": 107077.275,
+      "delta": -4661.64899999999,
+      "delta_percent": -4.353537200120185,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_retained_recovery",
+      "message_size_bytes": 100,
+      "metric": "latency_p999",
+      "value": 102415.626,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 102004.064,
+        "median": 102415.626,
+        "max": 109103.229,
+        "relative_range_percent": 6.931720556001881,
+        "standard_deviation": 3253.9132144180244,
+        "relative_standard_deviation_percent": 3.17716479555378
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          109103.229,
+          102415.626,
+          102004.064
+        ]
+      },
+      "previous_value": 107077.275,
+      "delta": -4661.64899999999,
+      "delta_percent": -4.353537200120185,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_retained_recovery",
+      "message_size_bytes": 100,
+      "metric": "memory_bytes_max",
+      "value": 101306368.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 99516416.0,
+        "median": 101306368.0,
+        "max": 121462784.0,
+        "relative_range_percent": 21.66336473537379,
+        "standard_deviation": 9950589.611334508,
+        "relative_standard_deviation_percent": 9.82227455961555
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          121462784.0,
+          101306368.0,
+          99516416.0
+        ]
+      },
+      "previous_value": 104103936.0,
+      "delta": -2797568.0,
+      "delta_percent": -2.6872836008813348,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_retained_recovery",
+      "message_size_bytes": 100,
+      "metric": "storage_bytes_max",
+      "value": 21520261.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 18725791.0,
+        "median": 21520261.0,
+        "max": 21545693.0,
+        "relative_range_percent": 13.103474906740212,
+        "standard_deviation": 1323360.9005158881,
+        "relative_standard_deviation_percent": 6.149371982597646
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          21520261.0,
+          18725791.0,
+          21545693.0
+        ]
+      },
+      "previous_value": 18726971.0,
+      "delta": 2793290.0,
+      "delta_percent": 14.915866532820496,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 376.79144077548807,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 361.73304994756234,
+        "median": 376.79144077548807,
+        "max": 378.0650270485489,
+        "relative_range_percent": 4.3344872875490905,
+        "standard_deviation": 7.417027199841047,
+        "relative_standard_deviation_percent": 1.9684701925754458
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          376.79144077548807,
+          361.73304994756234,
+          378.0650270485489
+        ]
+      },
+      "previous_value": 236.93723949298436,
+      "delta": 139.8542012825037,
+      "delta_percent": 59.025842278644745,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 2284.77,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 2259.256,
+        "median": 2284.77,
+        "max": 2370.2915,
+        "relative_range_percent": 4.85981083435094,
+        "standard_deviation": 47.48540526484599,
+        "relative_standard_deviation_percent": 2.0783450966550676
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          2284.77,
+          2370.2915,
+          2259.256
+        ]
+      },
+      "previous_value": 2111.9615,
+      "delta": 172.8085000000001,
+      "delta_percent": 8.182369801722244,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 8298.205389999981,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 8160.9481799999985,
+        "median": 8298.205389999981,
+        "max": 8529.198499999982,
+        "relative_range_percent": 4.437710356551979,
+        "standard_deviation": 151.95235245319589,
+        "relative_standard_deviation_percent": 1.8311471614851922
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          8529.198499999982,
+          8160.9481799999985,
+          8298.205389999981
+        ]
+      },
+      "previous_value": 44129.430219999995,
+      "delta": -35831.224830000014,
+      "delta_percent": -81.19575678038296,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 11496.974104000023,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 8809.65371700001,
+        "median": 11496.974104000023,
+        "max": 11582.420699000022,
+        "relative_range_percent": 24.117363028897422,
+        "standard_deviation": 1287.427612612429,
+        "relative_standard_deviation_percent": 11.19796914358977
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          11582.420699000022,
+          8809.65371700001,
+          11496.974104000023
+        ]
+      },
+      "previous_value": 103926.02676600106,
+      "delta": -92429.05266200104,
+      "delta_percent": -88.9373485528447,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 126361600.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 125190144.0,
+        "median": 126361600.0,
+        "max": 131182592.0,
+        "relative_range_percent": 4.742301458670989,
+        "standard_deviation": 2593232.775614767,
+        "relative_standard_deviation_percent": 2.0522316713422173
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          131182592.0,
+          126361600.0,
+          125190144.0
+        ]
+      },
+      "previous_value": 126996480.0,
+      "delta": -634880.0,
+      "delta_percent": -0.4999193678438961,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 1024,
+      "metric": "storage_bytes_max",
+      "value": 30630931.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 30630792.0,
+        "median": 30630931.0,
+        "max": 30644337.0,
+        "relative_range_percent": 0.04422000754727305,
+        "standard_deviation": 6352.665075033907,
+        "relative_standard_deviation_percent": 0.020739379665064398
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          30644337.0,
+          30630792.0,
+          30630931.0
+        ]
+      },
+      "previous_value": 30728315.0,
+      "delta": -97384.0,
+      "delta_percent": -0.3169194275703045,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_durable_publish",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 312.4999999999997,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 307.6923076923075,
+        "median": 312.4999999999997,
+        "max": 317.4603174603175,
+        "relative_range_percent": 3.1257631257632084,
+        "standard_deviation": 3.9879355486338164,
+        "relative_standard_deviation_percent": 1.2761393755628225
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          317.4603174603175,
+          312.4999999999997,
+          307.6923076923075
+        ]
+      },
+      "previous_value": 434.7826086956522,
+      "delta": -122.28260869565247,
+      "delta_percent": -28.125000000000068,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 197.3289229424498,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 192.61413454313217,
+        "median": 197.3289229424498,
+        "max": 200.8842280890952,
+        "relative_range_percent": 4.191019452518352,
+        "standard_deviation": 3.3872944233657525,
+        "relative_standard_deviation_percent": 1.7165727014856529
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          197.3289229424498,
+          192.61413454313217,
+          200.8842280890952
+        ]
+      },
+      "previous_value": 126.89422931120389,
+      "delta": 70.4346936312459,
+      "delta_percent": 55.506616820617715,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 4425.276,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4253.6475,
+        "median": 4425.276,
+        "max": 4448.647,
+        "relative_range_percent": 4.406493515884657,
+        "standard_deviation": 86.94017780667086,
+        "relative_standard_deviation_percent": 1.9646272414798729
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4425.276,
+          4448.647,
+          4253.6475
+        ]
+      },
+      "previous_value": 4036.083,
+      "delta": 389.19299999999976,
+      "delta_percent": 9.642839356871495,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 13692.953149999981,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 12057.383349999976,
+        "median": 13692.953149999981,
+        "max": 15057.081309999989,
+        "relative_range_percent": 21.906873755717307,
+        "standard_deviation": 1226.2917026006721,
+        "relative_standard_deviation_percent": 8.955640826103854
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          12057.383349999976,
+          15057.081309999989,
+          13692.953149999981
+        ]
+      },
+      "previous_value": 56404.58085999891,
+      "delta": -42711.62770999893,
+      "delta_percent": -75.72368601765328,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 15672.166406000002,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 15398.551513000019,
+        "median": 15672.166406000002,
+        "max": 16879.084573000015,
+        "relative_range_percent": 9.446894715418425,
+        "standard_deviation": 643.2119672445135,
+        "relative_standard_deviation_percent": 4.104167545070625
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          15398.551513000019,
+          16879.084573000015,
+          15672.166406000002
+        ]
+      },
+      "previous_value": 186659.48715400024,
+      "delta": -170987.32074800023,
+      "delta_percent": -91.60387363913094,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 140242944.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 129261568.0,
+        "median": 140242944.0,
+        "max": 140304384.0,
+        "relative_range_percent": 7.874061742457432,
+        "standard_deviation": 5191212.435311899,
+        "relative_standard_deviation_percent": 3.701585468222842
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          140242944.0,
+          140304384.0,
+          129261568.0
+        ]
+      },
+      "previous_value": 137834496.0,
+      "delta": 2408448.0,
+      "delta_percent": 1.7473477756976017,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "storage_bytes_max",
+      "value": 39394533.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 39394350.0,
+        "median": 39394533.0,
+        "max": 39407939.0,
+        "relative_range_percent": 0.034494634065087154,
+        "standard_deviation": 6363.221109539483,
+        "relative_standard_deviation_percent": 0.016152548653234403
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          39407939.0,
+          39394350.0,
+          39394533.0
+        ]
+      },
+      "previous_value": 39951174.0,
+      "delta": -556641.0,
+      "delta_percent": -1.3933032355945285,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 161.29032258064512,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 160.0,
+        "median": 161.29032258064512,
+        "max": 162.6016260162601,
+        "relative_range_percent": 1.6130081300812615,
+        "standard_deviation": 1.0621208861340554,
+        "relative_standard_deviation_percent": 0.6585149494031145
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          160.0,
+          162.6016260162601,
+          161.29032258064512
+        ]
+      },
+      "previous_value": 217.3913043478261,
+      "delta": -56.10098176718097,
+      "delta_percent": -25.806451612903246,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 67.13851149288134,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 66.26622082196661,
+        "median": 67.13851149288134,
+        "max": 67.24060451714709,
+        "relative_range_percent": 1.4513036907048371,
+        "standard_deviation": 0.43725629219818585,
+        "relative_standard_deviation_percent": 0.6512749277209519
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          66.26622082196661,
+          67.24060451714709,
+          67.13851149288134
+        ]
+      },
+      "previous_value": 55.33181628432672,
+      "delta": 11.806695208554615,
+      "delta_percent": 21.33798599323944,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 4534.244,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4423.6445,
+        "median": 4534.244,
+        "max": 4584.3785,
+        "relative_range_percent": 3.5448908351645714,
+        "standard_deviation": 67.14920057975348,
+        "relative_standard_deviation_percent": 1.4809348720482067
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4584.3785,
+          4423.6445,
+          4534.244
+        ]
+      },
+      "previous_value": 4234.2995,
+      "delta": 299.9444999999996,
+      "delta_percent": 7.083686451560632,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 10434.868729999998,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 9994.661359999998,
+        "median": 10434.868729999998,
+        "max": 11546.608699999997,
+        "relative_range_percent": 14.872705926220108,
+        "standard_deviation": 653.0517110400461,
+        "relative_standard_deviation_percent": 6.258360578725232
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          11546.608699999997,
+          10434.868729999998,
+          9994.661359999998
+        ]
+      },
+      "previous_value": 72916.2051299999,
+      "delta": -62481.3363999999,
+      "delta_percent": -85.68923230248198,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 11350.964744000015,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 10712.354786000009,
+        "median": 11350.964744000015,
+        "max": 12426.953996000013,
+        "relative_range_percent": 15.105317025201057,
+        "standard_deviation": 707.532959562774,
+        "relative_standard_deviation_percent": 6.233240746666643
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          12426.953996000013,
+          11350.964744000015,
+          10712.354786000009
+        ]
+      },
+      "previous_value": 86805.53605800009,
+      "delta": -75454.57131400007,
+      "delta_percent": -86.92368567781698,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 146313216.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 137850880.0,
+        "median": 146313216.0,
+        "max": 146948096.0,
+        "relative_range_percent": 6.217631085355953,
+        "standard_deviation": 4146933.835738722,
+        "relative_standard_deviation_percent": 2.8342852061557595
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          146313216.0,
+          146948096.0,
+          137850880.0
+        ]
+      },
+      "previous_value": 146657280.0,
+      "delta": -344064.0,
+      "delta_percent": -0.23460410557184752,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 1024,
+      "metric": "storage_bytes_max",
+      "value": 48162194.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 48162011.0,
+        "median": 48162194.0,
+        "max": 48175600.0,
+        "relative_range_percent": 0.02821507674671133,
+        "standard_deviation": 6363.221109539483,
+        "relative_standard_deviation_percent": 0.013212066521594684
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          48175600.0,
+          48162011.0,
+          48162194.0
+        ]
+      },
+      "previous_value": 50890299.0,
+      "delta": -2728105.0,
+      "delta_percent": -5.360756477378921,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_slow_consumer",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 151.51515151515147,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 151.51515151515147,
+        "median": 151.51515151515147,
+        "max": 152.6717557251908,
+        "relative_range_percent": 0.7633587786259508,
+        "standard_deviation": 0.5452284533784749,
+        "relative_standard_deviation_percent": 0.3598507792297935
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          151.51515151515147,
+          152.6717557251908,
+          151.51515151515147
+        ]
+      },
+      "previous_value": 196.0784313725491,
+      "delta": -44.56327985739762,
+      "delta_percent": -22.727272727272776,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 198.75667997350587,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 196.23849060394062,
+        "median": 198.75667997350587,
+        "max": 200.44371845110456,
+        "relative_range_percent": 2.1157667997495704,
+        "standard_deviation": 1.7279183935351228,
+        "relative_standard_deviation_percent": 0.8693636831554306
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          196.23849060394062,
+          200.44371845110456,
+          198.75667997350587
+        ]
+      },
+      "previous_value": 131.5970996299283,
+      "delta": 67.15958034357757,
+      "delta_percent": 51.034240520832796,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 4317.032,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 4291.7425,
+        "median": 4317.032,
+        "max": 4538.678,
+        "relative_range_percent": 5.720029409094017,
+        "standard_deviation": 110.92722804037874,
+        "relative_standard_deviation_percent": 2.569525267368385
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          4538.678,
+          4317.032,
+          4291.7425
+        ]
+      },
+      "previous_value": 4048.624,
+      "delta": 268.40800000000036,
+      "delta_percent": 6.629610455305318,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 13506.225129999992,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 13107.770909999997,
+        "median": 13506.225129999992,
+        "max": 14491.660939999998,
+        "relative_range_percent": 10.246312472062291,
+        "standard_deviation": 581.664385496919,
+        "relative_standard_deviation_percent": 4.3066391970982885
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          13107.770909999997,
+          13506.225129999992,
+          14491.660939999998
+        ]
+      },
+      "previous_value": 51341.56176999994,
+      "delta": -37835.33663999995,
+      "delta_percent": -73.69338862244742,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 15924.917475000053,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 14961.21855400001,
+        "median": 15924.917475000053,
+        "max": 16053.184340000025,
+        "relative_range_percent": 6.856963546054493,
+        "standard_deviation": 487.34624661279344,
+        "relative_standard_deviation_percent": 3.060274864079268
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          15924.917475000053,
+          14961.21855400001,
+          16053.184340000025
+        ]
+      },
+      "previous_value": 86398.15081900058,
+      "delta": -70473.23334400053,
+      "delta_percent": -81.56798805988117,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 150466560.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 143544320.0,
+        "median": 150466560.0,
+        "max": 151085056.0,
+        "relative_range_percent": 5.011569348033211,
+        "standard_deviation": 3418294.625838251,
+        "relative_standard_deviation_percent": 2.2717968868552925
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          150466560.0,
+          151085056.0,
+          143544320.0
+        ]
+      },
+      "previous_value": 149917696.0,
+      "delta": 548864.0,
+      "delta_percent": 0.36611021556788065,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "storage_bytes_max",
+      "value": 56926999.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 56925563.0,
+        "median": 56926999.0,
+        "max": 56939152.0,
+        "relative_range_percent": 0.023870922828726666,
+        "standard_deviation": 6095.703641819285,
+        "relative_standard_deviation_percent": 0.010707930769052633
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          56939152.0,
+          56925563.0,
+          56926999.0
+        ]
+      },
+      "previous_value": 57680387.0,
+      "delta": -753388.0,
+      "delta_percent": -1.3061424154453054,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 161.2903225806449,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 159.99999999999977,
+        "median": 161.2903225806449,
+        "max": 165.28925619834723,
+        "relative_range_percent": 3.27933884297543,
+        "standard_deviation": 2.2517310272733533,
+        "relative_standard_deviation_percent": 1.3960732369094813
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          161.2903225806449,
+          165.28925619834723,
+          159.99999999999977
+        ]
+      },
+      "previous_value": 215.05376344086068,
+      "delta": -53.76344086021578,
+      "delta_percent": -25.000000000000284,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "throughput_messages_per_second",
+      "value": 233.67724731576962,
+      "unit": "messages/s",
+      "repetitions": 3,
+      "range": {
+        "min": 226.83608147760143,
+        "median": 233.67724731576962,
+        "max": 236.25983779467433,
+        "relative_range_percent": 4.032808681770595,
+        "standard_deviation": 3.9760184821085662,
+        "relative_standard_deviation_percent": 1.7015000509380984
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          226.83608147760143,
+          233.67724731576962,
+          236.25983779467433
+        ]
+      },
+      "previous_value": 161.82324476291615,
+      "delta": 71.85400255285347,
+      "delta_percent": 44.40276961330572,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p50",
+      "value": 7421.9795,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 7321.123,
+        "median": 7421.9795,
+        "max": 7543.767,
+        "relative_range_percent": 2.999792710287063,
+        "standard_deviation": 91.02782205000118,
+        "relative_standard_deviation_percent": 1.22646286007663
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          7543.767,
+          7421.9795,
+          7321.123
+        ]
+      },
+      "previous_value": 6850.624,
+      "delta": 571.3555000000006,
+      "delta_percent": 8.340196455096654,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p99",
+      "value": 19744.152849999995,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 19343.09808,
+        "median": 19744.152849999995,
+        "max": 20554.18384999999,
+        "relative_range_percent": 6.133895838432951,
+        "standard_deviation": 503.7331625856879,
+        "relative_standard_deviation_percent": 2.5513029929044944
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          19744.152849999995,
+          20554.18384999999,
+          19343.09808
+        ]
+      },
+      "previous_value": 53951.68654999998,
+      "delta": -34207.533699999985,
+      "delta_percent": -63.40401178802445,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "latency_p999",
+      "value": 21965.84803400001,
+      "unit": "\u00b5s",
+      "repetitions": 3,
+      "range": {
+        "min": 21160.566081000034,
+        "median": 21965.84803400001,
+        "max": 22211.973784000038,
+        "relative_range_percent": 4.786556391415322,
+        "standard_deviation": 449.01312361027163,
+        "relative_standard_deviation_percent": 2.04414199222021
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          22211.973784000038,
+          21965.84803400001,
+          21160.566081000034
+        ]
+      },
+      "previous_value": 57656.435975000015,
+      "delta": -35690.587941000005,
+      "delta_percent": -61.90217507803559,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "memory_bytes_max",
+      "value": 154595328.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 151359488.0,
+        "median": 154595328.0,
+        "max": 154693632.0,
+        "relative_range_percent": 2.156691306997324,
+        "standard_deviation": 1549080.0278714532,
+        "relative_standard_deviation_percent": 1.0020225371050366
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          154693632.0,
+          154595328.0,
+          151359488.0
+        ]
+      },
+      "previous_value": 157962240.0,
+      "delta": -3366912.0,
+      "delta_percent": -2.131466355503695,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "storage_bytes_max",
+      "value": 65714189.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 65713559.0,
+        "median": 65714189.0,
+        "max": 65725668.0,
+        "relative_range_percent": 0.018426766249827718,
+        "standard_deviation": 5565.690752777732,
+        "relative_standard_deviation_percent": 0.008469541871357086
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          65725668.0,
+          65714189.0,
+          65713559.0
+        ]
+      },
+      "previous_value": 68258234.0,
+      "delta": -2544045.0,
+      "delta_percent": -3.727088808069661,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "cluster_parallel_grouped_consume_ack",
+      "message_size_bytes": 1024,
+      "metric": "cpu_efficiency_messages_per_cpu_second",
+      "value": 166.66666666666677,
+      "unit": "messages/CPU-second",
+      "repetitions": 3,
+      "range": {
+        "min": 165.28925619834723,
+        "median": 166.66666666666677,
+        "max": 170.94017094017096,
+        "relative_range_percent": 3.3905488450942336,
+        "standard_deviation": 2.405847870715933,
+        "relative_standard_deviation_percent": 1.443508722429559
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          166.66666666666677,
+          170.94017094017096,
+          165.28925619834723
+        ]
+      },
+      "previous_value": 222.22222222222257,
+      "delta": -55.5555555555558,
+      "delta_percent": -25.00000000000007,
+      "improved": false
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "memory_bytes_max",
+      "value": 154595328.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 151359488.0,
+        "median": 154595328.0,
+        "max": 154693632.0,
+        "relative_range_percent": 2.156691306997324,
+        "standard_deviation": 1549080.0278714532,
+        "relative_standard_deviation_percent": 1.0020225371050366
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          154693632.0,
+          154595328.0,
+          151359488.0
+        ]
+      },
+      "previous_value": 157962240.0,
+      "delta": -3366912.0,
+      "delta_percent": -2.131466355503695,
+      "improved": true
+    },
+    {
+      "timestamp": "2026-12-22T10:13:39.857169+00:00",
+      "timestamp_ms": 1797934419857.169,
+      "run_file": "2026-12-22T101339.857169+0000-04ff0e7b42f8-cluster.json",
+      "profile": "scheduled",
+      "revision": "04ff0e7b42f82bcbfdc79021ec8fee448e6d85e4",
+      "run_url": "https://github.com/winrarr/runnel/actions/runs/51029313183",
+      "comparison_mode": "cluster-baseline",
+      "benchmark_suite": "cluster",
+      "benchmark_series": "cluster",
+      "backend": "runnel-cluster",
+      "operation": "broker",
+      "message_size_bytes": null,
+      "metric": "storage_bytes_max",
+      "value": 65714189.0,
+      "unit": "bytes",
+      "repetitions": 3,
+      "range": {
+        "min": 65713559.0,
+        "median": 65714189.0,
+        "max": 65725668.0,
+        "relative_range_percent": 0.018426766249827718,
+        "standard_deviation": 5565.690752777732,
+        "relative_standard_deviation_percent": 0.008469541871357086
+      },
+      "evidence": {
+        "aggregation": "median",
+        "sample_count": 3,
+        "repetition_count": 3,
+        "sample_coverage_percent": 100.0,
+        "sample_values": [
+          65725668.0,
+          65714189.0,
+          65713559.0
+        ]
+      },
+      "previous_value": 68258234.0,
+      "delta": -2544045.0,
+      "delta_percent": -3.727088808069661,
+      "improved": true
     }
   ]
 }
